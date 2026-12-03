@@ -231,7 +231,7 @@ footer{color:var(--faint)}
 #login{position:fixed;inset:0;z-index:50;overflow:auto;background:linear-gradient(110deg,#E7E4F7 0%,#EEF0EC 45%,#F6F6E9 100%);display:block}
 #login.hide{display:none}
 .ln-nav{height:78px;display:flex;align-items:center;padding:0 72px;gap:26px}
-.ln-logo{display:flex;align-items:center;gap:10px}.ln-logo b{font-weight:800;font-size:27px}
+.ln-logo{display:flex;align-items:center;gap:10px}.ln-logo b{font-weight:800;font-size:27px;color:#151515}
 .ln-nav a{font-size:15px;color:#333;cursor:pointer}.ln-sp{flex:1}
 .ln-blk{background:#151515;color:#fff;border:0;border-radius:999px;padding:12px 22px;font-size:15px;cursor:pointer}
 .ln-hero{display:grid;grid-template-columns:1fr 560px;padding:44px 72px 0;gap:30px;max-width:1440px;margin:0 auto}
@@ -267,11 +267,146 @@ footer{color:var(--faint)}
 .acct{border-radius:18px}.acct:hover{background:var(--lavbg);border-color:var(--lav)}
 .sim{background:#F5F4FB;border-color:#E3DFF7;color:#3B2F86;border-radius:12px}
 @media(max-width:1100px){.ln-hero{grid-template-columns:1fr}.ln-art{display:none}.ln-cats{grid-template-columns:1fr 1fr}.ln-txt h1{font-size:44px}.ln-nav a{display:none}}
+/* ===== الصفحة الطولية: أرقام متحركة ومسار مثبّت ===== */
+.ln-nav{position:sticky;top:0;z-index:5;transition:background .25s,box-shadow .25s}
+#login.scr .ln-nav{background:rgba(247,246,242,.86);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.ln-prog{position:absolute;bottom:0;right:0;height:3px;width:0;background:#151515;border-radius:0 0 0 3px}
+.ln-nav a{position:relative}.ln-nav a:after{content:"";position:absolute;right:0;bottom:-6px;height:2px;width:0;background:#151515;transition:width .25s}.ln-nav a:hover:after,.ln-nav a.on:after{width:100%}
+@keyframes lnUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes lnBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes lnBlob{0%,100%{border-radius:46% 54% 40% 60%/50% 40% 60% 50%}50%{border-radius:56% 44% 52% 48%/42% 56% 44% 58%}}
+.ln-txt>*{animation:lnUp .8s cubic-bezier(.2,.7,.2,1) both}.ln-txt>*:nth-child(2){animation-delay:.1s}.ln-txt>*:nth-child(3),.ln-txt>*:nth-child(4){animation-delay:.2s}.ln-txt>*:nth-child(5){animation-delay:.3s}.ln-txt>*:nth-child(6){animation-delay:.4s}
+.ln-phone{animation:lnUp 1s .15s cubic-bezier(.2,.7,.2,1) both}.ln-blob{animation:lnBlob 9s ease-in-out infinite}
+.ln-fl.f1{animation:lnBob 5s ease-in-out infinite}.ln-fl.f2{animation:lnBob 6s 1s ease-in-out infinite}
+.ln-cat{animation:lnUp .8s cubic-bezier(.2,.7,.2,1) both}.ln-cat:nth-child(2){animation-delay:.08s}.ln-cat:nth-child(3){animation-delay:.16s}.ln-cat:nth-child(4){animation-delay:.24s}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.ln-long{background:#FBFBF8;position:relative}
+.ln-wrap{max-width:1296px;margin:0 auto;padding:0 72px}
+.ln-sec{border-top:1px solid #E6E4DD;padding:90px 0}
+.ln-h2{font-size:46px;font-weight:800;letter-spacing:-.5px;line-height:1.25}
+.ln-lead{font-size:18px;color:#555;line-height:1.8;max-width:640px;margin-top:14px}
+/* اقتباس ورقم */
+.ln-q-grid{display:grid;grid-template-columns:1fr 360px;gap:56px;align-items:center}
+.ln-qm{font-size:80px;line-height:.6;color:#151515;font-weight:800}
+.ln-qt{font-size:36px;line-height:1.5;font-weight:700;letter-spacing:-.3px}.ln-qt span{color:#A4A29B}
+.ln-q-num{border-right:1px solid #E6E4DD;padding-right:40px}
+.ln-q-num small{font-size:13px;color:#777}.ln-q-num b{display:block;font-size:92px;font-weight:800;line-height:1.05;letter-spacing:-2px;font-variant-numeric:tabular-nums}
+.ln-q-num span{font-size:16px;color:#333;display:block}.ln-q-num em{font-style:normal;font-size:12px;color:#999;display:block;margin-top:10px}
+.ln-strip{display:grid;grid-template-columns:repeat(4,1fr);margin-top:70px;border-top:1px solid #E6E4DD;border-bottom:1px solid #E6E4DD}
+.ln-strip>div{padding:30px 26px;border-left:1px solid #E6E4DD}.ln-strip>div:last-child{border-left:0}
+.ln-strip b{font-size:48px;font-weight:800;letter-spacing:-1px;font-variant-numeric:tabular-nums}.ln-strip i{font-style:normal;font-size:14px;color:#666;margin-inline-start:8px}
+.ln-strip span{display:block;font-size:15px;color:#333;margin-top:4px}
+.ln-strip>div:nth-child(2){transition-delay:.08s}.ln-strip>div:nth-child(3){transition-delay:.16s}.ln-strip>div:nth-child(4){transition-delay:.24s}
+.ln-cite{font-size:12px;color:#999;margin-top:14px}
+/* كيف يعمل */
+.ln-how{display:grid;grid-template-columns:260px repeat(3,1fr);border:1px solid #E6E4DD;border-radius:24px;overflow:hidden;background:#fff;padding:0}
+.ln-how>div{padding:34px 30px;border-left:1px solid #E6E4DD;position:relative;min-height:240px}.ln-how>div:last-child{border-left:0}
+.ln-how-h b{font-size:24px;font-weight:800;display:block}.ln-how-h span{color:#777;font-size:15px}
+.ln-how-c .ic{width:52px;height:52px;border-radius:16px;background:#F1EFFB;display:flex;align-items:center;justify-content:center;margin-bottom:40px;transition:background .3s}
+.ln-how-c .ic svg{width:26px;height:26px;fill:none;stroke:#151515;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ln-how-c b{font-size:19px;font-weight:800;display:block}.ln-how-c span{font-size:14.5px;color:#666;line-height:1.7;display:block;margin-top:6px}
+.ln-how-c i{position:absolute;top:26px;left:26px;font-style:normal;color:#999;transition:transform .3s}
+.ln-how-c:hover .ic{background:var(--lime)}.ln-how-c:hover i{transform:translate(-4px,-4px);color:#151515}
+.ln-how-c:nth-child(3){transition-delay:.1s}.ln-how-c:nth-child(4){transition-delay:.2s}
+/* الأثر */
+.ln-imp{display:grid;grid-template-columns:1fr 1.25fr;gap:0;border:1px solid #E6E4DD;border-radius:24px;background:#fff;padding:0;overflow:hidden}
+.ln-imp-t{padding:60px 50px;display:flex;flex-direction:column;justify-content:center;border-left:1px solid #E6E4DD}
+.ln-imp-t h2{font-size:52px;font-weight:800;line-height:1.22;letter-spacing:-.8px}
+.ln-imp-t p{font-size:17px;color:#444;line-height:1.85;margin:22px 0 18px}.ln-imp-t a{font-weight:700;cursor:pointer;border-bottom:2px solid var(--lime);align-self:flex-start}
+.ln-ocs{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:36px;background:repeating-linear-gradient(135deg,#FBFBF8 0 10px,#F5F4EF 10px 11px)}
+.ln-oc{background:#fff;border:1px solid #E6E4DD;border-radius:16px;padding:20px 22px 16px;box-shadow:6px 6px 0 #EFEEE8;display:flex;flex-direction:column}
+.ln-oc:nth-child(2){transition-delay:.12s}.ln-oc:nth-child(3){transition-delay:.24s}.ln-oc:nth-child(4){transition-delay:.36s}
+.ln-oc .oh{display:flex;justify-content:space-between;font-size:11.5px;color:#888;border-bottom:1px solid #EEE;padding-bottom:10px;margin-bottom:14px}
+.ln-oc>b{font-size:38px;font-weight:800;letter-spacing:-1px;font-variant-numeric:tabular-nums}.ln-oc>p{font-size:14px;color:#333;margin:2px 0 14px;min-height:40px}
+.ln-oc .of{font-size:11px;color:#999;border-top:1px solid #EEE;padding-top:9px;margin-top:auto}
+.ln-dots{display:grid;grid-template-columns:repeat(33,1fr);gap:2px;margin-bottom:14px}
+.ln-dots i{aspect-ratio:1;border-radius:1.5px;background:#ECEBE5;transition:background .25s}
+.ln-oc.in .ln-dots i{background:#151515}
+.ln-bars{display:grid;grid-template-columns:62px 1fr;gap:8px 10px;align-items:center;font-size:11.5px;color:#777;margin-bottom:16px}
+.ln-bars div{height:7px;background:#F0EFEA;border-radius:9px;overflow:hidden}.ln-bars i{display:block;height:100%;width:0;border-radius:9px;transition:width 1.4s cubic-bezier(.2,.7,.2,1) .3s}
+.ln-bars .b1{background:#6E6C66}.ln-bars .b2{background:#151515}
+.ln-oc.in .ln-bars .b1{width:100%}.ln-oc.in .ln-bars .b2{width:4%;transition-delay:1.1s}
+.ln-big{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin-bottom:14px}
+.ln-big i{aspect-ratio:1;border-radius:50%;background:#ECEBE5;transform:scale(.4);transition:transform .45s cubic-bezier(.3,1.6,.5,1),background .3s}
+.ln-oc.in .ln-big i{transform:scale(1)}.ln-oc.in .ln-big i.w{background:#151515}.ln-oc.in .ln-big i.s{background:#F3C6D3}.ln-oc.in .ln-big i.c{background:#E4E2DA}
+.lgd{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 3px 0 8px;vertical-align:middle}.lgd.w{background:#151515}.lgd.s{background:#F3C6D3}.lgd.c{background:#E4E2DA;margin-inline-start:8px}
+.ln-oc .of .lgd:first-child{margin-inline-start:0}
+.ln-ticks{display:flex;gap:2px;height:26px;margin-bottom:14px}
+.ln-ticks i{flex:1;background:#ECEBE5;border-radius:1px;transform:scaleY(.3);transform-origin:bottom;transition:transform .3s,background .3s}
+.ln-oc.in .ln-ticks i{transform:scaleY(1);background:#151515}
+/* المسار المثبّت */
+.ln-pin{height:300vh;position:relative;border-top:1px solid #E6E4DD}
+.ln-pin-in{position:sticky;top:78px;height:calc(100vh - 78px);display:flex;flex-direction:column;justify-content:center;gap:26px;overflow:hidden}
+.ln-dg{background:#fff;border:1px solid #E6E4DD;border-radius:20px;padding:22px 24px 16px;margin-top:28px;box-shadow:0 18px 40px rgba(30,25,60,.06)}
+.ln-dg .dh{display:flex;justify-content:space-between;font-size:12.5px;color:#888;margin-bottom:14px}
+.ln-dg .st{display:flex;align-items:center;gap:8px;color:#151515;font-weight:700}.ln-dg .st i{width:8px;height:8px;border-radius:50%;background:#151515;animation:lnPulse 1.6s infinite}
+@keyframes lnPulse{0%{box-shadow:0 0 0 0 rgba(21,21,21,.35)}100%{box-shadow:0 0 0 10px rgba(21,21,21,0)}}
+.ln-band{height:36px;border:1.5px dashed #D9D7CF;border-radius:10px;position:relative;overflow:hidden;margin-bottom:12px}
+.ln-band .fill{position:absolute;top:0;bottom:0;right:0;width:33.4%;background:#151515;border-radius:8px;transition:width .7s cubic-bezier(.2,.7,.2,1);display:flex;align-items:center;padding:0 14px}
+.ln-band .fill b{color:var(--lime);font-size:13px}
+.ln-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ln-cols .cl{border:1px solid #ECEBE5;border-radius:12px;padding:14px 16px;min-height:118px;transition:background .5s,border-color .5s}
+.ln-cols .cl b{font-size:15px;display:block}.ln-cols .cl span{font-size:12.5px;color:#888;display:block;margin-bottom:12px}
+.ln-cols .cl i{display:block;height:5px;border-radius:9px;background:#F0EFEA;margin-top:7px;position:relative;overflow:hidden}
+.ln-cols .cl i:after{content:"";position:absolute;inset:0;width:0;background:#151515;border-radius:9px;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.ln-cols .cl i:nth-of-type(2){width:82%}.ln-cols .cl i:nth-of-type(3){width:60%}
+.ln-cols .cl.on{background:#F7F9E4;border-color:#DDE6A6}.ln-cols .cl.on i:after{width:100%}
+.ln-cols .cl.on i:nth-of-type(2):after{transition-delay:.12s}.ln-cols .cl.on i:nth-of-type(3):after{transition-delay:.24s}
+.ln-dg .ax{display:flex;justify-content:space-between;font-size:11.5px;color:#aaa;margin-top:12px;border-top:1px solid #F0EFEA;padding-top:8px}
+.ln-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.ln-steps .sp{border:0;background:none;text-align:right;font-family:inherit;padding:18px 22px 6px 0;border-top:2px solid #E6E4DD;cursor:pointer;color:#9A988F;transition:color .4s,border-color .4s}
+.ln-steps .sp small{font-size:12px;display:block}.ln-steps .sp b{font-size:20px;display:block;margin:4px 0}.ln-steps .sp span{font-size:14px;line-height:1.7;display:block}
+.ln-steps .sp.on{color:#151515;border-top-color:#151515}
+/* لمن */
+.ln-who{display:grid;grid-template-columns:420px 1fr;gap:48px;align-items:start}
+.ln-who .wt{display:flex;gap:14px;align-items:center;width:100%;border:1px solid transparent;background:none;text-align:right;font-family:inherit;padding:16px;border-radius:16px;cursor:pointer;margin-top:10px;transition:.25s}
+.ln-who .wt:first-of-type{margin-top:28px}
+.ln-who .wt .ic{width:44px;height:44px;border-radius:14px;background:#CFC8F3;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}.ln-who .wt .ic.h{background:var(--lime)}
+.ln-who .wt b{display:block;font-size:17px}.ln-who .wt small{color:#777;font-size:13.5px;line-height:1.6}
+.ln-who .wt.on{background:#fff;border-color:#E6E4DD;box-shadow:0 10px 26px rgba(0,0,0,.05)}
+.ln-cov{margin-top:34px}.ln-cov>b{font-size:14px;color:#555}
+#lnReasons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#lnReasons span{background:#fff;border:1px solid #E6E4DD;border-radius:999px;padding:7px 13px;font-size:13px;opacity:0;transform:translateY(10px);transition:.5s}
+.ln-cov.in #lnReasons span,.rv.in #lnReasons span{opacity:1;transform:none}
+.ln-who-r{background:#fff;border:1px solid #E6E4DD;border-radius:20px;padding:22px;box-shadow:0 18px 40px rgba(30,25,60,.06)}
+.tb-h{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:16px;margin-bottom:14px}.tb-h em{font-style:normal;font-size:11.5px;color:#888;font-weight:400;background:#F3F2EE;border-radius:999px;padding:4px 10px}
+.wr{display:grid;grid-template-columns:120px 1fr 96px 130px;gap:12px;align-items:center;padding:13px 6px;border-top:1px solid #F0EFEA;font-size:13.5px;opacity:0;transform:translateX(-14px);transition:opacity .5s,transform .5s}
+.wr.in{opacity:1;transform:none}
+.wr code{font-family:inherit;font-weight:800;font-size:12.5px}.wr .am{font-weight:700;font-variant-numeric:tabular-nums}
+.wr .pg{height:6px;background:#F0EFEA;border-radius:9px;overflow:hidden;margin-top:6px}.wr .pg i{display:block;height:100%;width:0;background:#151515;border-radius:9px;transition:width 1s .3s cubic-bezier(.2,.7,.2,1)}
+.wr .pl{font-size:11.5px;border-radius:999px;padding:4px 10px;text-align:center;font-weight:700}
+.tb-f{font-size:11.5px;color:#999;border-top:1px solid #F0EFEA;padding-top:10px;margin-top:4px}
+/* الشريط المتحرك */
+.ln-mq-s{padding:34px 0;overflow:hidden}
+.ln-mq{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.ln-mq-in{display:flex;gap:46px;width:max-content;animation:lnMq 38s linear infinite}
+.ln-mq-in span{font-size:22px;font-weight:700;color:#B5B3AB;white-space:nowrap}.ln-mq-in span b{color:#151515}
+@keyframes lnMq{from{transform:translateX(0)}to{transform:translateX(50%)}}
+/* الأسئلة */
+.ln-faq{display:grid;grid-template-columns:360px 1fr;gap:48px}
+.ln-faq details{border-bottom:1px solid #E6E4DD;padding:20px 0}
+.ln-faq summary{font-size:17.5px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.ln-faq summary::-webkit-details-marker{display:none}.ln-faq summary:after{content:"+";font-weight:400;font-size:22px;transition:transform .3s}
+.ln-faq details[open] summary:after{transform:rotate(45deg)}
+.ln-faq details p{color:#555;line-height:1.85;font-size:15.5px;margin-top:10px;animation:lnUp .4s both}
+/* الدعوة والتذييل */
+.ln-cta{background:var(--lime);padding:80px 0}.ln-cta .ln-wrap{display:flex;justify-content:space-between;align-items:center;gap:30px}
+.ln-cta h2{font-size:48px;font-weight:800;line-height:1.25;letter-spacing:-.6px}.ln-cta .ln-blk{padding:18px 36px;font-size:17px}
+.ln-ft{background:#FBFBF8;padding:60px 0 0;overflow:hidden}
+.ln-ft-g{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+.ln-ft-g p{font-size:13.5px;color:#777;line-height:1.8;margin-top:12px}
+.ln-ft-g small{display:block;color:#999;font-size:12px;margin-bottom:10px}.ln-ft-g a,.ln-ft-g span{display:block;font-size:14px;color:#333;margin-bottom:7px}.ln-ft-g a{cursor:pointer}.ln-ft-g a:hover{text-decoration:underline}
+.ln-ft-n{font-size:12px;color:#999;border-top:1px solid #E6E4DD;margin-top:34px;padding-top:16px}
+.ln-word{font-size:300px;font-weight:800;line-height:1.05;text-align:center;color:#EBE9E2;margin-top:10px;transform:translateY(40%);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.ln-word.in{transform:translateY(12%)}
+@media(max-width:1100px){.ln-q-grid,.ln-imp,.ln-who,.ln-faq{grid-template-columns:1fr}.ln-how{grid-template-columns:1fr 1fr}.ln-strip{grid-template-columns:1fr 1fr}.ln-wrap{padding:0 24px}.ln-qt{font-size:26px}.ln-h2,.ln-imp-t h2,.ln-cta h2{font-size:34px}.ln-word{font-size:160px}.ln-cta .ln-wrap{flex-direction:column;align-items:flex-start}.ln-ft-g{grid-template-columns:1fr 1fr}.ln-q-num{border:0;padding:0}}
+@media(prefers-reduced-motion:reduce){.rv,.wr,#lnReasons span{opacity:1!important;transform:none!important;transition:none!important}.ln-txt>*,.ln-phone,.ln-cat,.ln-fl,.ln-blob,.ln-mq-in{animation:none!important}}
 </style>
 </head>
 <body>
 <div id="login">
-  <div class="ln-nav"><div class="ln-logo"><svg width="38" height="38" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="30" fill="#151515"/><path d="M33 72 V47 a17 17 0 0 1 34 0 V72" fill="none" stroke="#fff" stroke-width="9.5" stroke-linecap="round"/><circle cx="50" cy="53" r="8" fill="#E4F873"/></svg><b>سَنَد</b></div><span class="ln-sp"></span><a data-go>كيف يعمل</a><a data-go>ما نغطيه</a><a data-go>للمستشفيات</a><a data-go>السوابق</a><button class="ln-blk" data-go>ابدأ عبر نفاذ</button></div>
+  <div class="ln-nav"><div class="ln-logo"><svg width="38" height="38" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="30" fill="#151515"/><path d="M33 72 V47 a17 17 0 0 1 34 0 V72" fill="none" stroke="#fff" stroke-width="9.5" stroke-linecap="round"/><circle cx="50" cy="53" r="8" fill="#E4F873"/></svg><b>سَنَد</b></div><span class="ln-sp"></span><a data-to="ln-how">كيف يعمل</a><a data-to="ln-impact">الأرقام</a><a data-to="ln-flow">المسار</a><a data-to="ln-who">للمستشفيات</a><a data-to="ln-faq">الأسئلة</a><button class="ln-blk" data-go>ابدأ عبر نفاذ</button><i class="ln-prog" id="lnProg"></i></div>
   <div class="ln-hero">
     <div class="ln-txt">
       <h1>مطالبات مرفوضة،<br>تعود جاهزة للصرف.</h1>
@@ -297,6 +432,149 @@ footer{color:var(--faint)}
     <button class="ln-cat" data-go style="background:#BFE7D4">علاج خارج<br>الشبكة<span>ابدأ ←</span></button>
     <button class="ln-cat" data-go style="background:#F6D5C0">حالة طارئة<br>رُفضت<span>ابدأ ←</span></button>
     <button class="ln-cat" data-go style="background:#F3C6D3">خدمة قالوا<br>إنها مستثناة<span>ابدأ ←</span></button>
+  </div>
+  <!-- ===== الصفحة الطولية ===== -->
+  <div class="ln-long">
+
+  <section class="ln-sec ln-quote" id="ln-why">
+    <div class="ln-wrap ln-q-grid">
+      <div class="rv">
+        <div class="ln-qm">“</div>
+        <p class="ln-qt">المطالبة الطبية المرفوضة ليست نهاية الطريق. <span>لجان الفصل تنظر فيها وسوابقها منشورة، لكن المريض والمستشفى لا يقرآنها.</span></p>
+      </div>
+      <div class="ln-q-num rv">
+        <small>في 2025</small>
+        <b data-count="47" data-suf="%">47%</b>
+        <span>فقط من 4,572 قراراً استئنافياً أيّدت القرار الابتدائي</span>
+        <em>التقرير السنوي 21 للأمانة العامة للجان</em>
+      </div>
+    </div>
+    <div class="ln-wrap ln-strip">
+      <div class="rv"><b data-count="84.3" data-dec="1">84.3</b><i>مليار ريال</i><span>أقساط سوق التأمين في 2025</span></div>
+      <div class="rv"><b data-count="53">53</b><i>مليار ريال</i><span>مطالبات مدفوعة في 2025</span></div>
+      <div class="rv"><b data-count="32786">32,786</b><i>دعوى</i><span>أمام لجان الفصل في 2025</span></div>
+      <div class="rv"><b data-count="440" data-pre="+">+440</b><i>ألف شكوى</i><span>عالجتها هيئة التأمين في 2025</span></div>
+    </div>
+    <div class="ln-wrap ln-cite">المصادر: تقرير سوق التأمين 2025 (هيئة التأمين) · التقرير السنوي 21 للأمانة العامة للجان الفصل · صحيفة الوطن</div>
+  </section>
+
+  <section class="ln-sec" id="ln-how">
+    <div class="ln-wrap ln-how">
+      <div class="ln-how-h rv"><b>كيف يعمل سَنَد</b><span>ثلاث أدوات، ملف واحد.</span></div>
+      <div class="ln-how-c rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z M14 3v5h5 M9 12h7 M9 16h5"/></svg></div><b>يقرأ سبب الرفض</b><span>يصنّفه ضمن 8 أسباب رفض طبية، ويقرأ الملف الطبي ومكان العلاج.</span><i>↖</i></div>
+      <div class="ln-how-c rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 4z M8 9h8 M8 13h5"/></svg></div><b>يصوغ الرد بالسوابق</b><span>خطاب جاهز في ثوانٍ، وكل اقتباس ورقم قرار يُطابَق حرفياً مع المدونة.</span><i>↖</i></div>
+      <div class="ln-how-c rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z M8.5 12l2.5 2.5 4.5-5"/></svg></div><b>يصعّد نظامياً</b><span>إن رفضت الشركة: اعتراض ثم شكوى ثم دعوى حتى الصرف، عبر محامٍ شريك مرخّص.</span><i>↖</i></div>
+    </div>
+  </section>
+
+  <section class="ln-sec" id="ln-impact">
+    <div class="ln-wrap ln-imp">
+      <div class="ln-imp-t rv">
+        <h2>لا نأخذ النسبة<br>إلا حين تُصرف.</h2>
+        <p>الخطوة الأولى 5.80 ريال للرد. والتصعيد النظامي بلا رسوم مقدّمة: 15% من المبلغ بعد صرفه فقط، فتدفع على نتائج مبنية على هذه الأرقام.</p>
+        <a data-go>ابدأ عبر نفاذ ←</a>
+      </div>
+      <div class="ln-ocs">
+        <div class="ln-oc rv">
+          <div class="oh"><span>◎ تقرير الأساس</span><span>رقم 01</span></div>
+          <b data-count="231">231</b><p>سابقة قضائية و93 مبدأً يقرؤها سَنَد</p>
+          <div class="ln-dots" data-n="231"></div>
+          <div class="of">مدونتا الأمانة العامة للجان، أبريل 2026</div>
+        </div>
+        <div class="ln-oc rv">
+          <div class="oh"><span>◎ تقرير الأساس</span><span>رقم 02</span></div>
+          <b>ثوانٍ</b><p>لصياغة الرد بدل نحو 35 دقيقة يدوياً</p>
+          <div class="ln-bars"><label>يدوياً</label><div><i class="b1"></i></div><label>مع سَنَد</label><div><i class="b2"></i></div></div>
+          <div class="of">الوقت يُقاس حياً في المنصة · الـ35 دقيقة افتراض نقيسه في التجربة</div>
+        </div>
+        <div class="ln-oc rv">
+          <div class="oh"><span>◎ تقرير الأساس</span><span>رقم 03</span></div>
+          <b><span data-count="10">10</span> من 19</b><p>سابقة طبية قضت فيها اللجان لصالح المطالِب</p>
+          <div class="ln-big" data-w="10" data-s="7" data-c="2"></div>
+          <div class="of"><span class="lgd w"></span>لصالح المطالِب 10 <span class="lgd s"></span>لصالح الشركة 7 <span class="lgd c"></span>مشروطة 2</div>
+        </div>
+        <div class="ln-oc rv">
+          <div class="oh"><span>◎ تقرير الأساس</span><span>رقم 04</span></div>
+          <b><span data-count="550">550</span>/550</b><p>رقم قرار محرّف حجبته بوابة التحقق</p>
+          <div class="ln-ticks" data-n="55"></div>
+          <div class="of">اختبار آلي · و163/163 اقتباساً مُغيّراً حُجب</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ln-pin" id="ln-flow">
+    <div class="ln-pin-in">
+      <div class="ln-wrap">
+        <h2 class="ln-h2">من الرفض إلى الصرف، في ملف واحد</h2>
+        <p class="ln-lead">يبدأ سَنَد من خطاب الرفض نفسه، فترى الرد جاهزاً قبل أي شيء آخر. وإن لم يكفِ، يكمل الطريق النظامي حتى الصرف.</p>
+        <div class="ln-dg">
+          <div class="dh"><span>أين يعمل سَنَد</span><span class="st"><i></i><em id="flSt">يقرأ سبب الرفض والملف الطبي</em></span></div>
+          <div class="ln-band"><div class="fill" id="flFill"><b>سَنَد</b></div></div>
+          <div class="ln-cols">
+            <div class="cl" data-k="0"><b>سبب الرفض</b><span>خطاب الشركة والملف الطبي</span><i></i><i></i><i></i></div>
+            <div class="cl" data-k="1"><b>الرد على الشركة</b><span>① 5.80 ريال للرد</span><i></i><i></i><i></i></div>
+            <div class="cl" data-k="2"><b>اللجنة والاستئناف حتى الصرف</b><span>② 15% بعد الصرف فقط</span><i></i><i></i><i></i></div>
+          </div>
+          <div class="ax"><span>مسار المطالبة</span><span>←</span></div>
+        </div>
+      </div>
+      <div class="ln-wrap ln-steps">
+        <button class="sp" data-k="0"><small>01</small><b>نقرأ</b><span>سبب الرفض يُصنّف، والسجل الطبي يُقرأ، ومكان العلاج يُثبت.</span></button>
+        <button class="sp" data-k="1"><small>02</small><b>نصوغ</b><span>رد بالسوابق والوقائع والمرفقات، يُعتمد بـ5.80 ريال.</span></button>
+        <button class="sp" data-k="2"><small>03</small><b>نصعّد</b><span>اعتراض فشكوى فدعوى واستئناف، و15% بعد الصرف فقط.</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="ln-sec" id="ln-who">
+    <div class="ln-wrap ln-who">
+      <div class="ln-who-l rv">
+        <h2 class="ln-h2">لمن سَنَد</h2>
+        <button class="wt on" data-t="p"><span class="ic">ف</span><span><b>المريض المؤمَّن له</b><small>مطالبته رُفضت ويريد حقه دون أن يقرأ 1,255 صفحة</small></span></button>
+        <button class="wt" data-t="h"><span class="ic h">ع</span><span><b>المستشفى مقدم الخدمة</b><small>مطالبات مرضاه رُفضت، ورد كل مراجع يأخذ وقت الفريق</small></span></button>
+        <div class="ln-cov" id="ln-cover"><b>ما نغطيه: أسباب الرفض الطبية الثمانية</b><div id="lnReasons"></div></div>
+      </div>
+      <div class="ln-who-r rv">
+        <div class="tb-h"><span id="whoT">دعاوى المريض</span><em>بيانات تجريبية</em></div>
+        <div id="whoRows"></div>
+        <div class="tb-f">مرتّبة حسب المبلغ · الحالة من واقع الملف</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ln-sec ln-mq-s">
+    <div class="ln-mq"><div class="ln-mq-in" id="lnMq"></div></div>
+  </section>
+
+  <section class="ln-sec" id="ln-faq">
+    <div class="ln-wrap ln-faq">
+      <h2 class="ln-h2 rv">أسئلة شائعة</h2>
+      <div class="rv">
+        <details><summary>هل سَنَد مكتب محاماة؟</summary><p>لا. سَنَد يحلل ويصوغ ويجهّز الملف. والترافع أمام اللجان يتولاه محامٍ شريك مرخّص، لأن نظام المحاماة (المادة 18) يقصر الترافع عن الغير على المحامين المرخّصين.</p></details>
+        <details><summary>كم التكلفة؟</summary><p>خطوتان: ① 5.80 ريال لكل رد يصوغه سَنَد. ② التصعيد النظامي بلا رسوم مقدّمة، و15% من المبلغ بعد صرفه فقط.</p></details>
+        <details><summary>هل تضمنون قبول المطالبة؟</summary><p>لا نعلن نسبة قبول قبل قياسها في تجربة فعلية. ما نعرضه هو ما قضت به اللجان في حالات مثل حالتك، بنص السابقة ورقمها.</p></details>
+        <details><summary>من أين تأتي السوابق؟</summary><p>من مدونة السوابق القضائية ومدونة المبادئ التي نشرتها الأمانة العامة للجان الفصل في أبريل 2026. كل اقتباس ورقم قرار يُطابَق حرفياً معهما قبل عرضه، وما لا يطابق يُحجب.</p></details>
+        <details><summary>ماذا عن ملفي الطبي؟</summary><p>يُعرض من الملف ما يخص المطالبة فقط. ويمكن للمريض تصدير ملخصه إلى ChatGPT Health بموافقته هو، ولا يُرسل شيء دون إذنه.</p></details>
+        <details><summary>هل الدخول عبر نفاذ حقيقي؟</summary><p>في نسخة العرض هذه خطوة نفاذ محاكاة، والحسابات والمنشآت والبيانات تجريبية مصطنعة.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="ln-cta rv">
+    <div class="ln-wrap"><h2>مطالبتك مرفوضة؟<br>ابدأ بالرد اليوم.</h2><button class="ln-blk" data-go>ابدأ عبر نفاذ</button></div>
+  </section>
+
+  <footer class="ln-ft">
+    <div class="ln-wrap ln-ft-g">
+      <div><div class="ln-logo"><svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="30" fill="#151515"/><path d="M33 72 V47 a17 17 0 0 1 34 0 V72" fill="none" stroke="#fff" stroke-width="9.5" stroke-linecap="round"/><circle cx="50" cy="53" r="8" fill="#E4F873"/></svg><b>سَنَد</b></div><p>سندك في المطالبات الطبية.<br>برمجان التأمين 2026 · هيئة التأمين</p></div>
+      <div><small>المنصة</small><a data-to="ln-how">كيف يعمل</a><a data-to="ln-impact">الأرقام</a><a data-to="ln-flow">المسار</a><a data-to="ln-faq">الأسئلة</a></div>
+      <div><small>المصادر</small><span>مدونة السوابق القضائية</span><span>مدونة المبادئ</span><span>تقرير سوق التأمين 2025</span></div>
+      <div><small>الفريق</small><span>عارف السحيمي</span><span>فهد آل الموسى</span><span>شيخة الفاضلي</span><span>أنس الجفري</span></div>
+    </div>
+    <div class="ln-wrap ln-ft-n">ليس استشارة قانونية · نسخة عرض ببيانات تجريبية</div>
+    <div class="ln-word" aria-hidden="true">سَنَد</div>
+  </footer>
   </div>
   <div class="ln-modal" id="lgModal"><div class="lg">
     <div class="top"><svg width="38" height="38" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="30" fill="#151515"/><path d="M33 72 V47 a17 17 0 0 1 34 0 V72" fill="none" stroke="#fff" stroke-width="9.5" stroke-linecap="round"/><circle cx="50" cy="53" r="8" fill="#E4F873"/></svg><b>الدخول عبر نفاذ</b><button class="ln-x" id="lgClose" aria-label="إغلاق">×</button></div>
@@ -664,6 +942,64 @@ function lgStep(n) { ["lg1", "lg2", "lg3", "lg4"].forEach((x, i) => $("#" + x).c
 $("#lgNafath").onclick = () => lgStep(2);
 document.querySelectorAll("#login [data-go]").forEach((b) => b.onclick = () => lgStep(2));
 $("#lgClose").onclick = () => lgStep(1);
+
+// ================= الصفحة الطولية: الحركة =================
+(function landingMotion() {
+  const L = $("#login"); if (!L) return;
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fmt = (el, v) => { const d = +(el.dataset.dec || 0); return (el.dataset.pre || "") + v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }) + (el.dataset.suf || ""); };
+  function countUp(el) {
+    const to = +el.dataset.count; if (RM) { el.textContent = fmt(el, to); return; }
+    const t0 = performance.now(), dur = 1500;
+    (function f(t) { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(el, to * e); if (p < 1) requestAnimationFrame(f); })(t0);
+  }
+  // مصفوفات النقاط والأعمدة
+  L.querySelectorAll(".ln-dots").forEach((g) => { const n = +g.dataset.n; g.innerHTML = Array.from({ length: n }, (_, i) => `<i style="transition-delay:${(i * 5) + 200}ms"></i>`).join(""); });
+  L.querySelectorAll(".ln-big").forEach((g) => { const k = [...Array(+g.dataset.w).fill("w"), ...Array(+g.dataset.s).fill("s"), ...Array(+g.dataset.c).fill("c")]; g.innerHTML = k.map((c, i) => `<i class="${c}" style="transition-delay:${i * 60 + 200}ms"></i>`).join(""); });
+  L.querySelectorAll(".ln-ticks").forEach((g) => { const n = +g.dataset.n; g.innerHTML = Array.from({ length: n }, (_, i) => `<i style="transition-delay:${i * 18 + 200}ms"></i>`).join(""); });
+  // أسباب الرفض الثمانية من قاعدة المعرفة
+  const hR = KB.reasons.filter((r) => r.track === "health");
+  $("#lnReasons").innerHTML = hR.map((r, i) => `<span style="transition-delay:${i * 70 + 300}ms">${esc(r.name)}</span>`).join("");
+  // الشريط المتحرك
+  const mq = ["<b>231</b> سابقة قضائية", "<b>93</b> مبدأً", "<b>1,255</b> صفحة من المدونتين", "<b>8</b> أسباب رفض طبية", "<b>5.80</b> ريال للرد", "<b>15%</b> بعد الصرف فقط", "كل استشهاد <b>مطابق حرفياً</b>", "ترافع عبر <b>محامٍ شريك مرخّص</b>", "تصدير إلى <b>ChatGPT Health</b> بموافقة المريض"];
+  const one = mq.map((x) => `<span>${x}</span><span>·</span>`).join(""); $("#lnMq").innerHTML = one + one;
+  // لمن سَنَد: الجدول
+  const PL = { "بانتظار رد الشركة": ["#F6D5C0", 1], "أُرسل الرد": ["#CFC8F3", 2], "التصعيد النظامي": ["#F3C6D3", 3], "صدر قرار ابتدائي": ["#F3C6D3", 3], "صُرف التعويض": ["#E4F873", 4] };
+  function rows(t) {
+    const own = t === "h" ? "hospital" : "patient";
+    const cs = DEMO.cases.filter((c) => (c.owner || "patient") === own).sort((a, b) => b.amount - a.amount);
+    $("#whoT").textContent = t === "h" ? "مطالبات المستشفى المرفوضة" : "دعاوى المريض";
+    $("#whoRows").innerHTML = cs.map((c, i) => { const r = checkCase(c); const p = PL[c.status] || ["#EEE", 1];
+      return `<div class="wr" style="transition-delay:${i * 90}ms"><code>${c.id}</code><div>${esc(r.reason.name)}<div class="pg"><i style="width:0" data-w="${p[1] * 25}"></i></div></div><span class="am">${c.amount.toLocaleString("en-US")}</span><span class="pl" style="background:${p[0]}">${esc(c.status)}</span></div>`; }).join("");
+    requestAnimationFrame(() => setTimeout(() => $("#whoRows").querySelectorAll(".wr").forEach((w) => { w.classList.add("in"); const b = w.querySelector(".pg i"); b.style.width = b.dataset.w + "%"; }), 60));
+  }
+  L.querySelectorAll(".wt").forEach((b) => b.onclick = () => { L.querySelectorAll(".wt").forEach((x) => x.classList.toggle("on", x === b)); rows(b.dataset.t); });
+  // الظهور عند التمرير
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const el = e.target; el.classList.add("in");
+    el.querySelectorAll("[data-count]").forEach(countUp); if (el.dataset.count != null) countUp(el);
+    if (el.classList.contains("ln-who-r")) rows(L.querySelector(".wt.on").dataset.t);
+    io.unobserve(el); }), { root: L, threshold: 0.2 });
+  L.querySelectorAll(".rv,.ln-word").forEach((el) => { if (!RM) el.querySelectorAll("[data-count]").forEach((c) => c.textContent = fmt(c, 0)); io.observe(el); });
+  // التنقل
+  const topOf = (el) => el.getBoundingClientRect().top - L.getBoundingClientRect().top + L.scrollTop;
+  const go = (id) => { const t = $("#" + id); if (t) L.scrollTo({ top: topOf(t) - 70, behavior: RM ? "auto" : "smooth" }); };
+  L.querySelectorAll("[data-to]").forEach((a) => a.onclick = () => go(a.dataset.to));
+  // المسار المثبّت + شريط التقدم
+  const pin = $("#ln-flow"), fill = $("#flFill"), stT = $("#flSt"), cols = pin.querySelectorAll(".cl"), sps = pin.querySelectorAll(".sp"), prog = $("#lnProg");
+  const ST = ["يقرأ سبب الرفض والملف الطبي", "يصوغ الرد بالسوابق والمرفقات", "يصعّد نظامياً حتى الصرف"];
+  let cur = -1;
+  function setStep(k) { if (k === cur) return; cur = k; fill.style.width = [33.4, 66.7, 100][k] + "%"; stT.textContent = ST[k];
+    cols.forEach((c) => c.classList.toggle("on", +c.dataset.k <= k)); sps.forEach((s) => s.classList.toggle("on", +s.dataset.k === k)); }
+  sps.forEach((s) => s.onclick = () => { const k = +s.dataset.k, span = pin.offsetHeight - L.clientHeight; L.scrollTo({ top: topOf(pin) + span * (k / 3 + 0.12), behavior: RM ? "auto" : "smooth" }); });
+  setStep(0);
+  function onScroll() {
+    const y = L.scrollTop, max = L.scrollHeight - L.clientHeight;
+    prog.style.width = (max > 0 ? (y / max) * 100 : 0) + "%"; L.classList.toggle("scr", y > 10);
+    const span = pin.offsetHeight - L.clientHeight, p = Math.min(1, Math.max(0, (y - topOf(pin)) / span));
+    setStep(p < 0.34 ? 0 : p < 0.67 ? 1 : 2);
+  }
+  L.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+})();
 $("#lgNext").onclick = () => { $("#lgCode").textContent = String(10 + Math.floor(Math.random() * 89)); lgStep(3); };
 $("#lgOk").onclick = () => lgStep(4);
 $("#accPat").textContent = DEMO.users.client.name; $("#accPatT").textContent = "مريض مؤمَّن له";
