@@ -23,8 +23,8 @@
     163,
     163
   ],
-  "avg_check_ms": 1.15,
-  "batch_10000_seconds": 12.4,
+  "avg_check_ms": 1.01,
+  "batch_10000_seconds": 20.6,
   "linked_precedents_effect": {
     "weakens_rejection": 45,
     "supports_rejection": 24,

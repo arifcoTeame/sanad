@@ -31,11 +31,19 @@ test("مركبات: بضاعة بفاتورة لاحقة ← R02 والقضاء 
 });
 
 test("مركبات: تخفيض بتقرير معاين الشركة ← R05 والقضاء يُضعف التخفيض", () => {
-  const r = run("D-2026-0152"); assert.equal(r.reason.code, "R05"); assert.equal(r.verdict, "W");
+  const r = e.check({ track: "motor", facts: "وقع حادث لمركبة الطرف الثالث، وقدّر تقرير تقدير الأضرار المعتمد التلفيات بمبلغ 31,000 ريال.", reason: "تخفيض التعويض إلى 19,000 ريال بناءً على تقرير معاين الشركة، لأن التقدير مبالغ فيه." }); assert.equal(r.reason.code, "R05"); assert.equal(r.verdict, "W");
 });
 
 test("صحي: حالة سابقة شُخّصت بعد بدء الوثيقة ← H01 والقضاء يُضعف الرفض", () => {
   const r = run("D-2026-0161"); assert.equal(r.track, "health"); assert.equal(r.reason.code, "H01"); assert.equal(r.verdict, "W");
+});
+
+test("صحي: حالة طارئة رُفضت بحجة أنها غير طارئة ← H05 والقضاء لصالح المؤمن له", () => {
+  const r = run("D-2026-0170"); assert.equal(r.reason.code, "H05"); assert.equal(r.verdict, "W");
+});
+
+test("صحي: خدمة علاجية رُفضت بحجة الاستثناء ← H04", () => {
+  const r = run("D-2026-0098"); assert.equal(r.reason.code, "H04"); assert.equal(r.verdict, "W");
 });
 
 test("صحي: طارئ خارج الشبكة ← H02", () => {
@@ -83,7 +91,7 @@ test("نتيجة القياس المحجوب مسجلة ولا تقل عن ال�
 });
 
 test("الفحص بالدفعة سريع: 1,000 مطالبة في أقل من 5 ثوانٍ", () => {
-  const rows = []; for (let i = 0; i < 250; i++) for (const c of demo.cases) rows.push({ claimNo: "C" + i, facts: c.facts, reason: c.reason, track: c.track });
+  const rows = []; for (let i = 0; i < 1000; i++) { const c = demo.cases[i % demo.cases.length]; rows.push({ claimNo: "C" + i, facts: c.facts, reason: c.reason, track: c.track }); }
   const t = Date.now(); const out = e.batch(rows);
   assert.equal(out.length, 1000); assert.ok(Date.now() - t < 5000);
   assert.ok(out.every((x) => x.gateOk));

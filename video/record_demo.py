@@ -87,9 +87,11 @@ async def main():
         await pg.type("#lgId", "1000000002", delay=70)
         await pg.click("#lgNext"); await pg.wait_for_timeout(1100)
         await pg.click("#lgOk"); await pg.wait_for_timeout(500)
+        await cap(pg, "حسابان: المريض المؤمَّن له، والمستشفى مقدم الخدمة", 1200)
+        await pg.click(".acct[data-role='patient']"); await pg.wait_for_timeout(400)
 
         # 2) دعاواي
-        await cap(pg, "دعاواي: موقفك في كل مطالبة بحسب قضاء اللجان، وصافيك بعد 15%", 2800)
+        await cap(pg, "دعاواي: موقفك في كل مطالبة طبية بحسب قضاء اللجان، وصافيك بعد 15%", 2800)
 
         # 3) مطالبة طبية: سكري وعدم إفصاح
         await pg.click("button[data-open='D-2026-0161']")
@@ -116,29 +118,45 @@ async def main():
 
         # 6) خطاب الاعتراض والتحقق
         await pg.click("#cTabs button[data-k='objection']")
-        await cap(pg, "خطاب الاعتراض جاهز: الوقائع من سجلك، والسوابق، والمرفقات", 3000)
+        await cap(pg, "① صياغة الرد في ثوانٍ بدل نحو 35 دقيقة يدوياً (افتراض)، بـ5.80 ريال للرد", 3200)
         txt = await pg.input_value("#oDraft")
         await move_to(pg, "#oDraft"); await press(pg, POS); EV.append(["click", time.monotonic() - t0])
         await pg.fill("#oDraft", txt.replace("418/أ/1442", "418/أ/1443"))
         for _ in range(4): EV.append(["key", time.monotonic() - t0]); await pg.wait_for_timeout(90)
         await pg.click("#oVerify")
         await scroll_to(pg, "#oGate .banner", 900)
-        await cap(pg, "رقم قرار محرّف؟ يُحجب، ولا يُعتمد الخطاب حتى يُصحَّح", 2600)
+        await cap(pg, "رقم قرار محرّف؟ يُحجب، ولا يُعتمد الرد حتى يُصحَّح", 2600)
         await pg.evaluate("window.scrollTo({top:0})"); await pg.wait_for_timeout(300)
         await pg.fill("#oDraft", txt)
         await pg.click("#oSave")
-        await cap(pg, "بعد التصحيح: كل استشهاد مطابق للمدونة، واعتُمد الخطاب", 2200)
+        await cap(pg, "بعد التصحيح: كل استشهاد مطابق للمدونة، واعتُمد الرد", 2200)
 
-        # 7) مطالبة مركبات: الموقع والصور
+        # 7) طارئ خارج الشبكة: مكان العلاج
         await pg.click("#cBack"); await pg.wait_for_timeout(400)
-        await pg.click("button[data-open='D-2026-0152']")
+        await pg.click("button[data-open='D-2026-0164']")
         await scroll_to(pg, ".loc", 1000)
-        await cap(pg, "مطالبة مركبات: موقع الحادث على الخريطة، وصوره ومخططه تُرفق بالاعتراض", 3000)
+        await cap(pg, "طارئ خارج الشبكة: مكان العلاج يثبت أنه أقرب مستشفى، وصور المستندات تُرفق بالخطاب", 3200)
 
         # 8) الأتعاب
         await pg.evaluate("window.scrollTo({top:0})"); await pg.wait_for_timeout(300)
+        await pg.click("#cBack"); await pg.wait_for_timeout(400)
+        await pg.click("button[data-open='D-2026-0098']")
         await pg.click("#cTabs button[data-k='fee']")
-        await cap(pg, "لا رسوم مقدّمة: 15% من المبلغ بعد صرفه فقط، وإن لم يُصرف لا تدفع شيئاً", 3200)
+        await cap(pg, "الرسوم: ① 5.80 ريال للرد، ② التصعيد النظامي 15% بعد الصرف فقط", 3200)
+
+        # 9) حساب المستشفى
+        await pg.evaluate("window.scrollTo({top:0})")
+        await pg.click("#logout"); await pg.wait_for_timeout(300)
+        await pg.click("#lgNafath"); await pg.click("#lgNext"); await pg.wait_for_timeout(500); await pg.click("#lgOk"); await pg.wait_for_timeout(300)
+        await pg.click(".acct[data-role='hospital']")
+        await cap(pg, "وللمستشفى: مطالباته المرفوضة عن مرضاه، وموقف كل منها بقضاء اللجان", 2800)
+        await pg.click("button[data-open='D-2026-0181']")
+        await pg.click("#cTabs button[data-k='objection']")
+        await cap(pg, "① رد المستشفى عن كل مراجع يُصاغ في ثوانٍ بالملف الطبي والسوابق: 5.80 ريال", 2800)
+        await pg.click("#oSave"); await pg.wait_for_timeout(500)
+        await scroll_to(pg, "#oEsc", 900)
+        await pg.click("#oEsc"); await pg.wait_for_timeout(500)
+        await cap(pg, "② رفضت الشركة؟ التصعيد النظامي بالسوابق والملف الطبي حتى الصرف، والترافع عبر محامٍ شريك: 15%", 3200)
         EV.append(["end", time.monotonic() - t0])
         json.dump(EV, open(os.path.join(OUT, "demo_events.json"), "w"))
         await ctx.close()
