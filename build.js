@@ -9,6 +9,11 @@ for (const w of [400, 600, 700, 800]) for (const sub of ["arabic", "latin"]) {
   if (!fs.existsSync(f)) continue;
   fonts += `@font-face{font-family:Cairo;font-weight:${w};font-display:swap;src:url(data:font/woff2;base64,${fs.readFileSync(f).toString("base64")}) format("woff2");${sub === "arabic" ? "unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;" : ""}}\n`;
 }
+for (const w of [400, 700, 800]) for (const sub of ["arabic", "latin"]) {
+  const f = path.join(fontDir, `alexandria-${sub}-${w}-normal.woff2`);
+  if (!fs.existsSync(f)) continue;
+  fonts += `@font-face{font-family:Alexandria;font-weight:${w};font-display:swap;src:url(data:font/woff2;base64,${fs.readFileSync(f).toString("base64")}) format("woff2");${sub === "arabic" ? "unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;" : ""}}\n`;
+}
 const kb = JSON.parse(r("data/kb.json"));
 const evalPath = path.join(__dirname, "eval/results.json");
 const ev = fs.existsSync(evalPath) ? JSON.parse(fs.readFileSync(evalPath, "utf8")) : null;

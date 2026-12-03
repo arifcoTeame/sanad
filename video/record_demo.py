@@ -6,7 +6,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.dirname(os.path.abspath(__file__))
 VID = os.path.join(OUT, "raw_demo")
 CAP = """(t)=>{let c=document.getElementById('cap');if(!c){c=document.createElement('div');c.id='cap';
-c.style.cssText='position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:rgba(6,78,59,.94);color:#fff;font:700 21px Cairo;padding:10px 26px;border-radius:14px;z-index:99;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:80%;text-align:center;transition:opacity .3s';
+c.style.cssText='position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:rgba(21,21,21,.92);color:#fff;font:700 21px Alexandria,Cairo;padding:12px 28px;border-radius:999px;z-index:99;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:80%;text-align:center;transition:opacity .3s';
 document.body.appendChild(c);}c.style.opacity=t?1:0;if(t)c.textContent=t;}"""
 
 CUR = """()=>{if(document.getElementById('fakeCur'))return;
@@ -15,7 +15,7 @@ c.innerHTML='<svg width="28" height="32" viewBox="0 0 28 32"><path d="M3 2 L3 25
 c.style.cssText='position:fixed;left:0;top:0;z-index:2147483647;pointer-events:none;transform:translate(1200px,700px);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));transform-origin:3px 2px';
 document.body.appendChild(c);
 const r=document.createElement('div');r.id='fakeRip';
-r.style.cssText='position:fixed;left:0;top:0;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:rgba(5,150,105,.28);border:2px solid rgba(5,150,105,.85);z-index:2147483646;pointer-events:none;opacity:0';
+r.style.cssText='position:fixed;left:0;top:0;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:rgba(228,248,115,.45);border:2px solid rgba(21,21,21,.85);z-index:2147483646;pointer-events:none;opacity:0';
 document.body.appendChild(r);}"""
 MOVE = """([x,y,ms])=>{const c=document.getElementById('fakeCur');c.style.transition='transform '+ms+'ms cubic-bezier(.25,.75,.3,1)';c.style.transform='translate('+(x-3)+'px,'+(y-2)+'px)';}"""
 PRESS = """([x,y])=>{const r=document.getElementById('fakeRip'),c=document.getElementById('fakeCur');r.style.left=x+'px';r.style.top=y+'px';

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%230F4C3A%27/%3E%3Cpath d=%27M33 72 V47 a17 17 0 0 1 34 0 V72%27 fill=%27none%27 stroke=%27white%27 stroke-width=%279.5%27 stroke-linecap=%27round%27/%3E%3Ccircle cx=%2750%27 cy=%2753%27 r=%278%27 fill=%27%237FCFB0%27/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2730%27 fill=%27%23151515%27/%3E%3Cpath d=%27M33 72 V47 a17 17 0 0 1 34 0 V72%27 fill=%27none%27 stroke=%27white%27 stroke-width=%279.5%27 stroke-linecap=%27round%27/%3E%3Ccircle cx=%2750%27 cy=%2753%27 r=%278%27 fill=%27%23E4F873%27/%3E%3C/svg%3E">
 <meta name="description" content="سَنَد: سندك أمام شركة التأمين في المطالبات الطبية، بما قضت به لجان الفصل التأمينية.">
-<title>سَنَد · سندك في المطالبات الطبية</title>
+<title>سَنَد · مطالبات مرفوضة تعود جاهزة للصرف</title>
 <style>
 /*__FONTS__*/
 :root{--ink:#0F172A;--muted:#475569;--faint:#94A3B8;--line:#E2E8F0;--bg:#F1F5F9;--card:#fff;--brand:#064E3B;--brand2:#059669;--mint:#34D399;--mintbg:#ECFDF5;--red:#B91C1C;--redbg:#FEF2F2;--amber:#B45309;--amberbg:#FFFBEB;--gold:#F5B700}
@@ -171,17 +171,136 @@ footer{text-align:center;font-size:12px;color:var(--faint);padding:0 20px 24px}
 .mini{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mini input{padding:7px 10px}
 .st.p{background:#DCFCE7;color:#166534}
 @media(max-width:980px){.grid,.cols,.kpis,.fee,.prof{grid-template-columns:1fr}nav button{padding:6px 9px}}
+
+/* ===== هوية سَنَد الدافئة (العيّنة 3) ===== */
+:root{--ink:#151515;--muted:#55555A;--faint:#8E8E95;--line:#E7E5EE;--bg:#F4F3EE;--card:#fff;--brand:#151515;--brand2:#7A6FD6;--mint:#E4F873;--mintbg:#F3FADB;--lav:#B7ACEF;--lavbg:#EEEBFB;--lime:#E4F873;--red:#B4234A;--redbg:#FCE9EF;--amber:#A35A16;--amberbg:#FBEDE2}
+html{background:#F2F1EE}
+body{font-family:Alexandria,Cairo,system-ui,sans-serif;background:linear-gradient(110deg,#ECE9F8 0%,#F1F2EE 45%,#F7F7EC 100%);min-height:100vh;color:var(--ink);font-size:14.5px}
+textarea,.draft,#printArea pre{font-family:Cairo,Alexandria,sans-serif}
+header{background:rgba(255,255,255,.72);backdrop-filter:blur(14px);color:var(--ink);border-bottom:1px solid rgba(21,21,21,.06);padding:12px 40px}
+.brand b{font-weight:800;font-size:25px}.brand small{color:var(--muted);font-weight:400}
+.ver{background:var(--lime);color:#151515}
+nav{background:transparent;gap:4px}
+nav button{color:#333;font-weight:400;border-radius:999px;padding:8px 16px}
+nav button.on{background:#151515;color:#fff}
+.user{color:var(--muted)}.user b{color:var(--ink)}
+.user button{background:#151515;color:#fff;border-radius:999px;padding:6px 14px}
+main{max-width:1320px}
+.card,.kpi,.prec,.lib-card,.loc{border-radius:22px;border:1px solid rgba(21,21,21,.06);box-shadow:0 6px 22px rgba(40,30,90,.06)}
+.card h2,.sec-title{color:var(--ink);font-weight:800}
+.sec-title:before{background:var(--lav)}
+.btn{background:#151515;border-radius:999px;font-weight:700}
+.btn:hover{background:#000}
+.btn.ghost{background:#fff;color:#151515;border:1.5px solid #151515;border-radius:999px;font-weight:700}
+.btn.ghost:hover{background:var(--lime)}
+#oEsc,#paySave{background:var(--lime)!important;color:#151515!important;border-color:var(--lime)!important}
+.big{color:#151515;font-weight:800}
+.kpi:nth-child(1){background:#EEEBFB}.kpi:nth-child(2){background:#E6F5EE}.kpi:nth-child(3){background:#FBEDE2}.kpi:nth-child(4){background:#F3FADB}
+.tbl th{background:#151515;font-weight:700}
+.tbl td{border-color:#EEEDF2}
+.chip{border-radius:999px;font-weight:700}
+.chip.S,.chip.ok{background:#E9F8C2;color:#2F4A00;border-color:#D6EE8E}
+.chip.W,.chip.bad{background:var(--redbg);color:var(--red);border-color:#F6C9D6}
+.chip.C{background:var(--amberbg);color:var(--amber);border-color:#F2D3BC}
+.v-W{background:#F3FADB;border:1px solid #DCEFA0}.v-W .ic{background:#151515;color:var(--lime)}.v-W h3{color:#151515}
+.v-S{background:var(--redbg);border:1px solid #F6C9D6}.v-S .ic{background:var(--red);color:#fff}.v-S h3{color:var(--red)}
+.v-C{background:var(--amberbg);border:1px solid #F2D3BC}.v-C .ic{background:var(--amber);color:#fff}.v-C h3{color:var(--amber)}
+.verdict{border-radius:22px}
+.quote{border-inline-start-color:var(--lav);background:#F7F6FC}
+.banner{border-radius:14px}.banner.ok{background:#F3FADB;color:#2F4A00}.banner.warn{background:#EEEBFB;color:#3B2F86;border-color:#D8D2F6}
+.hint{background:#F5F4FB;border-color:#E3DFF7;color:#2E2A4A;border-radius:14px}
+.tabs button{font-weight:400;border-radius:999px 999px 0 0}.tabs button.on{color:#151515;border-bottom-color:#151515;font-weight:700}
+.st{border-radius:999px}.st.w{background:var(--amberbg);color:var(--amber)}.st.d{background:#EEEBFB;color:#3B2F86}.st.a{background:#151515;color:var(--lime)}.st.p{background:#E9F8C2;color:#2F4A00}
+.ref{color:#151515;border-bottom:2px solid var(--lav);font-weight:700}
+.ref:hover{background:var(--lavbg)}
+.retbar{background:#151515;border-radius:999px}.retbar button{background:var(--lime);color:#151515;border-radius:999px}
+.lib-card .hd b{color:#151515}.lib-card summary,.lib-card .cited{color:#3B2F86}
+.loc .pin{background:#151515;color:var(--lime)}
+.gpt{background:#EEEBFB;border-color:#D8D2F6;border-radius:22px}.gpt h2{color:#151515!important}
+.fee div{border-radius:16px;background:#FAFAF7}.fee b{color:#151515}
+ul.ev li:before{border-color:#151515;border-radius:6px}ul.ev.info li:before{background:var(--lav)}
+.tl li:before{background:var(--lav)}.tl li b{color:#151515}
+.seg button.on{color:#151515}.seg{border-radius:999px}.seg button{border-radius:999px}
+input,textarea,select{border-radius:14px;border-color:#DAD8E3}
+input:focus,textarea:focus{border-color:#7A6FD6;box-shadow:0 0 0 3px rgba(122,111,214,.18)}
+.ben-reasons button{border-radius:16px}.ben-reasons button.on{background:var(--lavbg);border-color:var(--lav);color:#151515}
+.steps li:before{background:#151515;color:var(--lime)}
+.back{color:#151515}
+footer{color:var(--faint)}
+/* ===== الصفحة الأولى ===== */
+#login{position:fixed;inset:0;z-index:50;overflow:auto;background:linear-gradient(110deg,#E7E4F7 0%,#EEF0EC 45%,#F6F6E9 100%);display:block}
+#login.hide{display:none}
+.ln-nav{height:78px;display:flex;align-items:center;padding:0 72px;gap:26px}
+.ln-logo{display:flex;align-items:center;gap:10px}.ln-logo b{font-weight:800;font-size:27px}
+.ln-nav a{font-size:15px;color:#333;cursor:pointer}.ln-sp{flex:1}
+.ln-blk{background:#151515;color:#fff;border:0;border-radius:999px;padding:12px 22px;font-size:15px;cursor:pointer}
+.ln-hero{display:grid;grid-template-columns:1fr 560px;padding:44px 72px 0;gap:30px;max-width:1440px;margin:0 auto}
+.ln-txt h1{font-size:64px;line-height:1.22;font-weight:800;letter-spacing:-.5px}
+.ln-sub{font-size:18.5px;color:#3B3B3B;line-height:1.8;margin:22px 0 30px;max-width:560px}
+.ln-lime{background:var(--lime);border:0;border-radius:999px;padding:18px 34px;font-weight:700;font-size:17px;cursor:pointer}
+.ln-lime:hover{filter:brightness(.96)}
+.ln-ghost{background:transparent;border:1.5px solid #151515;border-radius:999px;padding:16px 28px;font-size:16px;margin-inline-start:12px;cursor:pointer}
+.ln-fees{display:flex;gap:18px;margin-top:22px;font-size:14px;color:#444;flex-wrap:wrap}.ln-fees span{background:rgba(255,255,255,.65);border-radius:999px;padding:7px 14px}
+.ln-src{margin-top:34px;font-size:13.5px;color:#555}.ln-src div{display:flex;gap:30px;margin-top:10px;font-weight:700;font-size:15.5px;color:#2b2b2b}
+.ln-art{position:relative;height:600px}
+.ln-blob{position:absolute;inset:30px 0 0 30px;background:#B7ACEF;border-radius:46% 54% 40% 60%/50% 40% 60% 50%}
+.ln-phone{position:absolute;left:140px;top:20px;width:290px;height:570px;background:#111;border-radius:42px;padding:12px;box-shadow:0 30px 60px rgba(40,30,90,.3)}
+.ln-scr{background:#FAFAF7;border-radius:32px;height:100%;padding:26px 16px;overflow:hidden}
+.ln-scr .h{font-weight:800;font-size:18px}.ln-scr .s{font-size:12px;color:#666;margin-bottom:14px}
+.ln-scr .cm{background:#fff;border-radius:18px;padding:13px;box-shadow:0 4px 14px rgba(0,0,0,.06);margin-bottom:11px}
+.ln-scr .cm b{font-size:14px;display:block}.ln-scr .cm span{font-size:11.5px;color:#666;display:block}.ln-scr u{text-decoration:none;border-bottom:1.5px solid #B7ACEF;font-weight:700}
+.ln-scr .stp{display:flex;gap:6px;margin:9px 0 3px}.ln-scr .stp i{flex:1;height:6px;border-radius:9px;background:#E9E9E3}.ln-scr .stp i.on{background:#151515}
+.ln-scr .lm{background:var(--lime);border-radius:12px;padding:10px 12px;font-size:12.5px;font-weight:700}
+.ln-fl{position:absolute;background:#fff;border-radius:14px;padding:12px 16px;font-weight:700;font-size:15px;display:flex;gap:10px;align-items:center;box-shadow:0 12px 30px rgba(0,0,0,.12)}
+.ln-fl .c{width:30px;height:30px;border-radius:9px;background:var(--lime);display:flex;align-items:center;justify-content:center}
+.ln-fl.f1{right:-10px;top:110px}.ln-fl.f2{left:-20px;top:420px}
+.ln-cats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:40px 72px 0;max-width:1440px;margin:0 auto}
+.ln-cat{height:150px;border:0;border-radius:22px 22px 0 0;padding:18px 20px;font-weight:700;font-size:17px;position:relative;text-align:right;cursor:pointer;font-family:inherit;color:#151515;line-height:1.35}
+.ln-cat span{position:absolute;bottom:16px;right:20px;background:var(--lime);border-radius:999px;padding:6px 14px;font-size:12.5px}
+.ln-cat:hover{transform:translateY(-4px);transition:.2s}
+.ln-modal{display:none;position:fixed;inset:0;background:rgba(21,21,21,.35);backdrop-filter:blur(6px);align-items:center;justify-content:center;z-index:60}
+.ln-modal.on{display:flex}
+.lg{border-radius:28px;width:440px;box-shadow:0 30px 80px rgba(20,10,60,.3)}
+.lg .top b{color:#151515;font-size:22px}
+.ln-x{margin-inline-start:auto;background:#F1F0F5;border:0;border-radius:50%;width:34px;height:34px;font-size:20px;cursor:pointer}
+.code2{color:#151515}
+.acct{border-radius:18px}.acct:hover{background:var(--lavbg);border-color:var(--lav)}
+.sim{background:#F5F4FB;border-color:#E3DFF7;color:#3B2F86;border-radius:12px}
+@media(max-width:1100px){.ln-hero{grid-template-columns:1fr}.ln-art{display:none}.ln-cats{grid-template-columns:1fr 1fr}.ln-txt h1{font-size:44px}.ln-nav a{display:none}}
 </style>
 </head>
 <body>
 <div id="login">
-  <div class="lg">
-    <div class="top"><svg width="44" height="44" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0F4C3A"/><path d="M33 72 V47 a17 17 0 0 1 34 0 V72" fill="none" stroke="#fff" stroke-width="9.5" stroke-linecap="round"/><circle cx="50" cy="53" r="8" fill="#7FCFB0"/></svg><b>سَنَد</b></div>
-    <p class="sub">سندك أمام شركة التأمين في المطالبات الطبية، للمريض وللمستشفى: نحلل سبب الرفض بأدوات نظامية (مدونتا لجان الفصل)، ونجهّز الاعتراض والاستئناف بالملف الطبي ومرفقاته.</p>
-    <div class="step on" id="lg1">
-      <button class="nfz" id="lgNafath">الدخول عبر النفاذ الوطني الموحد</button>
-      <p class="disc" style="margin-top:12px">① صياغة الرد: 5.80 ريال للرد · ② التصعيد النظامي: 15% بعد الصرف فقط.</p>
+  <div class="ln-nav"><div class="ln-logo"><svg width="38" height="38" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="30" fill="#151515"/><path d="M33 72 V47 a17 17 0 0 1 34 0 V72" fill="none" stroke="#fff" stroke-width="9.5" stroke-linecap="round"/><circle cx="50" cy="53" r="8" fill="#E4F873"/></svg><b>سَنَد</b></div><span class="ln-sp"></span><a data-go>كيف يعمل</a><a data-go>ما نغطيه</a><a data-go>للمستشفيات</a><a data-go>السوابق</a><button class="ln-blk" data-go>ابدأ عبر نفاذ</button></div>
+  <div class="ln-hero">
+    <div class="ln-txt">
+      <h1>مطالبات مرفوضة،<br>تعود جاهزة للصرف.</h1>
+      <p class="ln-sub">سَنَد يقرأ سبب الرفض والملف الطبي، ويصوغ الرد بما قضت به لجان الفصل في حالات مثلها. وإن رُفض الرد، نصعّد نظامياً حتى الصرف.</p>
+      <button class="ln-lime" id="lgNafath">ابدأ عبر نفاذ</button><button class="ln-ghost" data-go>هل أنت مستشفى؟</button>
+      <div class="ln-fees"><span>① صياغة الرد: <b>5.80 ريال</b></span><span>② التصعيد النظامي: <b>15% بعد الصرف فقط</b></span></div>
+      <div class="ln-src">مبني على مصادر رسمية:<div><span>مدونة السوابق القضائية</span><span>مدونة المبادئ</span><span>نفاذ</span></div></div>
     </div>
+    <div class="ln-art"><div class="ln-blob"></div>
+      <div class="ln-phone"><div class="ln-scr">
+        <div class="h">مطالبتي</div><div class="s">سكري · رُفضت بحجة «حالة سابقة»</div>
+        <div class="cm"><b>قضاء اللجان لصالحك</b><span>التشخيص بعد بدء الوثيقة · <u>168/س.ت</u></span><div class="stp"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><span>① الرد جاهز</span></div>
+        <div class="cm"><b>مرفقاتك</b><span>السجل الطبي · تحليل ما قبل التأمين 5.6%</span></div>
+        <div class="cm"><b>الرسوم</b><span>5.80 ريال للرد · 15% بعد الصرف فقط</span></div>
+        <div class="lm">✓ اعتمد الرد وأرسله</div>
+      </div></div>
+      <div class="ln-fl f1"><span class="c">✓</span>الرد جاهز في ثوانٍ</div>
+      <div class="ln-fl f2"><span class="c">§</span>كل استشهاد مطابق للمدونة</div>
+    </div>
+  </div>
+  <div class="ln-cats">
+    <button class="ln-cat" data-go style="background:#CFC8F3">حالة سابقة<br>أو عدم إفصاح<span>ابدأ ←</span></button>
+    <button class="ln-cat" data-go style="background:#BFE7D4">علاج خارج<br>الشبكة<span>ابدأ ←</span></button>
+    <button class="ln-cat" data-go style="background:#F6D5C0">حالة طارئة<br>رُفضت<span>ابدأ ←</span></button>
+    <button class="ln-cat" data-go style="background:#F3C6D3">خدمة قالوا<br>إنها مستثناة<span>ابدأ ←</span></button>
+  </div>
+  <div class="ln-modal" id="lgModal"><div class="lg">
+    <div class="top"><svg width="38" height="38" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="30" fill="#151515"/><path d="M33 72 V47 a17 17 0 0 1 34 0 V72" fill="none" stroke="#fff" stroke-width="9.5" stroke-linecap="round"/><circle cx="50" cy="53" r="8" fill="#E4F873"/></svg><b>الدخول عبر نفاذ</b><button class="ln-x" id="lgClose" aria-label="إغلاق">×</button></div>
+    <div class="step" id="lg1"></div>
     <div class="step" id="lg2">
       <label>رقم الهوية الوطنية أو الإقامة</label>
       <input id="lgId" inputmode="numeric" maxlength="10" value="1000000002">
@@ -193,16 +312,16 @@ footer{text-align:center;font-size:12px;color:var(--faint);padding:0 20px 24px}
       <button class="btn" id="lgOk">تم التحقق</button>
     </div>
     <div class="step" id="lg4">
-      <p style="font-weight:800;color:var(--brand)">اختر الحساب</p>
-      <button class="acct" data-role="patient"><span class="av" style="background:var(--brand2)">ف</span><span><b id="accPat"></b><br><small id="accPatT" style="color:var(--muted)"></small></span></button>
-      <button class="acct" data-role="hospital"><span class="av">ع</span><span><b id="accHos"></b><br><small id="accHosT" style="color:var(--muted)"></small></span></button>
+      <p style="font-weight:800">اختر الحساب</p>
+      <button class="acct" data-role="patient"><span class="av" style="background:#B7ACEF;color:#151515">ف</span><span><b id="accPat"></b><br><small id="accPatT" style="color:var(--muted)"></small></span></button>
+      <button class="acct" data-role="hospital"><span class="av" style="background:#E4F873;color:#151515">ع</span><span><b id="accHos"></b><br><small id="accHosT" style="color:var(--muted)"></small></span></button>
     </div>
     <div class="sim">نسخة العرض: خطوة نفاذ هنا محاكاة ولا تتصل بالخدمة الفعلية، والحسابات والبيانات والمنشآت تجريبية مصطنعة.</div>
-  </div>
+  </div></div>
 </div>
 <header>
   <div class="brand">
-    <svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#fff"/><rect x="9" y="9" width="82" height="82" rx="16" fill="#0F4C3A"/><path d="M33 72 V47 a17 17 0 0 1 34 0 V72" fill="none" stroke="#fff" stroke-width="9.5" stroke-linecap="round"/><circle cx="50" cy="53" r="8" fill="#7FCFB0"/></svg>
+    <svg width="38" height="38" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="30" fill="#151515"/><path d="M33 72 V47 a17 17 0 0 1 34 0 V72" fill="none" stroke="#fff" stroke-width="9.5" stroke-linecap="round"/><circle cx="50" cy="53" r="8" fill="#E4F873"/></svg>
     <div><b>سَنَد <span class="ver">الإصدار 1.0</span></b><small>سندك في المطالبات الطبية</small></div>
   </div>
   <nav id="nav"></nav>
@@ -363,7 +482,7 @@ const BV = {
 const CL0 = { W: "لصالحك", S: "لصالح الشركة", C: "بحسب المستندات" };
 const CL = new Proxy(CL0, { get: (o, k) => k === "W" && ROLE === "hospital" ? "لصالح المستشفى" : o[k] });
 function precCard(p) {
-  return `<div class="prec"><div class="hd"><b>السابقة ${ref(p.code)}</b><span class="chip ${p.effect}">${p.effect === "W" ? "لصالح المطالِب" : p.effect === "S" ? "لصالح الشركة" : "بحسب المستندات"}</span><span class="chip ok">✓ مطابق للمدونة</span></div>
+  return `<div class="prec"><div class="hd"><b>السابقة ${ref(p.code)}</b><span class="chip ${p.effect === "W" ? "S" : p.effect === "S" ? "W" : "C"}">${p.effect === "W" ? "لصالح المطالِب" : p.effect === "S" ? "لصالح الشركة" : "بحسب المستندات"}</span><span class="chip ok">✓ مطابق للمدونة</span></div>
   <div class="meta">القرار الاستئنافي ${ref(p.code, p.appeal_no)} · ص ${p.page}</div>
   <div class="quote">${esc(p.statement)}</div><div class="note">الخلاصة: ${esc(p.note)}</div></div>`;
 }
@@ -541,8 +660,10 @@ function alertBox(msg) { const t = $("#aGate") || $("#oGate"); if (!t) return; c
 function download(name, text, type) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: type || "text/plain;charset=utf-8" })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
 
 // ================= الدخول (محاكاة نفاذ) =================
-function lgStep(n) { ["lg1", "lg2", "lg3", "lg4"].forEach((x, i) => $("#" + x).classList.toggle("on", i + 1 === n)); }
+function lgStep(n) { ["lg1", "lg2", "lg3", "lg4"].forEach((x, i) => $("#" + x).classList.toggle("on", i + 1 === n)); $("#lgModal").classList.toggle("on", n > 1); }
 $("#lgNafath").onclick = () => lgStep(2);
+document.querySelectorAll("#login [data-go]").forEach((b) => b.onclick = () => lgStep(2));
+$("#lgClose").onclick = () => lgStep(1);
 $("#lgNext").onclick = () => { $("#lgCode").textContent = String(10 + Math.floor(Math.random() * 89)); lgStep(3); };
 $("#lgOk").onclick = () => lgStep(4);
 $("#accPat").textContent = DEMO.users.client.name; $("#accPatT").textContent = "مريض مؤمَّن له";
