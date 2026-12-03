@@ -24,7 +24,7 @@ test("التصنيف يبقى داخل المسار", () => {
   assert.ok(m.every((x) => x.code.startsWith("R")));
 });
 
-test("مركبات: بضاعة بفاتورة لاحقة ← R02 والقضاء يعضد الرفض (سَنَد يصارح العميل بضعف موقفه)", () => {
+test("مركبات: بضاعة بفاتورة لاحقة ← R02 وأحكام اللجان لصالح الشركة (سَنَد يصارح العميل بضعف موقفه)", () => {
   const r = e.check({ track: "motor", facts: "تعرضت شاحنة الطرف الثالث المحمّلة ببضاعة (مواد غذائية) لحادث مروري، وأُدين قائد المركبة المؤمن عليها لدينا بكامل المسؤولية بحسب تقرير نجم. قدّم الطرف الثالث فاتورة شراء البضاعة بقيمة 86,000 ريال، والفاتورة مؤرخة بعد الحادث بأسبوعين، ولا يظهر فيها ما يربطها بالشحنة.", reason: "رفض التعويض عن البضاعة لعدم إثبات ماهيتها وملكيتها وصلة تلفها بالحادث، لأن الفاتورة لاحقة للحادث." });
   assert.equal(r.reason.code, "R02"); assert.equal(r.verdict, "S");
   assert.equal(r.precedents[0].code, "99/س.ت");
@@ -95,4 +95,19 @@ test("الفحص بالدفعة سريع: 1,000 مطالبة في أقل من 5 
   const t = Date.now(); const out = e.batch(rows);
   assert.equal(out.length, 1000); assert.ok(Date.now() - t < 5000);
   assert.ok(out.every((x) => x.gateOk));
+});
+
+test("دفعة الرفض التجريبية للمستشفى: كل رفض يُصنّف ضمن سببه، وكل اعتراض يجتاز فحص المراجع", () => {
+  const want = { "D-2026-0201": "H05", "D-2026-0204": "H01", "D-2026-0207": "H04", "D-2026-0209": "H02", "D-2026-0212": "H07" };
+  for (const c of demo.nphiesBatch.cases) {
+    const r = e.check({ facts: c.facts, reason: c.reason, track: c.track });
+    assert.equal(r.reason.code, want[c.id], c.id);
+    assert.equal(r.gate.ok, true, c.id);
+    assert.equal(c.owner, "hospital");
+  }
+});
+
+test("الرسوم نسبة من المسترد فقط: لا رسوم ثابتة للرد", () => {
+  assert.equal(demo.fee.rate, 0.15);
+  assert.equal(demo.fee.draft, undefined);
 });

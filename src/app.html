@@ -167,7 +167,6 @@ footer{text-align:center;font-size:12px;color:var(--faint);padding:0 20px 24px}
 .loc .pin{width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
 .attrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 .fee{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}.fee div{background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:10px 12px}.fee b{display:block;font-size:22px;color:var(--brand);direction:ltr;unicode-bidi:isolate;text-align:right}.fee span{font-size:12.5px;color:var(--muted)}
-.gpt{background:#F0FDFA;border:1px solid #99F6E4;border-radius:14px;padding:14px 16px}
 .mini{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mini input{padding:7px 10px}
 .st.p{background:#DCFCE7;color:#166534}
 @media(max-width:980px){.grid,.cols,.kpis,.fee,.prof{grid-template-columns:1fr}nav button{padding:6px 9px}}
@@ -216,7 +215,6 @@ main{max-width:1320px}
 .retbar{background:#151515;border-radius:999px}.retbar button{background:var(--lime);color:#151515;border-radius:999px}
 .lib-card .hd b{color:#151515}.lib-card summary,.lib-card .cited{color:#3B2F86}
 .loc .pin{background:#151515;color:var(--lime)}
-.gpt{background:#EEEBFB;border-color:#D8D2F6;border-radius:22px}.gpt h2{color:#151515!important}
 .fee div{border-radius:16px;background:#FAFAF7}.fee b{color:#151515}
 ul.ev li:before{border-color:#151515;border-radius:6px}ul.ev.info li:before{background:var(--lav)}
 .tl li:before{background:var(--lav)}.tl li b{color:#151515}
@@ -227,6 +225,49 @@ input:focus,textarea:focus{border-color:#7A6FD6;box-shadow:0 0 0 3px rgba(122,11
 .steps li:before{background:#151515;color:var(--lime)}
 .back{color:#151515}
 footer{color:var(--faint)}
+
+/* ===== واجهة المريض ===== */
+.hello h2{font-size:26px;font-weight:800}.hello p{color:var(--muted);margin-bottom:14px}
+.kpis.k3{grid-template-columns:repeat(3,1fr)}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px;margin-top:16px}
+.pcard{background:#fff;border-radius:24px;padding:20px 22px;box-shadow:0 6px 22px rgba(40,30,90,.07);border:1px solid rgba(21,21,21,.06);display:flex;flex-direction:column;gap:10px}
+.pcard .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.pcard .top b{font-size:18px;display:block}.pcard .top small{color:var(--muted);font-size:13px}
+.pcard .amt{font-size:30px;font-weight:800;line-height:1}.pcard .amt small{font-size:14px;font-weight:400;color:var(--muted)}
+.pcard .btn{width:auto;margin:0}
+.psteps{display:flex;gap:6px;margin:6px 0 4px}.psteps span{flex:1;font-size:12px;color:var(--faint);text-align:center}
+.psteps span i{display:block;height:7px;border-radius:9px;background:#E9E9E3;margin-bottom:5px}
+.psteps span.done i{background:#151515}.psteps span.on i{background:var(--lav)}.psteps span.on{color:#151515;font-weight:700}.psteps span.done{color:#151515}
+.next{background:#F3FADB;border-radius:16px;padding:10px 14px}.next span{display:block;font-size:12px;color:#4A5D12}.next b{font-size:14.5px}
+.next.slim{display:flex;align-items:center;gap:12px;margin:10px 0 4px}.next.slim span{display:inline}.next.slim b{flex:1}
+details.more{margin-top:14px;background:#fff;border-radius:18px;padding:12px 16px;border:1px solid rgba(21,21,21,.06)}
+details.more summary{cursor:pointer;font-weight:700;color:#3B2F86}
+/* ===== واجهة المستشفى ===== */
+body.hos{background:#EFF0EC}
+body.hos header{background:#151515;color:#fff;border-bottom:0}
+body.hos .brand b{color:#fff}body.hos .brand small{color:var(--lime)}
+body.hos nav button{color:#D8D8D8}body.hos nav button.on{background:var(--lime);color:#151515}
+body.hos .user,body.hos .user b{color:#fff}body.hos .user button{background:var(--lime);color:#151515}
+body.hos .card,body.hos .kpi,body.hos .prec,body.hos .lib-card{border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+body.hos .verdict{border-radius:14px}
+.ledger{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0}
+.ledger .lc{background:#fff;border-radius:14px;padding:12px 14px;position:relative;border:1px solid rgba(21,21,21,.07)}
+.ledger .lc span{display:block;font-size:12.5px;color:var(--muted)}.ledger .lc b{font-size:22px;font-weight:800}.ledger .lc small{font-size:12px;color:var(--faint);margin-inline-start:4px}
+.ledger .lc i{position:absolute;left:-12px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--faint);z-index:1}
+.ledger .lc.lcfee{background:#151515;color:#fff}.ledger .lc.lcfee span,.ledger .lc.lcfee small{color:var(--lime)}
+.pipe{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pipe button{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid rgba(21,21,21,.08);border-radius:12px;padding:6px 10px;cursor:pointer;font-family:inherit}
+.pipe button.on{outline:2px solid #151515}.pipe button b{font-size:16px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.filters input{width:260px}.filters select{width:auto;max-width:280px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.hos-tbl td,.hos-tbl th{font-size:13px;vertical-align:top}.hos-tbl input[type=checkbox]{width:auto}
+code.dn{font-family:ui-monospace,monospace;background:#151515;color:var(--lime);border-radius:6px;padding:1px 6px;font-size:12px;direction:ltr;unicode-bidi:isolate}
+.hpipe{display:flex;gap:4px;margin:10px 0}.hpipe span{flex:1;text-align:center;font-size:12px;padding:6px 4px;border-radius:8px;background:#E3E4DF;color:var(--muted)}
+.hpipe span.done{background:#151515;color:#fff}.hpipe span.skip{background:transparent;border:1px dashed #BDBDB5;color:var(--faint)}.hpipe span.on{background:var(--lime);color:#151515;font-weight:700}
+.invoice{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-top:10px;border:1px dashed #BDBDB5;border-radius:12px;padding:12px}
+.invoice span{display:block;font-size:12.5px;color:var(--muted)}.invoice b{font-size:17px}
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#151515;color:#fff;padding:12px 22px;border-radius:999px;z-index:90;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:90vw}
+@media(max-width:980px){.kpis.k3,.ledger,.links,.invoice{grid-template-columns:1fr}.pcards{grid-template-columns:1fr}.ledger .lc i{display:none}.filters input{width:100%}.tblwrap{overflow-x:auto;margin:0 -4px}.toolbar{flex-wrap:wrap}.hos-tbl{min-width:980px}header{flex-wrap:wrap;padding:10px 16px;gap:8px}header nav{order:3;width:100%;overflow-x:auto;margin:0;flex-wrap:nowrap}header nav button{white-space:nowrap}.user{margin-inline-start:auto;font-size:12px}main{padding:16px 16px 32px}.next.slim{flex-wrap:wrap}}
 /* ===== الصفحة الأولى ===== */
 #login{position:fixed;inset:0;z-index:50;overflow:auto;background:linear-gradient(110deg,#E7E4F7 0%,#EEF0EC 45%,#F6F6E9 100%);display:block}
 #login.hide{display:none}
@@ -410,17 +451,17 @@ footer{color:var(--faint)}
   <div class="ln-hero">
     <div class="ln-txt">
       <h1>مطالبات مرفوضة،<br>تعود جاهزة للصرف.</h1>
-      <p class="ln-sub">سَنَد يقرأ سبب الرفض والملف الطبي، ويصوغ الرد بما قضت به لجان الفصل في حالات مثلها. وإن رُفض الرد، نصعّد نظامياً حتى الصرف.</p>
+      <p class="ln-sub">سَنَد يقرأ سبب الرفض وملفك الطبي، ويكتب الرد بما حكمت به لجان الفصل في حالات مشابهة. وإن رفضت الشركة الرد، نكمل معك بالشكوى الرسمية حتى يُصرف المبلغ.</p>
       <button class="ln-lime" id="lgNafath">ابدأ عبر نفاذ</button><button class="ln-ghost" data-go>هل أنت مستشفى؟</button>
-      <div class="ln-fees"><span>① صياغة الرد: <b>5.80 ريال</b></span><span>② التصعيد النظامي: <b>15% بعد الصرف فقط</b></span></div>
+      <div class="ln-fees"><span>رسوم سَنَد: <b>15% من المبلغ المسترد فقط</b></span><span>لا شيء مقدّماً، وإن لم يُصرف شيء فلا تدفع</span></div>
       <div class="ln-src">مبني على مصادر رسمية:<div><span>مدونة السوابق القضائية</span><span>مدونة المبادئ</span><span>نفاذ</span></div></div>
     </div>
     <div class="ln-art"><div class="ln-blob"></div>
       <div class="ln-phone"><div class="ln-scr">
         <div class="h">مطالبتي</div><div class="s">سكري · رُفضت بحجة «حالة سابقة»</div>
-        <div class="cm"><b>قضاء اللجان لصالحك</b><span>التشخيص بعد بدء الوثيقة · <u>168/س.ت</u></span><div class="stp"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><span>① الرد جاهز</span></div>
+        <div class="cm"><b>أحكام اللجان لصالحك</b><span>التشخيص بعد بدء الوثيقة · <u>168/س.ت</u></span><div class="stp"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><span>① الرد جاهز</span></div>
         <div class="cm"><b>مرفقاتك</b><span>السجل الطبي · تحليل ما قبل التأمين 5.6%</span></div>
-        <div class="cm"><b>الرسوم</b><span>5.80 ريال للرد · 15% بعد الصرف فقط</span></div>
+        <div class="cm"><b>الرسوم</b><span>15% بعد الصرف فقط · لا شيء مقدّماً</span></div>
         <div class="lm">✓ اعتمد الرد وأرسله</div>
       </div></div>
       <div class="ln-fl f1"><span class="c">✓</span>الرد جاهز في ثوانٍ</div>
@@ -462,8 +503,8 @@ footer{color:var(--faint)}
     <div class="ln-wrap ln-how">
       <div class="ln-how-h rv"><b>كيف يعمل سَنَد</b><span>ثلاث أدوات، ملف واحد.</span></div>
       <div class="ln-how-c rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z M14 3v5h5 M9 12h7 M9 16h5"/></svg></div><b>يقرأ سبب الرفض</b><span>يصنّفه ضمن 8 أسباب رفض طبية، ويقرأ الملف الطبي ومكان العلاج.</span><i>↖</i></div>
-      <div class="ln-how-c rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 4z M8 9h8 M8 13h5"/></svg></div><b>يصوغ الرد بالسوابق</b><span>خطاب جاهز في ثوانٍ، وكل اقتباس ورقم قرار يُطابَق حرفياً مع المدونة.</span><i>↖</i></div>
-      <div class="ln-how-c rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z M8.5 12l2.5 2.5 4.5-5"/></svg></div><b>يصعّد نظامياً</b><span>إن رفضت الشركة: اعتراض ثم شكوى ثم دعوى حتى الصرف، عبر محامٍ شريك مرخّص.</span><i>↖</i></div>
+      <div class="ln-how-c rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 4z M8 9h8 M8 13h5"/></svg></div><b>يكتب الرد بأحكام سابقة</b><span>خطاب جاهز في ثوانٍ، وكل نص ورقم قرار نقارنه حرفاً بحرف مع المصدر الرسمي.</span><i>↖</i></div>
+      <div class="ln-how-c rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z M8.5 12l2.5 2.5 4.5-5"/></svg></div><b>يكمل بالشكوى الرسمية</b><span>إن رفضت الشركة الرد: اعتراض ثم شكوى ثم دعوى حتى يُصرف المبلغ، والمرافعة عبر محامٍ شريك مرخّص.</span><i>↖</i></div>
     </div>
   </section>
 
@@ -471,7 +512,7 @@ footer{color:var(--faint)}
     <div class="ln-wrap ln-imp">
       <div class="ln-imp-t rv">
         <h2>لا نأخذ النسبة<br>إلا حين تُصرف.</h2>
-        <p>الخطوة الأولى 5.80 ريال للرد. والتصعيد النظامي بلا رسوم مقدّمة: 15% من المبلغ بعد صرفه فقط، فتدفع على نتائج مبنية على هذه الأرقام.</p>
+        <p>لا رسوم مقدّمة. رسومنا 15% من المبلغ الذي يُسترد فعلاً، بعد صرفه. وإن لم يُصرف شيء فلا تدفع شيئاً.</p>
         <a data-go>ابدأ عبر نفاذ ←</a>
       </div>
       <div class="ln-ocs">
@@ -483,21 +524,21 @@ footer{color:var(--faint)}
         </div>
         <div class="ln-oc rv">
           <div class="oh"><span>◎ تقرير الأساس</span><span>رقم 02</span></div>
-          <b>ثوانٍ</b><p>لصياغة الرد بدل نحو 35 دقيقة يدوياً</p>
+          <b>ثوانٍ</b><p>لكتابة الرد بدل نحو 35 دقيقة يدوياً</p>
           <div class="ln-bars"><label>يدوياً</label><div><i class="b1"></i></div><label>مع سَنَد</label><div><i class="b2"></i></div></div>
           <div class="of">الوقت يُقاس حياً في المنصة · الـ35 دقيقة افتراض نقيسه في التجربة</div>
         </div>
         <div class="ln-oc rv">
           <div class="oh"><span>◎ تقرير الأساس</span><span>رقم 03</span></div>
-          <b><span data-count="10">10</span> من 19</b><p>سابقة طبية قضت فيها اللجان لصالح المطالِب</p>
+          <b><span data-count="10">10</span> من 19</b><p>قضية طبية حكمت فيها اللجان لصالح صاحب المطالبة</p>
           <div class="ln-big" data-w="10" data-s="7" data-c="2"></div>
-          <div class="of"><span class="lgd w"></span>لصالح المطالِب 10 <span class="lgd s"></span>لصالح الشركة 7 <span class="lgd c"></span>مشروطة 2</div>
+          <div class="of"><span class="lgd w"></span>لصالح صاحب المطالبة 10 <span class="lgd s"></span>لصالح الشركة 7 <span class="lgd c"></span>حسب المستندات 2</div>
         </div>
         <div class="ln-oc rv">
           <div class="oh"><span>◎ تقرير الأساس</span><span>رقم 04</span></div>
-          <b><span data-count="550">550</span>/550</b><p>رقم قرار محرّف حجبته بوابة التحقق</p>
+          <b><span data-count="550">550</span>/550</b><p>رقم قرار خاطئ أوقفه فحص المراجع</p>
           <div class="ln-ticks" data-n="55"></div>
-          <div class="of">اختبار آلي · و163/163 اقتباساً مُغيّراً حُجب</div>
+          <div class="of">اختبار آلي · و163/163 نصاً مُغيّراً أُوقف</div>
         </div>
       </div>
     </div>
@@ -507,22 +548,22 @@ footer{color:var(--faint)}
     <div class="ln-pin-in">
       <div class="ln-wrap">
         <h2 class="ln-h2">من الرفض إلى الصرف، في ملف واحد</h2>
-        <p class="ln-lead">يبدأ سَنَد من خطاب الرفض نفسه، فترى الرد جاهزاً قبل أي شيء آخر. وإن لم يكفِ، يكمل الطريق النظامي حتى الصرف.</p>
+        <p class="ln-lead">يبدأ سَنَد من خطاب الرفض نفسه، فترى الرد جاهزاً قبل أي شيء آخر. وإن لم يكفِ، يكمل معك الطريق الرسمي حتى الصرف.</p>
         <div class="ln-dg">
           <div class="dh"><span>أين يعمل سَنَد</span><span class="st"><i></i><em id="flSt">يقرأ سبب الرفض والملف الطبي</em></span></div>
           <div class="ln-band"><div class="fill" id="flFill"><b>سَنَد</b></div></div>
           <div class="ln-cols">
             <div class="cl" data-k="0"><b>سبب الرفض</b><span>خطاب الشركة والملف الطبي</span><i></i><i></i><i></i></div>
-            <div class="cl" data-k="1"><b>الرد على الشركة</b><span>① 5.80 ريال للرد</span><i></i><i></i><i></i></div>
-            <div class="cl" data-k="2"><b>اللجنة والاستئناف حتى الصرف</b><span>② 15% بعد الصرف فقط</span><i></i><i></i><i></i></div>
+            <div class="cl" data-k="1"><b>الرد على الشركة</b><span>بلا رسوم</span><i></i><i></i><i></i></div>
+            <div class="cl" data-k="2"><b>الشكوى الرسمية حتى الصرف</b><span>15% مما يُسترد فقط</span><i></i><i></i><i></i></div>
           </div>
           <div class="ax"><span>مسار المطالبة</span><span>←</span></div>
         </div>
       </div>
       <div class="ln-wrap ln-steps">
         <button class="sp" data-k="0"><small>01</small><b>نقرأ</b><span>سبب الرفض يُصنّف، والسجل الطبي يُقرأ، ومكان العلاج يُثبت.</span></button>
-        <button class="sp" data-k="1"><small>02</small><b>نصوغ</b><span>رد بالسوابق والوقائع والمرفقات، يُعتمد بـ5.80 ريال.</span></button>
-        <button class="sp" data-k="2"><small>03</small><b>نصعّد</b><span>اعتراض فشكوى فدعوى واستئناف، و15% بعد الصرف فقط.</span></button>
+        <button class="sp" data-k="1"><small>02</small><b>نصوغ</b><span>رد بالأحكام السابقة ووقائع ملفك وأوراقك، جاهز في ثوانٍ.</span></button>
+        <button class="sp" data-k="2"><small>03</small><b>نكمل</b><span>اعتراض فشكوى فدعوى، و15% مما يُسترد فقط.</span></button>
       </div>
     </div>
   </section>
@@ -531,12 +572,12 @@ footer{color:var(--faint)}
     <div class="ln-wrap ln-who">
       <div class="ln-who-l rv">
         <h2 class="ln-h2">لمن سَنَد</h2>
-        <button class="wt on" data-t="p"><span class="ic">ف</span><span><b>المريض المؤمَّن له</b><small>مطالبته رُفضت ويريد حقه دون أن يقرأ 1,255 صفحة</small></span></button>
-        <button class="wt" data-t="h"><span class="ic h">ع</span><span><b>المستشفى مقدم الخدمة</b><small>مطالبات مرضاه رُفضت، ورد كل مراجع يأخذ وقت الفريق</small></span></button>
+        <button class="wt on" data-t="p"><span class="ic">ف</span><span><b>المريض صاحب التأمين</b><small>مطالبته رُفضت ويريد حقه دون أن يقرأ 1,255 صفحة</small></span></button>
+        <button class="wt" data-t="h"><span class="ic h">ع</span><span><b>المستشفى</b><small>يستورد دفعة الرفض، فيجهّز سَنَد الاعتراضات ويتابعها حتى التسوية</small></span></button>
         <div class="ln-cov" id="ln-cover"><b>ما نغطيه: أسباب الرفض الطبية الثمانية</b><div id="lnReasons"></div></div>
       </div>
       <div class="ln-who-r rv">
-        <div class="tb-h"><span id="whoT">دعاوى المريض</span><em>بيانات تجريبية</em></div>
+        <div class="tb-h"><span id="whoT">مطالبات المريض</span><em>بيانات تجريبية</em></div>
         <div id="whoRows"></div>
         <div class="tb-f">مرتّبة حسب المبلغ · الحالة من واقع الملف</div>
       </div>
@@ -552,10 +593,10 @@ footer{color:var(--faint)}
       <h2 class="ln-h2 rv">أسئلة شائعة</h2>
       <div class="rv">
         <details><summary>هل سَنَد مكتب محاماة؟</summary><p>لا. سَنَد يحلل ويصوغ ويجهّز الملف. والترافع أمام اللجان يتولاه محامٍ شريك مرخّص، لأن نظام المحاماة (المادة 18) يقصر الترافع عن الغير على المحامين المرخّصين.</p></details>
-        <details><summary>كم التكلفة؟</summary><p>خطوتان: ① 5.80 ريال لكل رد يصوغه سَنَد. ② التصعيد النظامي بلا رسوم مقدّمة، و15% من المبلغ بعد صرفه فقط.</p></details>
-        <details><summary>هل تضمنون قبول المطالبة؟</summary><p>لا نعلن نسبة قبول قبل قياسها في تجربة فعلية. ما نعرضه هو ما قضت به اللجان في حالات مثل حالتك، بنص السابقة ورقمها.</p></details>
-        <details><summary>من أين تأتي السوابق؟</summary><p>من مدونة السوابق القضائية ومدونة المبادئ التي نشرتها الأمانة العامة للجان الفصل في أبريل 2026. كل اقتباس ورقم قرار يُطابَق حرفياً معهما قبل عرضه، وما لا يطابق يُحجب.</p></details>
-        <details><summary>ماذا عن ملفي الطبي؟</summary><p>يُعرض من الملف ما يخص المطالبة فقط. ويمكن للمريض تصدير ملخصه إلى ChatGPT Health بموافقته هو، ولا يُرسل شيء دون إذنه.</p></details>
+        <details><summary>كم التكلفة؟</summary><p>لا شيء مقدّماً. رسوم سَنَد 15% من المبلغ الذي يُسترد فعلاً، بعد صرفه. وإن لم يُصرف شيء فلا تدفع شيئاً.</p></details>
+        <details><summary>هل تضمنون قبول المطالبة؟</summary><p>لا نعلن نسبة قبول قبل قياسها في تجربة فعلية. ما نعرضه هو ما حكمت به اللجان في حالات مثل حالتك، بنص الحكم ورقمه.</p></details>
+        <details><summary>من أين تأتي الأحكام السابقة؟</summary><p>من مدونة السوابق القضائية ومدونة المبادئ التي نشرتها الأمانة العامة للجان الفصل في أبريل 2026. نقارن كل نص ورقم قرار معهما حرفاً بحرف قبل عرضه، وما لا يطابق لا يظهر.</p></details>
+        <details><summary>ماذا عن ملفي الطبي؟</summary><p>يُعرض من الملف ما يخص المطالبة فقط، ولا يُرسل سَنَد شيئاً إلى أي جهة.</p></details>
         <details><summary>هل الدخول عبر نفاذ حقيقي؟</summary><p>في نسخة العرض هذه خطوة نفاذ محاكاة، والحسابات والمنشآت والبيانات تجريبية مصطنعة.</p></details>
       </div>
     </div>
@@ -594,22 +635,22 @@ footer{color:var(--faint)}
       <button class="acct" data-role="patient"><span class="av" style="background:#B7ACEF;color:#151515">ف</span><span><b id="accPat"></b><br><small id="accPatT" style="color:var(--muted)"></small></span></button>
       <button class="acct" data-role="hospital"><span class="av" style="background:#E4F873;color:#151515">ع</span><span><b id="accHos"></b><br><small id="accHosT" style="color:var(--muted)"></small></span></button>
     </div>
-    <div class="sim">نسخة العرض: خطوة نفاذ هنا محاكاة ولا تتصل بالخدمة الفعلية، والحسابات والبيانات والمنشآت تجريبية مصطنعة.</div>
+    <div class="sim">نسخة العرض: خطوة نفاذ هنا محاكاة ولا تتصل بالخدمة الفعلية، والحسابات والبيانات والمنشآت تجريبية.</div>
   </div></div>
 </div>
 <header>
   <div class="brand">
     <svg width="38" height="38" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="30" fill="#151515"/><path d="M33 72 V47 a17 17 0 0 1 34 0 V72" fill="none" stroke="#fff" stroke-width="9.5" stroke-linecap="round"/><circle cx="50" cy="53" r="8" fill="#E4F873"/></svg>
-    <div><b>سَنَد <span class="ver">الإصدار 1.0</span></b><small>سندك في المطالبات الطبية</small></div>
+    <div><b>سَنَد <span class="ver">الإصدار 1.0</span></b><small id="brandSub">سندك في المطالبات الطبية</small></div>
   </div>
   <nav id="nav"></nav>
   <div class="user" id="user"></div>
 </header>
 
 <main>
-<div class="retbar" id="retbar"><span id="retTxt">تعرض السابقة المستشهد بها</span><button id="retBtn">↩ العودة</button></div>
+<div class="retbar" id="retbar"><span id="retTxt">تعرض الحكم المستشهد به</span><button id="retBtn">↩ العودة</button></div>
 
-<!-- ============ دعاواي ============ -->
+<!-- ============ المطالبات ============ -->
 <section class="view" id="v-cases">
   <div id="casesList"></div>
   <div id="caseView" style="display:none"></div>
@@ -619,28 +660,31 @@ footer{color:var(--faint)}
 <section class="view" id="v-ben">
   <div class="grid">
     <div class="card">
-      <h2>رُفضت مطالبتي الطبية: ما موقفي؟</h2>
-      <label>ما السبب الذي ذكرته الشركة؟</label>
+      <h2 id="benH">رُفضت مطالبتي الطبية: ما موقفي؟</h2>
+      <label>ماذا قالت الشركة؟</label>
       <div class="ben-reasons" id="benReasons"></div>
-      <label>أو الصق نص خطاب الرفض <small>(اختياري)</small></label>
+      <label>أو انسخ هنا ما كتبته الشركة <small>(اختياري)</small></label>
       <textarea id="benText" rows="4" placeholder="الصق هنا ما كتبته الشركة…"></textarea>
-      <button class="btn" id="benRun">اعرف ما قضت به اللجان</button>
-      <p class="disc">معلومات من مدونات الأمانة العامة للجان الفصل، وليست استشارة قانونية.</p>
+      <button class="btn" id="benRun">اعرف ما حكمت به اللجان</button>
+      <p class="disc">معلومات من أحكام لجان الفصل المنشورة، وليست استشارة قانونية.</p>
     </div>
-    <div id="benOut"><div class="card empty"><b>اختر سبب الرفض</b>نشرح لك بلغة بسيطة ما قضت به لجان الفصل في حالات مماثلة، وما المستندات التي تقوّي موقفك.</div></div>
+    <div id="benOut"><div class="card empty"><b>اختر سبب الرفض</b>نشرح لك بكلام بسيط ما حكمت به لجان الفصل في حالات مشابهة، وما الأوراق التي تقوّي موقفك.</div></div>
   </div>
 </section>
 
-<!-- ============ السوابق القضائية ============ -->
+<!-- ============ مكتبة الأحكام ============ -->
 <section class="view" id="v-lib">
-  <div class="toolbar"><h2 style="margin:0;flex:1;color:var(--brand)">السوابق القضائية في التأمين الصحي والمبادئ</h2>
-    <div class="seg" id="libSeg"><button data-f="health">السوابق الطبية</button><button data-f="princ">المبادئ</button></div>
-    <input id="libQ" placeholder="ابحث برقم السابقة أو القرار أو كلمة…" style="width:300px"></div>
+  <div class="toolbar"><h2 style="margin:0;flex:1;color:var(--brand)">أحكام اللجان في التأمين الصحي</h2>
+    <div class="seg" id="libSeg"><button data-f="health">الأحكام السابقة</button><button data-f="princ">القواعد الثابتة (المبادئ)</button></div>
+    <input id="libQ" placeholder="ابحث برقم الحكم أو القرار أو كلمة…" style="width:300px"></div>
   <div id="libList"></div>
 </section>
 
 <!-- ============ سجلي ============ -->
 <section class="view" id="v-records"><div id="recBox"></div></section>
+
+<!-- ============ الربط (المستشفى) ============ -->
+<section class="view" id="v-link"><div id="linkBox"></div></section>
 
 <!-- ============ عن سَنَد ============ -->
 <section class="view" id="v-about">
@@ -652,14 +696,15 @@ footer{color:var(--faint)}
   <div class="cols" style="margin-top:14px">
     <div class="card"><h2>الخصوصية وأمن البيانات</h2><ul class="ev info">
       <li>الدخول بالهوية الوطنية عبر نفاذ. سجلك الطبي لك وحدك، ولا يُشارك إلا ما ترفقه أنت في خطابك.</li>
-      <li>سَنَد لا يرسل بياناتك إلى أي جهة. تصدير السجل إلى ChatGPT Health خطوة تقوم بها أنت بحسابك، وتخضع لسياسة خصوصيته.</li>
-      <li>التزام بنظام حماية البيانات الشخصية. ونسخة العرض هذه تعمل دون إنترنت ببيانات تجريبية، والمرفقات تُحفظ في متصفحك فقط.</li>
+      <li>سَنَد لا يرسل بياناتك إلى أي جهة.</li>
+      <li>نلتزم بنظام حماية البيانات الشخصية. ونسخة العرض هذه تعمل دون إنترنت ببيانات تجريبية، والمرفقات تُحفظ في متصفحك فقط.</li>
     </ul></div>
     <div class="card"><h2>نموذج العمل وحدود الخدمة</h2><ul class="ev info">
-      <li>خطوتان: ① صياغة الرد على شركة التأمين بـ5.80 ريال للرد. ② إن رفضت الشركة، نصعّد نظامياً: نجهّز ملف الاعتراض والشكوى والدعوى ونتابعه حتى الصرف، والترافع أمام اللجان عبر محامٍ شريك مرخّص، بنسبة 15% من المبلغ بعد صرفه فقط.</li>
-      <li>أدواتنا نظامية: مدونة المبادئ ومدونة السوابق القضائية الصادرتان عن الأمانة العامة للجان الفصل، والتقديم عبر القنوات الرسمية. سَنَد يُعِدّ خطاب الاعتراض ومذكرة الاستئناف ويتحقق من كل استشهاد فيها.</li>
-      <li>لا يقدّم استشارة قانونية ولا يترافع بنفسه: الترافع أمام اللجان عبر محامٍ شريك مرخّص وفق نظام المحاماة. وإن كان الموقف ضعيفاً في قضاء اللجان يخبرك بذلك صراحة.</li>
-      <li>النطاق: المطالبات الطبية فقط، للمريض المؤمَّن له وللمستشفى مقدم الخدمة. واختصاص اللجان بمنازعات مقدمي الخدمة مع مزاولي الخدمات المساندة ثابت في <a class="ref" data-ref="159/س.ت">159/س.ت</a>.</li>
+      <li>الرسوم: 15% من المبلغ الذي يُسترد فعلاً، بعد صرفه. لا شيء مقدّماً، وإن لم يُصرف شيء فلا رسوم.</li>
+      <li>سَنَد يكتب الرد على الشركة، وإن رفضته يجهّز الاعتراض والشكوى والدعوى ويتابعها حتى الصرف. والمرافعة أمام اللجان عبر محامٍ شريك مرخّص.</li>
+      <li>مصادرنا رسمية: مدونة المبادئ ومدونة السوابق القضائية الصادرتان عن الأمانة العامة للجان الفصل. ونقارن كل نص ورقم قرار في الخطاب معهما قبل الإرسال.</li>
+      <li>سَنَد لا يقدّم استشارة قانونية ولا يترافع بنفسه. وإن كان موقفك ضعيفاً في أحكام اللجان نخبرك بذلك بوضوح.</li>
+      <li>النطاق: المطالبات الطبية فقط، للمريض وللمستشفى. واختصاص اللجان بمنازعات مقدمي الخدمة ثابت في الحكم <a class="ref" data-ref="159/س.ت">159/س.ت</a>.</li>
     </ul>
     <p class="disc">الإصدار 1.0 · قاعدة المعرفة: مدونتا الأمانة العامة للجان الفصل، إصدار أبريل 2026.</p></div>
   </div>
@@ -678,7 +723,6 @@ const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = (n) => Number(n || 0).toLocaleString("en-US");
 const RATE = (DEMO.fee && DEMO.fee.rate) || 0.15;
-const DRAFT = (DEMO.fee && DEMO.fee.draft) || 5.8;
 const MANUAL = (DEMO.fee && DEMO.fee.manualMinutes) || 35;
 const sar = (n) => Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 let ROLE = "patient"; let ME = DEMO.users.client;
@@ -716,7 +760,7 @@ function openRef(c) {
   libFilter = PRINC.has(c) ? "princ" : "health"; $("#libQ").value = "";
   go("lib"); renderLib();
   const el = document.getElementById(refId(c));
-  $("#retTxt").textContent = (PREC.has(c) ? "السابقة " : "المبدأ ") + c + " كما وردت في المدونة";
+  $("#retTxt").textContent = (PREC.has(c) ? "الحكم " : "المبدأ ") + c + " كما ورد في المدونة";
   $("#retbar").classList.toggle("on", !!RETURN);
   if (el) { const d = el.querySelector("details"); if (d) d.open = true; el.scrollIntoView({ behavior: "auto", block: "start" }); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
 }
@@ -728,7 +772,7 @@ $("#retBtn").onclick = () => {
 };
 
 // ================= التنقل =================
-const NAVS = { patient: [["cases", "دعاواي"], ["ben", "ما موقفي؟"], ["lib", "السوابق القضائية"], ["records", "سجلي"], ["about", "عن سَنَد"]], hospital: [["cases", "مطالبات المستشفى"], ["ben", "فحص سبب رفض"], ["lib", "السوابق القضائية"], ["about", "عن سَنَد"]] };
+const NAVS = { patient: [["cases", "مطالباتي"], ["ben", "ما موقفي؟"], ["records", "سجلي الطبي"], ["about", "عن سَنَد"]], hospital: [["cases", "لوحة المطالبات"], ["ben", "فحص سبب رفض"], ["lib", "مكتبة الأحكام"], ["link", "الربط"], ["about", "عن سَنَد"]] };
 function go(v) {
   document.querySelectorAll("#nav button").forEach((x) => x.classList.toggle("on", x.dataset.v === v));
   document.querySelectorAll(".view").forEach((s) => s.classList.toggle("on", s.id === "v-" + v));
@@ -737,40 +781,42 @@ function go(v) {
 }
 function setNav() {
   $("#nav").innerHTML = NAVS[ROLE].map(([v, t]) => `<button data-v="${v}">${t}</button>`).join("");
-  $("#nav").onclick = (ev) => { const v = ev.target.dataset.v; if (!v) return; RETURN = null; go(v); if (v === "cases") renderCases(); if (v === "lib") renderLib(); if (v === "records") renderRecords(); };
+  $("#nav").onclick = (ev) => { const v = ev.target.dataset.v; if (!v) return; RETURN = null; go(v); if (v === "cases") renderCases(); if (v === "lib") renderLib(); if (v === "records") renderRecords(); if (v === "link") renderLink(); };
 }
 
 // ================= الحالة المحلية =================
 const STATE_KEY = "sanad_health_v1"; let memState = {};
 function stGet() { try { return JSON.parse(localStorage.getItem(STATE_KEY) || "{}"); } catch (e) { return memState; } }
 function stSet(o) { memState = o; try { localStorage.setItem(STATE_KEY, JSON.stringify(o)); } catch (e) { /* سعة المتصفح: تبقى في الذاكرة */ } }
-function caseState(id) { const c = DEMO.cases.find((x) => x.id === id); const s = stGet()[id] || {}; return { ...c, ...s, facility: c.facility ? { ...c.facility, ...(s.facility || {}) } : undefined }; }
+const imported = () => stGet().__imp || [];
+const allCases = () => DEMO.cases.concat(imported());
+function caseState(id) { const c = allCases().find((x) => x.id === id); const s = stGet()[id] || {}; return { ...c, ...s, facility: c.facility ? { ...c.facility, ...(s.facility || {}) } : undefined }; }
 function caseUpdate(id, patch) { const o = stGet(); o[id] = { ...(o[id] || {}), ...patch }; stSet(o); }
 const checkCase = (c) => engine.check({ facts: c.facts, reason: c.reason, track: c.track, claimNo: c.claimNo });
 const policyOf = (c) => c.policy || PROF.policies.health;
 const isHos = () => ROLE === "hospital";
-const myCases = () => DEMO.cases.filter((c) => (c.owner || "patient") === ROLE);
+const myCases = () => allCases().filter((c) => (c.owner || "patient") === ROLE);
 
-// ================= الحكم بلغة العميل =================
+// ================= الحكم بكلام بسيط =================
 const BV = {
-  S: () => ({ cls: "v-S", ic: "i", h: "اللجان أيّدت هذا النوع من الرفض في حالات مماثلة", p: "تأييده كان لأن المستندات المطلوبة لم تُقدَّم. إن كانت لديك فأرفقها، وإلا فموقفك ضعيف ونخبرك بذلك صراحة." }),
-  W: () => ({ cls: "v-W", ic: "✓", h: "قضت اللجان بأن هذا السبب وحده لا يكفي للرفض", p: "في حالات مماثلة لم تقبل اللجان هذا السبب. موقفك قوي، وخطاب الاعتراض جاهز بالسوابق والمرفقات." }),
-  C: () => ({ cls: "v-C", ic: "؟", h: "الحكم يتوقف على مستنداتك", p: "قضت اللجان بحسب ما يثبت في الملف. أرفق المستندات أدناه لتقوية موقفك." }),
+  S: () => ({ cls: "v-S", ic: "i", h: isHos() ? "اللجان أيّدت الشركة في حالات مشابهة" : "فرصتك ضعيفة: اللجان وقفت مع الشركة في حالات مشابهة", p: isHos() ? "السبب غالباً أوراق ناقصة لم تُقدَّم. إن كانت في ملف المريض فأرفقها قبل الاعتراض." : "السبب غالباً أوراق ناقصة لم تُقدَّم. إن كانت عندك فأرفقها. وإن لم تكن عندك، نقولها لك بوضوح: فرصتك ضعيفة." }),
+  W: () => ({ cls: "v-W", ic: "✓", h: isHos() ? "اللجان لم تقبل هذا السبب وحده للرفض" : "فرصتك قوية: اللجان لم تقبل هذا السبب في حالات مشابهة", p: isHos() ? "الاعتراض قوي، والخطاب جاهز بالأحكام السابقة ووقائع الملف الطبي." : "حكمت اللجان لأصحاب مطالبات مثل مطالبتك. الرد جاهز بالأحكام وأوراقك." }),
+  C: () => ({ cls: "v-C", ic: "؟", h: isHos() ? "النتيجة تعتمد على المستندات" : "النتيجة تعتمد على أوراقك", p: isHos() ? "حكمت اللجان بحسب ما يثبت في الملف. أكمل المستندات المطلوبة قبل الاعتراض." : "حكمت اللجان بحسب ما يثبت في الملف. أرفق الأوراق المطلوبة لتقوّي موقفك." }),
 };
-const CL0 = { W: "لصالحك", S: "لصالح الشركة", C: "بحسب المستندات" };
+const CL0 = { W: "لصالحك", S: "لصالح الشركة", C: "حسب المستندات" };
 const CL = new Proxy(CL0, { get: (o, k) => k === "W" && ROLE === "hospital" ? "لصالح المستشفى" : o[k] });
 function precCard(p) {
-  return `<div class="prec"><div class="hd"><b>السابقة ${ref(p.code)}</b><span class="chip ${p.effect === "W" ? "S" : p.effect === "S" ? "W" : "C"}">${p.effect === "W" ? "لصالح المطالِب" : p.effect === "S" ? "لصالح الشركة" : "بحسب المستندات"}</span><span class="chip ok">✓ مطابق للمدونة</span></div>
+  return `<div class="prec"><div class="hd"><b>الحكم ${ref(p.code)}</b><span class="chip ${p.effect === "W" ? "S" : p.effect === "S" ? "W" : "C"}">${p.effect === "W" ? "لصالح صاحب المطالبة" : p.effect === "S" ? "لصالح الشركة" : "حسب المستندات"}</span><span class="chip ok">✓ مطابق للمصدر</span></div>
   <div class="meta">القرار الاستئنافي ${ref(p.code, p.appeal_no)} · ص ${p.page}</div>
-  <div class="quote">${esc(p.statement)}</div><div class="note">الخلاصة: ${esc(p.note)}</div></div>`;
+  <div class="quote">${esc(p.statement)}</div><div class="note">باختصار: ${esc(p.note)}</div></div>`;
 }
 function princCard(p) { return `<div class="prec"><div class="hd"><b>المبدأ ${ref(p.code)}</b><span class="meta">ص ${p.page}</span></div><div class="quote">${esc(p.text)}</div></div>`; }
 function gateHtml(g) {
-  return `<div class="gate">${g.findings.map((f) => `<div class="f"><span class="chip ${f.ok ? "ok" : "bad"}">${f.ok ? "✓ مطابق" : "✕ محجوب"}</span><b>${esc(f.type)}</b><span class="v">${f.type === "اقتباس" ? "«" + esc(f.value) + "»" : f.ok ? (f.type === "رمز" ? ref(f.value) : ref(f.source, f.value)) : esc(f.value)}</span>${f.source ? `<span class="meta">${f.ok && f.type === "اقتباس" ? esc(f.source.split(" ")[0]) + " " + ref(f.source.split(" ").slice(1).join(" ")) : ""}</span>` : ""}</div>`).join("")}</div>
-  <div class="banner ${g.ok ? "ok" : "bad"}">${g.ok ? "اجتاز التحقق: كل استشهاد مطابق للمدونة. اضغط أي رقم للانتقال إلى السابقة." : `حُجب ${g.blocked.length} ${g.blocked.length === 1 ? "استشهاد" : "استشهادات"} لا تطابق المدونة. صحّحه قبل الإرسال.`}</div>`;
+  return `<div class="gate">${g.findings.map((f) => `<div class="f"><span class="chip ${f.ok ? "ok" : "bad"}">${f.ok ? "✓ مطابق" : "✕ غير مطابق"}</span><b>${esc(f.type)}</b><span class="v">${f.type === "اقتباس" ? "«" + esc(f.value) + "»" : f.ok ? (f.type === "رمز" ? ref(f.value) : ref(f.source, f.value)) : esc(f.value)}</span>${f.source ? `<span class="meta">${f.ok && f.type === "اقتباس" ? esc(f.source.split(" ")[0]) + " " + ref(f.source.split(" ").slice(1).join(" ")) : ""}</span>` : ""}</div>`).join("")}</div>
+  <div class="banner ${g.ok ? "ok" : "bad"}">${g.ok ? "فحص المراجع: كل نص ورقم في الخطاب مطابق للمصدر الرسمي. اضغط أي رقم لقراءة الحكم." : `أوقفنا ${g.blocked.length === 1 ? "مرجعاً واحداً" : g.blocked.length + " مراجع"} لا ${g.blocked.length === 1 ? "يطابق" : "تطابق"} المصدر الرسمي. صحّحه قبل الإرسال.`}</div>`;
 }
 
-// ================= وقائع من سجلك تعضّد الرد =================
+// ================= وقائع من الملف تقوّي الرد =================
 function recordFacts(c, r) {
   const p = PROF, H = [];
   if (c.recordFacts) { c.recordFacts.forEach((x) => H.push(x)); if (c.facility) H.push(`مكان العلاج: ${c.facility.name}، ${c.facility.city}، ${c.facility.place}، بتاريخ ${c.facility.date} الساعة ${c.facility.time}. ${c.facility.note}.`); return H; }
@@ -817,33 +863,8 @@ function facilityCard(c, editable) {
     <div class="sec-title">صور المستندات الطبية ${photos.length ? `<span class="chip">${photos.length}</span>` : ""}</div>
     <div class="gal">${photos.map((x) => `<figure>${x.data ? `<img src="${x.data}" alt="${esc(x.name)}">` : ""}<figcaption>${esc(x.name)} · ${esc(x.date)}</figcaption></figure>`).join("") || '<p class="disc" style="margin:0">صوّر التقرير الطبي أو الوصفة أو الفاتورة وأرفقها هنا.</p>'}</div>
     ${editable ? `<div class="attrow"><label class="btn ghost" style="cursor:pointer;margin:0">+ أضف صور المستندات<input type="file" id="photoIn" accept="image/*" multiple hidden></label></div>` : ""}
-    <p class="disc">مكان العلاج وصور المستندات تُرفق بخطاب الاعتراض ومذكرة الاستئناف. في نسخة العرض تُحفظ مصغّرة في متصفحك فقط.</p></div>`;
+    <p class="disc">مكان العلاج وصور المستندات تُرفق بالرد وبالشكوى الرسمية. في نسخة العرض تُحفظ مصغّرة في متصفحك فقط.</p></div>`;
 }
-
-// ================= ملخص السجل الطبي لـ ChatGPT Health =================
-function healthExport(c) {
-  const m = PROF.medical, pol = PROF.policies.health;
-  const L = ["ملخص سجلي الصحي (أعددته عبر سَنَد لأطرحه على ChatGPT Health)", "", `العمر: ${PROF.age} · الوثيقة: ${pol.type} · بدء الوثيقة: ${pol.start}`, "", "الحالات:"];
-  m.conditions.forEach((x) => L.push(`- ${x.name} منذ ${x.since}`));
-  L.push("", "الأدوية:"); m.medications.forEach((x) => L.push(`- ${x.name} · ${x.dose} · منذ ${x.since}`));
-  L.push("", "التحاليل:"); m.labs.forEach((x) => L.push(`- ${x.name}: ${x.value} (${x.flag}) بتاريخ ${x.date}`));
-  L.push("", "الزيارات:"); m.history.forEach((x) => L.push(`- ${x.d}: ${x.k} · ${x.t}`));
-  if (c) L.push("", `سبب رفض شركة التأمين للمطالبة ${c.claimNo}: ${c.reason}`);
-  L.push("", "أسئلتي:", "1. هل تدل التحاليل والزيارات قبل تاريخ بدء الوثيقة على وجود هذه الحالة قبل التأمين؟", "2. هل تتفق الأعراض والتحاليل في الزيارة الطارئة مع وصفها حالة طارئة؟", "3. ما التقارير الطبية التي أطلبها من طبيبي لتوثيق ذلك؟", "", "ملاحظة: هذا الملخص للفهم والاستعداد، والمعتمد أمام الشركة واللجان هو التقرير الطبي الصادر من الجهة المعالِجة.");
-  return L.join("\n");
-}
-function gptCard(c) {
-  return `<div class="gpt" style="margin-top:12px"><h2 style="color:#115E59">افهم سجلك الصحي مع ChatGPT Health</h2>
-    <p style="font-size:13.5px;color:#134E4A">ChatGPT Health مساحة مخصصة للصحة داخل ChatGPT، تحلّل السجلات الطبية التي يربطها المستخدم بحسابه. يجهّز لك سَنَد ملخص سجلك وسبب الرفض وأسئلة محددة، وأنت من يرفعه بحسابك، فلا يرسل سَنَد بياناتك إلى أي جهة.</p>
-    <div class="attrow"><button class="btn ghost" data-gpt="dl" data-c="${c ? esc(c.id) : ""}">تنزيل الملخص</button><button class="btn ghost" data-gpt="copy" data-c="${c ? esc(c.id) : ""}">نسخ الملخص</button><a class="btn ghost" href="https://chatgpt.com/" target="_blank" rel="noopener">فتح ChatGPT</a></div>
-    <p class="disc">نتيجة ChatGPT Health تساعدك على الفهم وتحديد التقرير الذي تطلبه من طبيبك، ولا يُستشهد بها أمام الشركة أو اللجان. التوفر بحسب حسابك ومنطقتك.</p></div>`;
-}
-document.addEventListener("click", (ev) => {
-  const b = ev.target.closest && ev.target.closest("[data-gpt]"); if (!b) return;
-  const c = b.dataset.c ? caseState(b.dataset.c) : null; const txt = healthExport(c);
-  if (b.dataset.gpt === "dl") download("sanad-health-summary.txt", "﻿" + txt, "text/plain;charset=utf-8");
-  else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => { b.textContent = "✓ نُسخ"; }).catch(() => {});
-});
 
 // ================= سجلي =================
 function recordsHtml() {
@@ -855,8 +876,7 @@ function recordsHtml() {
       <div class="sec-title">الحالات والأدوية والتحاليل</div>
       <div class="kv">${m.conditions.map((c) => `<span>حالة</span><span style="color:var(--ink)">${esc(c.name)} · منذ ${esc(c.since)}</span>`).join("")}${m.medications.map((x) => `<span>دواء</span><span style="color:var(--ink)">${esc(x.name)} · ${esc(x.dose)}</span>`).join("")}${m.labs.map((l) => `<span>تحليل</span><span style="color:var(--ink)">${esc(l.name)}: ${esc(l.value)} (${esc(l.flag)}) · ${esc(l.date)}</span>`).join("")}</div>
       <p class="disc">يُعرض السجل بموافقتك عبر نفاذ، ولا يُشارك مع أي جهة إلا ما ترفقه أنت بخطاب الاعتراض.</p></div>
-    <div class="card"><h2>الزيارات والعمليات</h2><ul class="tl">${m.history.map((h) => `<li><em>${esc(h.d)}</em><b>${esc(h.k)}:</b> ${esc(h.t)}</li>`).join("")}</ul>
-      ${gptCard(null)}</div>
+    <div class="card"><h2>الزيارات والعمليات</h2><ul class="tl">${m.history.map((h) => `<li><em>${esc(h.d)}</em><b>${esc(h.k)}:</b> ${esc(h.t)}</li>`).join("")}</ul></div>
   </div></div>`;
 }
 function renderRecords() { $("#recBox").innerHTML = recordsHtml(); }
@@ -884,16 +904,15 @@ function runBen() {
   $("#benOut").innerHTML = `<div class="fade">
     <div class="verdict ${v.cls}"><div class="ic">${v.ic}</div><div><h3>${v.h}</h3><p>${v.p}</p></div></div>
     <div class="cols">
-      <div class="card"><h2>المستندات التي تقوّي موقفك</h2><ul class="ev">${r.evidence.map((e) => `<li>${esc(e)}</li>`).join("")}</ul></div>
+      <div class="card"><h2>${isHos() ? "المستندات التي تطلبها اللجان" : "الأوراق التي تقوّي موقفك"}</h2><ul class="ev">${r.evidence.map((e) => `<li>${esc(e)}</li>`).join("")}</ul></div>
       <div class="card"><h2>خطواتك التالية</h2><ol class="steps">
-        <li>اطلب من الشركة سبب الرفض مكتوباً ومسبّباً.</li>
-        <li>أضف المطالبة في «دعاواي»، وأرفق سجلك الطبي والتقارير، فيجهّز سَنَد خطاب الاعتراض.</li>
-        <li>إن لم تُحل المطالبة، قدّم شكوى إلى هيئة التأمين ثم دعوى أمام لجان الفصل عبر قنواتها الرسمية.</li>
+        <li>اطلب من الشركة سبب الرفض مكتوباً.</li>
+        <li>أضف المطالبة في «${isHos() ? "لوحة المطالبات" : "مطالباتي"}» وأرفق ${isHos() ? "الملف الطبي" : "سجلك الطبي والتقارير"}، فيكتب سَنَد الرد.</li>
+        <li>إن رفضت الشركة الرد، نكمل بالشكوى إلى هيئة التأمين ثم الدعوى أمام لجان الفصل.</li>
       </ol></div>
     </div>
-    <div class="sec-title">ما قضت به اللجان في حالات مماثلة</div>
-    ${r.precedents.map(precCard).join("")}
-    <p class="disc">التصنيف: ${esc(r.reason.code)} ${esc(r.reason.name)}. اضغط رقم أي سابقة لقراءتها كاملة في المدونة. معلومات وليست استشارة قانونية.</p>
+    ${isHos() ? `<div class="sec-title">الأحكام الأقرب · ${esc(r.reason.code)} ${esc(r.reason.name)}</div>${r.precedents.map(precCard).join("")}` : `<details class="more"><summary>التفاصيل: الأحكام المشابهة وأرقامها</summary>${r.precedents.map(precCard).join("")}</details>`}
+    <p class="disc">معلومات من أحكام اللجان المنشورة، وليست استشارة قانونية.</p>
   </div>`;
 }
 $("#benRun").onclick = runBen;
@@ -914,11 +933,11 @@ function renderLib() {
   const precs = libFilter === "princ" ? [] : KB.precedents.filter((p) => precTrack(p) === "health" && hit([p.code, p.appeal_no, p.primary_no, p.topic, p.statement, p.summary].join(" ")))
     .sort((a, b) => (precTrack(a) === "health" ? 0 : 1) - (precTrack(b) === "health" ? 0 : 1) || parseInt(a.code) - parseInt(b.code));
   const princs = libFilter === "princ" || q ? KB.principles.filter((p) => hit([p.code, p.topic, p.text, (p.decisions || []).join(" ")].join(" "))) : [];
-  const citeLine = (c) => cited.has(c) ? `<div class="cited">استُشهد بها في: ${cited.get(c).map((id) => `<a href="#" data-case="${esc(id)}" style="color:#0E7490;font-weight:800">${esc(id)}</a>`).join("، ")}</div>` : "";
-  $("#libList").innerHTML = `<p class="disc" style="margin:0 0 10px">${precs.length} سابقة${princs.length ? " · " + princs.length + " مبدأ" : ""} · النصوص منقولة من مدونتي الأمانة العامة للجان الفصل (أبريل 2026).</p>` +
-    precs.map((p) => `<div class="lib-card" id="${refId(p.code)}"><div class="hd"><b>السابقة <span class="code">${esc(p.code)}</span></b><span class="chip">طبية</span><span class="chip">القرار الاستئنافي <span class="ltr">${esc(p.appeal_no || "—")}</span></span>${p.primary_no ? `<span class="chip">الابتدائي <span class="ltr">${esc(p.primary_no)}</span></span>` : ""}<span class="meta" style="font-size:12px;color:var(--faint)">ص ${(p.pages || []).join("–")}${p.topic ? " · " + esc(p.topic) : ""}</span></div>
+  const citeLine = (c) => cited.has(c) ? `<div class="cited">استُشهد به في: ${cited.get(c).map((id) => `<a href="#" data-case="${esc(id)}" style="color:#0E7490;font-weight:800">${esc(id)}</a>`).join("، ")}</div>` : "";
+  $("#libList").innerHTML = `<p class="disc" style="margin:0 0 10px">${precs.length} حكماً${princs.length ? " · " + princs.length + " مبدأ" : ""} · النصوص منقولة من مدونتي الأمانة العامة للجان الفصل (أبريل 2026).</p>` +
+    precs.map((p) => `<div class="lib-card" id="${refId(p.code)}"><div class="hd"><b>الحكم <span class="code">${esc(p.code)}</span></b><span class="chip">طبية</span><span class="chip">القرار الاستئنافي <span class="ltr">${esc(p.appeal_no || "—")}</span></span>${p.primary_no ? `<span class="chip">الابتدائي <span class="ltr">${esc(p.primary_no)}</span></span>` : ""}<span class="meta" style="font-size:12px;color:var(--faint)">ص ${(p.pages || []).join("–")}${p.topic ? " · " + esc(p.topic) : ""}</span></div>
       <div class="quote">${esc(p.statement)}</div>${citeLine(p.code)}
-      <details><summary>الوقائع وما قضت به اللجنة</summary><p style="margin-top:6px">${esc(clip(p.summary, 1400))}</p>${p.appeal_text ? `<p style="margin-top:6px"><b>منطوق الاستئناف:</b> ${esc(clip(p.appeal_text, 700))}</p>` : ""}</details></div>`).join("") +
+      <details><summary>ماذا حدث، وبماذا حكمت اللجنة</summary><p style="margin-top:6px">${esc(clip(p.summary, 1400))}</p>${p.appeal_text ? `<p style="margin-top:6px"><b>نص حكم الاستئناف:</b> ${esc(clip(p.appeal_text, 700))}</p>` : ""}</details></div>`).join("") +
     (princs.length ? `<div class="sec-title">المبادئ</div>` + princs.map((p) => `<div class="lib-card" id="${refId(p.code)}"><div class="hd"><b>المبدأ <span class="code">${esc(p.code)}</span></b><span class="chip">${esc(p.chapter)}</span><span class="meta" style="font-size:12px;color:var(--faint)">ص ${p.page} · ${esc(p.topic || "")}</span></div><div class="quote">${esc(p.text)}</div>${(p.decisions || []).length ? `<div class="meta" style="font-size:12px;color:var(--faint);margin-top:4px">القرارات: <span class="ltr">${(p.decisions || []).map(esc).join(" · ")}</span></div>` : ""}${citeLine(p.code)}</div>`).join("") : "");
 }
 $("#libSeg").onclick = (ev) => { const f = ev.target.dataset.f; if (!f) return; libFilter = f; renderLib(); };
@@ -961,14 +980,14 @@ $("#lgClose").onclick = () => lgStep(1);
   const hR = KB.reasons.filter((r) => r.track === "health");
   $("#lnReasons").innerHTML = hR.map((r, i) => `<span style="transition-delay:${i * 70 + 300}ms">${esc(r.name)}</span>`).join("");
   // الشريط المتحرك
-  const mq = ["<b>231</b> سابقة قضائية", "<b>93</b> مبدأً", "<b>1,255</b> صفحة من المدونتين", "<b>8</b> أسباب رفض طبية", "<b>5.80</b> ريال للرد", "<b>15%</b> بعد الصرف فقط", "كل استشهاد <b>مطابق حرفياً</b>", "ترافع عبر <b>محامٍ شريك مرخّص</b>", "تصدير إلى <b>ChatGPT Health</b> بموافقة المريض"];
+  const mq = ["<b>231</b> حكماً سابقاً", "<b>93</b> مبدأً", "<b>1,255</b> صفحة من المدونتين", "<b>8</b> أسباب رفض طبية", "<b>15%</b> مما يُسترد فقط", "<b>لا شيء</b> مقدّماً", "كل مرجع <b>مطابق حرفاً بحرف</b>", "مرافعة عبر <b>محامٍ شريك مرخّص</b>"];
   const one = mq.map((x) => `<span>${x}</span><span>·</span>`).join(""); $("#lnMq").innerHTML = one + one;
   // لمن سَنَد: الجدول
   const PL = { "بانتظار رد الشركة": ["#F6D5C0", 1], "أُرسل الرد": ["#CFC8F3", 2], "التصعيد النظامي": ["#F3C6D3", 3], "صدر قرار ابتدائي": ["#F3C6D3", 3], "صُرف التعويض": ["#E4F873", 4] };
   function rows(t) {
     const own = t === "h" ? "hospital" : "patient";
     const cs = DEMO.cases.filter((c) => (c.owner || "patient") === own).sort((a, b) => b.amount - a.amount);
-    $("#whoT").textContent = t === "h" ? "مطالبات المستشفى المرفوضة" : "دعاوى المريض";
+    $("#whoT").textContent = t === "h" ? "مطالبات المستشفى المرفوضة" : "مطالبات المريض";
     $("#whoRows").innerHTML = cs.map((c, i) => { const r = checkCase(c); const p = PL[c.status] || ["#EEE", 1];
       return `<div class="wr" style="transition-delay:${i * 90}ms"><code>${c.id}</code><div>${esc(r.reason.name)}<div class="pg"><i style="width:0" data-w="${p[1] * 25}"></i></div></div><span class="am">${c.amount.toLocaleString("en-US")}</span><span class="pl" style="background:${p[0]}">${esc(c.status)}</span></div>`; }).join("");
     requestAnimationFrame(() => setTimeout(() => $("#whoRows").querySelectorAll(".wr").forEach((w) => { w.classList.add("in"); const b = w.querySelector(".pg i"); b.style.width = b.dataset.w + "%"; }), 60));
@@ -986,7 +1005,7 @@ $("#lgClose").onclick = () => lgStep(1);
   L.querySelectorAll("[data-to]").forEach((a) => a.onclick = () => go(a.dataset.to));
   // المسار المثبّت + شريط التقدم
   const pin = $("#ln-flow"), fill = $("#flFill"), stT = $("#flSt"), cols = pin.querySelectorAll(".cl"), sps = pin.querySelectorAll(".sp"), prog = $("#lnProg");
-  const ST = ["يقرأ سبب الرفض والملف الطبي", "يصوغ الرد بالسوابق والمرفقات", "يصعّد نظامياً حتى الصرف"];
+  const ST = ["يقرأ سبب الرفض والملف الطبي", "يكتب الرد بالأحكام السابقة والأوراق", "يكمل بالشكوى الرسمية حتى الصرف"];
   let cur = -1;
   function setStep(k) { if (k === cur) return; cur = k; fill.style.width = [33.4, 66.7, 100][k] + "%"; stT.textContent = ST[k];
     cols.forEach((c) => c.classList.toggle("on", +c.dataset.k <= k)); sps.forEach((s) => s.classList.toggle("on", +s.dataset.k === k)); }
@@ -1002,39 +1021,18 @@ $("#lgClose").onclick = () => lgStep(1);
 })();
 $("#lgNext").onclick = () => { $("#lgCode").textContent = String(10 + Math.floor(Math.random() * 89)); lgStep(3); };
 $("#lgOk").onclick = () => lgStep(4);
-$("#accPat").textContent = DEMO.users.client.name; $("#accPatT").textContent = "مريض مؤمَّن له";
+$("#accPat").textContent = DEMO.users.client.name; $("#accPatT").textContent = "مريض · صاحب تأمين";
 $("#accHos").textContent = DEMO.users.hospital.name; $("#accHosT").textContent = DEMO.users.hospital.title + " · " + DEMO.users.hospital.org;
 document.querySelectorAll(".acct").forEach((b) => b.onclick = () => login(b.dataset.role));
 function login(role) {
-  ROLE = role || "patient"; ME = isHos() ? DEMO.users.hospital : DEMO.users.client; caseTab = "file";
-  $("#user").innerHTML = `<span><b>${esc(ME.name)}</b> · ${esc(isHos() ? ME.org : "مريض مؤمَّن له")}</span><button id="logout">خروج</button>`;
+  ROLE = role || "patient"; ME = isHos() ? DEMO.users.hospital : DEMO.users.client; caseTab = isHos() ? "rej" : "file";
+  document.body.classList.toggle("hos", isHos()); document.body.classList.toggle("pat", !isHos());
+  $("#brandSub").textContent = isHos() ? "بوابة المنشآت الصحية" : "سندك في المطالبات الطبية";
+  $("#benH").textContent = isHos() ? "فحص سبب رفض قبل الاعتراض" : "رُفضت مطالبتي الطبية: ما موقفي؟";
+  $("#benOut").innerHTML = `<div class="card empty"><b>اختر سبب الرفض</b>${isHos() ? "نعرض ما حكمت به لجان الفصل في حالات مشابهة، والأحكام الأقرب، والمستندات المطلوبة." : "نشرح لك بكلام بسيط ما حكمت به لجان الفصل في حالات مشابهة، وما الأوراق التي تقوّي موقفك."}</div>`;
+  $("#user").innerHTML = `<span><b>${esc(ME.name)}</b> · ${esc(isHos() ? ME.title + "، " + ME.org : "صاحب تأمين")}</span><button id="logout">خروج</button>`;
   $("#logout").onclick = () => { $("#login").classList.remove("hide"); lgStep(1); };
   setNav(); $("#login").classList.add("hide"); go("cases"); renderCases();
-}
-
-// ================= دعاواي =================
-const STC = { "بانتظار رد الشركة": "w", "أُرسل الرد": "d", "التصعيد النظامي": "a", "أُرسل الاعتراض": "d", "صدر قرار ابتدائي": "a", "طلب استئناف جاهز": "c", "صُرف التعويض": "p" };
-let caseFilter = "all", openCaseId = null;
-function renderCases() {
-  openCaseId = null;
-  $("#caseView").style.display = "none"; $("#casesList").style.display = "block";
-  const all = myCases().map((c) => caseState(c.id));
-  const list = all.filter((c) => caseFilter === "all" || c.track === caseFilter).map((c) => ({ c, r: checkCase(c) }));
-  const paid = all.filter((c) => c.paid).reduce((s, c) => s + c.paid.amount, 0);
-  const open = all.filter((c) => !c.paid);
-  $("#casesList").innerHTML = `<div class="fade">
-    <div class="toolbar"><h2 style="margin:0;flex:1;color:var(--brand)">${isHos() ? "مطالبات المستشفى المرفوضة · " + esc(ME.org) : "دعاواي"}</h2>
-      <span class="chip">مطالبات طبية</span></div>
-    <div class="kpis">
-      <div class="kpi"><div class="big">${open.length}</div><span>مطالبة قائمة</span></div>
-      <div class="kpi"><div class="big" style="color:var(--brand2)">${all.map(checkCase).filter((r) => r.verdict === "W").length}</div><span>قضاء اللجان فيها ${isHos() ? "لصالح المستشفى" : "لصالحك"}</span></div>
-      <div class="kpi"><div class="big">${fmt(paid)}</div><span>ريال صُرفت ${isHos() ? "للمستشفى" : "لك"} عبر سَنَد</span></div>
-      <div class="kpi"><div class="big">${all.filter((c) => c.drafted).length}</div><span>رداً صاغه سَنَد (${sar(DRAFT)} ريال للرد) · ووفّر نحو ${fmt(Math.round(all.filter((c) => c.drafted).length * MANUAL))} دقيقة*</span></div>
-    </div>
-    <div class="card"><table class="tbl list"><tr><th>رقم الدعوى</th>${isHos() ? "<th>المريض</th>" : ""}<th>الشركة</th><th>سبب الرفض</th><th>الموقف</th><th>المبلغ (ريال)</th><th>الخطوة</th><th>الصافي بعد ${Math.round(RATE * 100)}%</th><th>الحالة</th><th></th></tr>
-    ${list.map(({ c, r }) => { const base = c.paid ? c.paid.amount : c.amount; return `<tr><td class="c" style="white-space:nowrap"><b class="ltr">${esc(c.id)}</b><br><span style="font-size:12px;color:var(--faint)">${esc(c.opened)}</span></td>${isHos() ? `<td>${esc(c.patient)}</td>` : ""}<td>${esc(policyOf(c).insurer)}</td><td>${esc(r.reason.name)}</td><td class="c"><span class="chip ${r.verdict === "W" ? "S" : r.verdict === "S" ? "W" : "C"}">${CL[r.verdict]}</span></td><td class="c">${fmt(c.amount)}</td><td class="c" style="font-size:12.5px">${c.escalated ? "② التصعيد النظامي" : c.drafted ? "① الرد صِيغ" : "① صياغة الرد"}</td><td class="c">${fmt(Math.round(base * (1 - RATE)))}${c.paid ? "" : '<br><span style="font-size:11.5px;color:var(--faint)">إن صُرف كاملاً</span>'}</td><td class="c"><span class="st ${STC[c.status] || ""}">${esc(c.status)}</span></td><td class="c"><button class="btn ghost" data-open="${esc(c.id)}">فتح</button></td></tr>`; }).join("")}</table>
-    <p class="disc">* بافتراض ${MANUAL} دقيقة لكتابة الرد يدوياً، وهو افتراض من الفريق نقيسه في التجربة. ${isHos() ? "مطالبات قدّمها المستشفى عن مرضاه ورفضتها شركات التأمين. يُعرض من الملف الطبي ما يخص المطالبة فقط. " : ""}البيانات تجريبية مصطنعة لنسخة العرض.</p></div></div>`;
-  $("#casesList").onclick = (ev) => { const id = ev.target.dataset.open; if (id) { caseTab = "file"; openCase(id); } };
 }
 
 // ================= الخطابات =================
@@ -1065,7 +1063,7 @@ function appealDraft(c, r) {
   const L = [`طلب استئناف مقدم من ${isHos() ? ME.org : ME.name} في الدعوى ${c.id} (المطالبة ${c.claimNo}${isHos() ? "، " + c.patient : ""}) ضد ${policyOf(c).insurer}.`];
   if (c.decision) L.push(`القرار المستأنف: ${c.decision}`);
   if (!forMe.length) {
-    L.push("تنبيه: قضاء اللجان في وقائع مماثلة يعضد قرار الشركة، والاستئناف ضعيف ما لم تُقدَّم المستندات التالية:"); r.evidence.forEach((e) => L.push("- " + e));
+    L.push("تنبيه: أحكام اللجان في وقائع مماثلة جاءت لصالح الشركة، والاستئناف ضعيف ما لم تُقدَّم المستندات التالية:"); r.evidence.forEach((e) => L.push("- " + e));
     return L.join("\n");
   }
   const F = plainFacts(recordFacts(c, r)); if (F.length) { L.push("الوقائع الثابتة في السجل:"); F.forEach((f) => L.push("- " + f)); }
@@ -1079,7 +1077,7 @@ function appealDraft(c, r) {
 function refsUsed(text) {
   const g = engine.verify(text); const seen = new Set(); const out = [];
   g.findings.filter((f) => f.ok && f.type !== "اقتباس").forEach((f) => { const c = f.type === "رمز" ? f.value : f.source; if (c && !seen.has(c)) { seen.add(c); out.push(c); } });
-  return out.length ? `<div class="sec-title">المراجع في هذا الخطاب <span style="font-weight:600;color:var(--faint);font-size:12.5px">(اضغط للانتقال إلى نص السابقة أو المبدأ)</span></div><div class="attrow">${out.map((c) => `<span class="chip">${PREC.has(c) ? "السابقة" : "المبدأ"} ${ref(c)}</span>`).join("")}</div>` : "";
+  return out.length ? `<div class="sec-title">المراجع في هذا الخطاب <span style="font-weight:600;color:var(--faint);font-size:12.5px">(اضغط لقراءة الحكم أو المبدأ)</span></div><div class="attrow">${out.map((c) => `<span class="chip">${PREC.has(c) ? "الحكم" : "المبدأ"} ${ref(c)}</span>`).join("")}</div>` : "";
 }
 
 // ================= المستندات والمرفقات =================
@@ -1090,138 +1088,400 @@ function docsHtml(c, r) {
   const att = attList(c).filter((x) => x.type !== "photo");
   const rec = "medical";
   const hasRec = att.some((x) => x.type === rec && x.fromRecord);
-  return `<div class="card"><h2>عندي دليل يغيّر القرار</h2>
-    <div class="hint">هذه النقاط هي ما يحتاج إثباته في سبب الرفض كما يظهر من قضاء اللجان. أرفق المستند تحت النقطة التي يثبتها، فيُذكر في خطاب الاعتراض مربوطاً بها.</div>
-    <ul class="doclist">${need.map((x) => `<li><div class="dx"><b>${esc(x.e)}</b>${x.d ? `<small class="ok">✓ مُرفق: <bdi>${esc(x.d.name)}</bdi> · <bdi>${esc(x.d.date)}</bdi></small>` : x.burden ? "<small>إثبات هذه النقطة على الشركة، لا عليك.</small>" : "<small>لم يُرفق بعد</small>"}</div>${x.burden ? '<span class="burden">على الشركة</span>' : `<label class="btn ghost" style="cursor:pointer">${x.d ? "استبدال" : "أرفق مستنداً"}<input type="file" class="docIn" data-i="${x.i}" hidden></label>`}</li>`).join("")}</ul></div>
-  <div class="card" style="margin-top:12px"><h2>مرفقات تعضّد ردّك</h2>
-    <p style="font-size:13.5px;color:var(--muted)">أرفق السجل الطبي والتقارير والوصفات والفواتير. يستخرج سَنَد منها الوقائع التي تؤيد موقفك، ويضعها في خطاب الاعتراض ومذكرة الاستئناف مع قائمة المرفقات.</p>
+  return `<div class="card"><h2>${isHos() ? "المستندات المطلوبة لهذا الرفض" : "الأوراق التي تطلبها اللجان"}</h2>
+    <div class="hint">${isHos() ? "هذه النقاط هي ما اشترطته اللجان لإثبات الموقف في هذا السبب. أرفق المستند تحت النقطة التي يثبتها، فيُذكر في الاعتراض مربوطاً بها." : "هذه الأوراق هي ما طلبته اللجان في حالات مثل حالتك. أرفق كل ورقة تحت النقطة التي تثبتها، فنذكرها في الرد."}</div>
+    <ul class="doclist">${need.map((x) => `<li><div class="dx"><b>${esc(x.e)}</b>${x.d ? `<small class="ok">✓ مُرفق: <bdi>${esc(x.d.name)}</bdi> · <bdi>${esc(x.d.date)}</bdi></small>` : x.burden ? `<small>إثبات هذه النقطة على الشركة، لا ${isHos() ? "على المستشفى" : "عليك"}.</small>` : "<small>لم يُرفق بعد</small>"}</div>${x.burden ? '<span class="burden">على الشركة</span>' : `<label class="btn ghost" style="cursor:pointer">${x.d ? "استبدال" : "أرفق مستنداً"}<input type="file" class="docIn" data-i="${x.i}" hidden></label>`}</li>`).join("")}</ul></div>
+  <div class="card" style="margin-top:12px"><h2>${isHos() ? "مرفقات الاعتراض" : "أوراق أخرى تقوّي ردّك"}</h2>
+    <p style="font-size:13.5px;color:var(--muted)">${isHos() ? "أرفق الملف الطبي والتقارير ونتائج التحاليل والفواتير. تُذكر في الاعتراض وفي حزمة إعادة الإرسال." : "أرفق سجلك الطبي والتقارير والوصفات والفواتير. نذكرها في الرد وفي الشكوى الرسمية."}</p>
     <div class="attrow">
       ${hasRec ? "" : `<button class="btn ghost" id="attRec">+ أرفق ${isHos() ? "الملف الطبي للمريض" : "السجل الطبي من ملفي في سَنَد"}</button>`}
       <select id="attType" style="width:auto">${["report", "rx", "invoice", "medical", "other"].map((t) => `<option value="${t}">${ATT_T[t]}</option>`).join("")}</select>
       <label class="btn ghost" style="cursor:pointer;margin:0">+ رفع ملف<input type="file" id="attIn" multiple hidden></label>
     </div>
     ${att.length ? `<ul class="doclist">${att.map((x, i) => `<li><div class="dx"><b>${esc(ATT_T[x.type])}: <bdi>${esc(x.name)}</bdi></b><small>${esc(x.date)}${x.fromRecord ? " · من ملفك في سَنَد" : ""}</small></div><button class="btn ghost" data-rm="${esc(x.id)}">إزالة</button></li>`).join("")}</ul>` : '<p class="disc">لا مرفقات بعد.</p>'}
-    <p class="disc">صور المستندات ومكان العلاج في تبويب «الملف».</p>
+    <p class="disc">صور المستندات ومكان العلاج في تبويب «${isHos() ? "الرفض" : "مطالبتي"}».</p>
     <p class="disc">سَنَد يربط المستند بالنقطة التي يغطيها، ولا يحكم على صحته. في نسخة العرض يُحفظ اسم الملف فقط في متصفحك، ولا يُرفع إلى أي خادم.</p></div>`;
 }
 function addAtt(id, items) { const c = caseState(id); const att = (c.att || []).concat(items.map((x) => ({ id: "a" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), date: today(), ...x }))); caseUpdate(id, { att }); }
 
-// ================= الأتعاب =================
-function feeHtml(c) {
-  const pct = Math.round(RATE * 100);
-  const step1 = `<div class="card"><h2>① صياغة الرد: ${sar(DRAFT)} ريال</h2>
-    <p style="font-size:14px">يصوغ سَنَد الرد على شركة التأمين نيابة عن ${isHos() ? "المستشفى لكل مراجع" : "ك"}، مقابل ${sar(DRAFT)} ريال للرد الواحد.</p>
-    <div class="banner ${c.drafted ? "ok" : "warn"}">${c.drafted ? `صِيغ الرد واعتُمد: ${sar(DRAFT)} ريال.` : "لم يُعتمد الرد بعد. الرسوم تُحتسب عند اعتماد الرد في تبويب «① صياغة الرد»."}</div></div>`;
-  let step2;
-  if (c.paid) {
-    const fee = Math.round(c.paid.amount * RATE);
-    step2 = `<div class="card" style="margin-top:12px"><h2>② التصعيد النظامي: ${pct}% بعد الصرف</h2>
-      <div class="fee"><div><span>صُرف بتاريخ ${esc(c.paid.date)}</span><b>${fmt(c.paid.amount)}</b></div><div><span>نسبة سَنَد ${pct}%</span><b>${fmt(fee)}</b></div><div><span>الصافي</span><b>${fmt(c.paid.amount - fee)}</b></div></div>
-      <div class="banner ${c.feePaid ? "ok" : "warn"}">${c.feePaid ? "تم سداد أتعاب سَنَد. شكراً لك." : `أتعاب سَنَد ${fmt(fee)} ريال مستحقة الآن، لأن المبلغ صُرف.`}</div>
-      ${c.feePaid ? "" : '<div style="margin-top:10px"><button class="btn ghost" id="feePay">تأكيد السداد (محاكاة)</button></div>'}
-      <p class="disc">النسبة تُحسب على ما صُرف فعلاً، لا على المبلغ المطالب به.</p></div>`;
-  } else {
-    const exp = c.amount, fee = Math.round(exp * RATE);
-    step2 = `<div class="card" style="margin-top:12px"><h2>② التصعيد النظامي: ${pct}% بعد الصرف فقط</h2>
-      <p style="font-size:14px">${c.escalated ? "بدأ التصعيد النظامي: سَنَد يجهّز الملف ويتابعه حتى الصرف، والترافع أمام اللجان عبر محامٍ شريك مرخّص." : "إن رفضت الشركة الرد، يبدأ سَنَد التصعيد النظامي."} لا شيء مقدّماً، ونسبة ${pct}% من المبلغ الذي يُصرف فعلاً بعد صرفه. إن لم يُصرف شيء فلا تدفع شيئاً.</p>
-      <div class="fee"><div><span>إن صُرف كامل المبلغ</span><b>${fmt(exp)}</b></div><div><span>نسبة سَنَد ${pct}%</span><b>${fmt(fee)}</b></div><div><span>الصافي</span><b>${fmt(exp - fee)}</b></div></div>
-      <div class="sec-title">صُرف المبلغ</div>
-      <div class="mini"><input id="payAmt" inputmode="numeric" placeholder="المبلغ المصروف (ريال)" class="ltr" style="display:block"><input id="payDate" value="${today()}" class="ltr" style="display:block"></div>
-      <div style="margin-top:8px"><button class="btn ghost" id="paySave">تسجيل الصرف</button></div>
-      <p class="disc">في نسخة العرض لا يتم أي دفع فعلي.</p></div>`;
-  }
-  return step1 + step2;
-}
+// ================= المطالبات: واجهتان مستقلتان =================
+const STC = { "بانتظار رد الشركة": "w", "أُرسل الرد": "d", "الشكوى الرسمية": "a", "التصعيد النظامي": "a", "أُرسل الاعتراض": "d", "صدر قرار ابتدائي": "a", "طلب استئناف جاهز": "c", "صُرف التعويض": "p" };
+let caseFilter = "all", openCaseId = null, caseTab = "file";
+const fee15 = (n) => Math.round(n * RATE);
+const pct = () => Math.round(RATE * 100);
+const daysSince = (d) => Math.max(0, Math.round((Date.now() - new Date(String(d).replace(/\//g, "-"))) / 864e5));
+function renderCases() { openCaseId = null; $("#caseView").style.display = "none"; $("#casesList").style.display = "block"; (isHos() ? renderHosDash : renderPatHome)(); }
+function openCase(id, tab) { if (isHos()) { if (tab === "analysis" || tab === "file") tab = "rej"; openHosCase(id, tab); } else openPatCase(id, tab); }
 
-// ================= صفحة الدعوى =================
-let caseTab = "file";
-function openCase(id, tab) {
+// --------------------------------------------------------------
+// واجهة المريض: بسيطة وموجّهة
+// --------------------------------------------------------------
+const CHANCE = { W: ["فرصتك قوية", "S"], S: ["فرصتك ضعيفة", "W"], C: ["تعتمد على أوراقك", "C"] };
+const SAID = { H01: "قالوا: حالتك سابقة للتأمين", H02: "قالوا: العلاج خارج الشبكة", H03: "قالوا: المصروفات غير مثبتة", H04: "قالوا: الخدمة غير مشمولة", H05: "قالوا: الحالة ليست طارئة", H06: "قالوا: لم تُطلب موافقة مسبقة", H07: "قالوا: التغطية انتهت", H08: "قالوا: الإجراء لم يتم بعد" };
+const P_STEPS = ["الرفض", "الرد على الشركة", "الشكوى الرسمية", "الصرف"];
+const patStep = (c) => (c.paid ? 3 : c.escalated ? 2 : c.drafted ? 1 : 0);
+function patNext(c, r) {
+  if (c.paid) return c.feePaid ? { t: "اكتملت المطالبة، وصُرف لك المبلغ.", tab: "fee", b: "التفاصيل" } : { t: "صُرف المبلغ. بقي سداد رسوم سَنَد.", tab: "fee", b: "الرسوم" };
+  if (c.escalated) return { t: "الشكوى الرسمية جاهزة. راجعها واعتمدها.", tab: "appeal", b: "راجع الشكوى" };
+  if (c.drafted) return { t: "أرسلت الرد للشركة. إن رفضته، ابدأ الشكوى الرسمية.", tab: "objection", b: "افتح الرد" };
+  const miss = r.evidence.filter((e, i) => !(c.docs || {})[i] && !companyBurden(e)).length;
+  if (miss) return { t: `أرفق ${miss === 1 ? "ورقة واحدة" : miss === 2 ? "ورقتين" : miss + " أوراق"} تقوّي موقفك، ثم اعتمد الرد.`, tab: "docs", b: "أرفق الأوراق" };
+  return { t: "الرد جاهز. راجعه واعتمده.", tab: "objection", b: "راجع الرد" };
+}
+function stepsBar(c) { const k = patStep(c); return `<div class="psteps">${P_STEPS.map((s, i) => `<span class="${i < k ? "done" : i === k ? "on" : ""}"><i></i>${s}</span>`).join("")}</div>`; }
+function renderPatHome() {
+  const all = myCases().map((c) => caseState(c.id));
+  const paid = all.filter((c) => c.paid).reduce((s, c) => s + c.paid.amount, 0);
+  const open = all.filter((c) => !c.paid);
+  const first = String(ME.name).split(" ")[0];
+  $("#casesList").innerHTML = `<div class="fade">
+    <div class="hello"><h2>مرحباً ${esc(first)}</h2><p>هذه مطالباتك المرفوضة، وما المطلوب منك في كل واحدة.</p></div>
+    <div class="kpis k3">
+      <div class="kpi"><div class="big">${open.length}</div><span>مطالبات نتابعها معك</span></div>
+      <div class="kpi"><div class="big">${fmt(open.reduce((s, c) => s + c.amount, 0))}</div><span>ريال ننتظر صرفها</span></div>
+      <div class="kpi"><div class="big">${fmt(paid)}</div><span>ريال صُرفت لك</span></div>
+    </div>
+    <div class="pcards">${all.map((c) => { const r = checkCase(c); const ch = CHANCE[r.verdict]; const n = patNext(c, r);
+      return `<div class="pcard"><div class="top"><div><b>${esc(c.title || r.reason.name)}</b><small>${esc(SAID[r.reason.code] || r.reason.name)} · ${esc(policyOf(c).insurer)}</small></div><span class="chip ${c.paid ? "ok" : ch[1]}">${c.paid ? "✓ صُرف" : ch[0]}</span></div>
+        <div class="amt">${fmt(c.paid ? c.paid.amount : c.amount)} <small>ريال</small></div>
+        ${stepsBar(c)}
+        <div class="next"><span>المطلوب منك الآن</span><b>${esc(n.t)}</b></div>
+        <div class="attrow"><button class="btn" data-open="${esc(c.id)}" data-tab="${n.tab}">${n.b}</button><button class="btn ghost" data-open="${esc(c.id)}" data-tab="file">افتح المطالبة</button></div></div>`; }).join("")}</div>
+    <p class="disc">البيانات تجريبية. رسوم سَنَد ${pct()}% من المبلغ الذي يُصرف لك فقط، ولا شيء مقدّماً.</p></div>`;
+  $("#casesList").onclick = (ev) => { const b = ev.target.closest("[data-open]"); if (b) openPatCase(b.dataset.open, b.dataset.tab || "file"); };
+}
+function patFeeHtml(c) {
+  if (c.paid) {
+    const f = fee15(c.paid.amount);
+    return `<div class="card"><h2>الرسوم: ${pct()}% مما صُرف لك</h2>
+      <div class="fee"><div><span>صُرف لك بتاريخ ${esc(c.paid.date)}</span><b>${fmt(c.paid.amount)}</b></div><div><span>رسوم سَنَد ${pct()}%</span><b>${fmt(f)}</b></div><div><span>يبقى لك</span><b>${fmt(c.paid.amount - f)}</b></div></div>
+      <div class="banner ${c.feePaid ? "ok" : "warn"}">${c.feePaid ? "تم سداد رسوم سَنَد. شكراً لك." : `رسوم سَنَد ${fmt(f)} ريال مستحقة الآن، لأن المبلغ صُرف.`}</div>
+      ${c.feePaid ? "" : '<div style="margin-top:10px"><button class="btn ghost" id="feePay">تأكيد السداد (محاكاة)</button></div>'}</div>`;
+  }
+  const f = fee15(c.amount);
+  return `<div class="card"><h2>الرسوم: ${pct()}% مما يُصرف لك فقط</h2>
+    <p style="font-size:14px">لا تدفع شيئاً الآن. إذا صُرف لك المبلغ، نأخذ ${pct()}% منه فقط. وإن لم يُصرف شيء، فلا تدفع شيئاً.</p>
+    <div class="fee"><div><span>إن صُرف كامل المبلغ</span><b>${fmt(c.amount)}</b></div><div><span>رسوم سَنَد ${pct()}%</span><b>${fmt(f)}</b></div><div><span>يبقى لك</span><b>${fmt(c.amount - f)}</b></div></div>
+    <div class="sec-title">هل صُرف لك المبلغ؟</div>
+    <div class="mini"><input id="payAmt" inputmode="numeric" placeholder="المبلغ الذي صُرف (ريال)" class="ltr" style="display:block"><input id="payDate" value="${today()}" class="ltr" style="display:block"></div>
+    <div style="margin-top:8px"><button class="btn ghost" id="paySave">تسجيل الصرف</button></div>
+    <p class="disc">في نسخة العرض لا يتم أي دفع فعلي.</p></div>`;
+}
+function openPatCase(id, tab) {
   if (tab) caseTab = tab; openCaseId = id;
-  const c = caseState(id); const r = checkCase(c); const v = BV[r.verdict](); const pol = policyOf(c);
+  const c = caseState(id); const r = checkCase(c); const v = BV[r.verdict](); const pol = policyOf(c); const ch = CHANCE[r.verdict];
   $("#casesList").style.display = "none"; const box = $("#caseView"); box.style.display = "block";
   const nAtt = attList(c).length + Object.keys(c.docs || {}).length;
-  const tabs = [["file", "الملف"], ["analysis", "تحليل سَنَد"], ["docs", nAtt ? `المرفقات (${nAtt})` : "المرفقات"], ["objection", "① صياغة الرد"], ["appeal", "② التصعيد النظامي"], ["fee", "الرسوم"]];
-  const F = recordFacts(c, r);
+  const tabs = [["file", "① مطالبتي"], ["analysis", "② موقفي"], ["docs", nAtt ? `③ أوراقي (${nAtt})` : "③ أوراقي"], ["objection", "④ الرد على الشركة"], ["appeal", "⑤ الشكوى الرسمية"], ["fee", "⑥ الرسوم"]];
+  const F = recordFacts(c, r); const n = patNext(c, r);
   let body = "";
   if (caseTab === "file") {
     const recs = PROF.medical.history;
-    body = `<div class="cols"><div class="card"><h2>المطالبة وسبب الرفض</h2><p>${esc(c.facts)}</p>
-        <div class="hint" style="margin-top:8px;background:var(--amberbg);border-color:#FDE68A;color:#78350F"><b>سبب الرفض:</b> ${esc(c.reason)}</div>
-        ${c.decision ? `<div class="hint" style="background:#F5F3FF;border-color:#DDD6FE;color:#5B21B6"><b>القرار الابتدائي:</b> ${esc(c.decision)}</div>` : ""}</div>
-      <div class="card"><h2>الوثيقة</h2><div class="kv"><span>الشركة</span><span style="color:var(--ink)">${esc(pol.insurer)}</span><span>الوثيقة</span><span style="color:var(--ink)">${esc(pol.type)}</span><span>الرقم</span><span style="color:var(--ink)">${esc(pol.no)}</span><span>السريان</span><span style="color:var(--ink)">${esc(pol.period)}</span><span>الحد</span><span style="color:var(--ink)">${esc(pol.limit)}</span>${pol.network ? `<span>الشبكة</span><span style="color:var(--ink)">${esc(pol.network)}</span>` : ""}</div>
-        <ul class="ev info" style="margin-top:6px">${pol.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></div></div>
+    body = `<div class="cols"><div class="card"><h2>ماذا حدث؟</h2><p>${esc(c.facts)}</p>
+        <div class="hint" style="margin-top:8px;background:var(--amberbg);border-color:#F2D3BC;color:#5A2E0B"><b>ما قالته الشركة:</b> ${esc(c.reason)}</div>
+        ${c.decision ? `<div class="hint"><b>قرار اللجنة الأول:</b> ${esc(c.decision)}</div>` : ""}</div>
+      <div class="card"><h2>وثيقتك</h2><div class="kv"><span>الشركة</span><span style="color:var(--ink)">${esc(pol.insurer)}</span><span>نوع التأمين</span><span style="color:var(--ink)">${esc(pol.type)}</span><span>رقم الوثيقة</span><span style="color:var(--ink)">${esc(pol.no)}</span><span>المدة</span><span style="color:var(--ink)">${esc(pol.period)}</span><span>الحد الأعلى</span><span style="color:var(--ink)">${esc(pol.limit)}</span>${pol.network ? `<span>الشبكة</span><span style="color:var(--ink)">${esc(pol.network)}</span>` : ""}</div>
+        <ul class="ev info" style="margin-top:6px">${pol.notes.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div></div>
       ${facilityCard(c, true)}
-      ${isHos() ? `<div class="card" style="margin-top:12px"><h2>من الملف الطبي للمريض</h2><ul class="ev info">${(c.recordFacts || []).map((x) => `<li>${linkify(esc(x))}</li>`).join("")}</ul><p class="disc">يُعرض من الملف ما يخص المطالبة فقط.</p></div>`
-        : `<div class="card" style="margin-top:12px"><h2>من سجلك الطبي</h2><ul class="tl">${recs.map((h) => `<li><em>${esc(h.d)}</em><b>${esc(h.k)}:</b> ${esc(h.t)}</li>`).join("")}</ul></div>${gptCard(c)}`}`;
+      <div class="card" style="margin-top:12px"><h2>من سجلك الطبي</h2><ul class="tl">${recs.map((h) => `<li><em>${esc(h.d)}</em><b>${esc(h.k)}:</b> ${esc(h.t)}</li>`).join("")}</ul></div>`;
   }
-  if (caseTab === "analysis") body = (F.length ? `<div class="sec-title" style="margin-top:0">وقائع من سجلك تعضّد موقفك</div>${F.map((h) => `<div class="hint">${linkify(esc(h))}</div>`).join("")}` : "") +
-    `<div class="verdict ${v.cls}"><div class="ic">${v.ic}</div><div><h3>${v.h}</h3><p>${v.p}</p></div></div>
-    <div class="reason"><span class="chip">سبب الرفض المصنَّف</span><b>${esc(r.reason.code)} · ${esc(r.reason.name)}</b></div>
-    <div class="cols"><div><div class="sec-title">السوابق الأقرب <span style="font-weight:600;color:var(--faint);font-size:12.5px">(اضغط الرقم لقراءتها في المدونة)</span></div>${r.precedents.map(precCard).join("")}</div>
-    <div><div class="sec-title">المبادئ المرتبطة</div>${r.principles.map(princCard).join("") || '<p class="disc">لا يوجد مبدأ مربوط مباشرة.</p>'}
-    <div class="sec-title">الأدلة التي اشترطتها اللجان</div><div class="card" style="padding:6px 14px"><ul class="ev">${r.evidence.map((e, i) => `<li>${esc(e)}${(c.docs || {})[i] ? ' <b style="color:var(--brand)">· أرفقته</b>' : ""}</li>`).join("")}</ul></div></div></div>`;
+  if (caseTab === "analysis") body = `<div class="verdict ${v.cls}"><div class="ic">${v.ic}</div><div><h3>${v.h}</h3><p>${v.p}</p></div></div>
+    ${F.length ? `<div class="card"><h2>من سجلك: ما يقوّي موقفك</h2>${F.map((h) => `<div class="hint">${linkify(esc(h))}</div>`).join("")}</div>` : ""}
+    <div class="card" style="margin-top:12px"><h2>الأوراق التي تطلبها اللجان</h2><ul class="ev">${r.evidence.map((e, i) => `<li>${esc(e)}${(c.docs || {})[i] ? ' <b style="color:#2F4A00">· أرفقتها ✓</b>' : companyBurden(e) ? ' <span class="chip">على الشركة</span>' : ""}</li>`).join("")}</ul>
+      <div class="attrow"><button class="btn ghost" data-go-tab="docs">أرفق أوراقي</button><button class="btn ghost" data-go-tab="objection">راجع الرد</button></div></div>
+    <details class="more"><summary>التفاصيل للمختصين: الأحكام المشابهة وأرقامها</summary>
+      <div class="reason" style="margin-top:10px"><span class="chip">تصنيف سبب الرفض</span><b>${esc(r.reason.code)} · ${esc(r.reason.name)}</b></div>
+      <div class="cols"><div><div class="sec-title">الأحكام الأقرب <span style="font-weight:600;color:var(--faint);font-size:12.5px">(اضغط الرقم لقراءة الحكم)</span></div>${r.precedents.map(precCard).join("")}</div>
+      <div><div class="sec-title">القواعد الثابتة عند اللجان (المبادئ)</div>${r.principles.map(princCard).join("") || '<p class="disc">لا يوجد مبدأ مرتبط مباشرة.</p>'}</div></div></details>`;
   if (caseTab === "docs") body = docsHtml(c, r);
   if (caseTab === "objection") {
     const t0 = performance.now(); const r2 = checkCase(c); const txt = c.objection || objectionDraft(c, r2); const secs = Math.max(0.01, (performance.now() - t0) / 1000);
-    body = `<div class="card"><h2>① صياغة الرد على ${esc(pol.insurer)}</h2>
-      <div class="fee" style="margin-top:0"><div><span>صاغه سَنَد (مقيس الآن)</span><b>${secs.toFixed(2)} ث</b></div><div><span>الكتابة اليدوية (افتراض)</span><b>${MANUAL} د</b></div><div><span>رسوم الصياغة</span><b>${sar(DRAFT)} ر.س</b></div></div>
-      ${r.verdict === "S" ? '<div class="banner bad" style="margin-bottom:8px">صراحة: قضاء اللجان في وقائع مماثلة يعضد قرار الشركة. الاعتراض ضعيف ما لم ترفق المستندات المطلوبة.</div>' : ""}
+    body = `<div class="card"><h2>④ الرد على ${esc(pol.insurer)}</h2>
+      <div class="hint">كتبه سَنَد في <b>${secs.toFixed(2)} ثانية</b> من ملفك وأوراقك وأحكام اللجان. اقرأه، وعدّل ما تريد، ثم اعتمده وأرسله للشركة. <b>بلا رسوم.</b></div>
+      ${r.verdict === "S" ? '<div class="banner bad" style="margin-bottom:8px">بوضوح: في حالات مشابهة حكمت اللجان لصالح شركة التأمين. الرد ضعيف ما لم ترفق الأوراق المطلوبة.</div>' : ""}
       <textarea class="draft" id="oDraft">${esc(txt)}</textarea>
-      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn ghost" id="oVerify">تحقق</button><button class="btn ghost" id="oRegen">إعادة التوليد بالمرفقات الحالية</button><button class="btn ghost" id="oSave">${c.drafted ? "تحديث الرد المعتمد" : "اعتماد الرد (" + sar(DRAFT) + " ريال)"}</button><button class="btn ghost" id="oPrint">طباعة / PDF</button></div>
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn ghost" id="oSave">${c.drafted ? "حفظ التعديل" : "اعتماد الرد"}</button><button class="btn ghost" id="oPrint">طباعة / PDF</button><button class="btn ghost" id="oVerify">افحص المراجع</button><button class="btn ghost" id="oRegen">أعد كتابته بأوراقي الحالية</button></div>
       <div id="refBox">${refsUsed(txt)}</div><div id="oGate">${gateHtml(engine.verify(txt))}</div>
-      ${c.drafted && !c.escalated ? `<div class="card" style="margin-top:12px;background:var(--mintbg);border-color:#A7F3D0"><h2>رفضت الشركة الرد؟</h2><p style="font-size:14px">نبدأ التصعيد النظامي بأدوات سَنَد: نجهّز ملف الاعتراض ثم الشكوى ثم الدعوى والاستئناف بالسوابق القضائية والملف الطبي، ونتابعه حتى الصرف. والترافع أمام لجان الفصل عبر محامٍ شريك مرخّص. مقابل ${Math.round(RATE * 100)}% بعد الصرف فقط.</p><button class="btn" id="oEsc" style="width:auto">رفضت الشركة: ابدأ التصعيد النظامي</button></div>` : ""}
-      <p class="disc">سَنَد يصوغ الرد بأدوات نظامية ويتحقق من كل استشهاد فيه، وليس استشارة قانونية. الزمن اليدوي ${MANUAL} دقيقة افتراض من الفريق نقيسه في التجربة.</p></div>`;
+      ${c.drafted && !c.escalated ? `<div class="card" style="margin-top:12px;background:#F3FADB;border-color:#DCEFA0"><h2>رفضت الشركة الرد؟</h2><p style="font-size:14px">نكمل معك بالشكوى الرسمية: الاعتراض، ثم الشكوى إلى هيئة التأمين، ثم الدعوى أمام لجان الفصل، حتى يُصرف المبلغ. والمرافعة عبر محامٍ شريك مرخّص. رسومنا ${pct()}% مما يُصرف لك فقط.</p><button class="btn" id="oEsc" style="width:auto">رفضت الشركة: ابدأ الشكوى الرسمية</button></div>` : ""}
+      <p class="disc">سَنَد يكتب الرد ويقارن كل مرجع فيه بالمصدر الرسمي، وليس استشارة قانونية.</p></div>`;
   }
   if (caseTab === "appeal") {
     const txt = c.appeal || appealDraft(c, r);
-    body = `<div class="card"><h2>② التصعيد النظامي: الاعتراض ثم الدعوى والاستئناف</h2>
-      <div class="hint">${c.escalated ? "بدأ التصعيد النظامي: سَنَد يجهّز الملف بالسوابق القضائية والمبادئ والملف الطبي ويتابعه حتى الصرف، والترافع أمام اللجان عبر محامٍ شريك مرخّص." : "تبدأ هذه الخطوة إن رفضت الشركة الرد. المسودة هنا للاستعداد."} الرسوم ${Math.round(RATE * 100)}% بعد الصرف فقط.</div>
-      ${c.status !== "صدر قرار ابتدائي" && c.status !== "طلب استئناف جاهز" ? '<div class="hint">لم يصدر في الدعوى قرار ابتدائي بعد، ومذكرة الاستئناف للاستعداد.</div>' : ""}
+    body = `<div class="card"><h2>⑤ الشكوى الرسمية</h2>
+      <div class="hint">${c.escalated ? "بدأنا الشكوى الرسمية: نجهّز الملف بالأحكام السابقة وسجلك الطبي، ونتابعه حتى الصرف. والمرافعة أمام اللجان عبر محامٍ شريك مرخّص." : "تبدأ هذه الخطوة إن رفضت الشركة الرد. ما تراه هنا مسودة للاستعداد."} رسومنا ${pct()}% مما يُصرف لك فقط.</div>
+      ${c.status !== "صدر قرار ابتدائي" && c.status !== "طلب استئناف جاهز" ? '<div class="hint">لم تصدر اللجنة قرارها الأول بعد، وطلب الاستئناف هنا للاستعداد.</div>' : ""}
       <textarea class="draft" id="cAppeal">${esc(txt)}</textarea>
-      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn ghost" id="aVerify">تحقق</button><button class="btn ghost" id="aRegen">إعادة التوليد بالمرفقات الحالية</button><button class="btn ghost" id="aSave">اعتماد الطلب</button><button class="btn ghost" id="aPrint">طباعة / PDF</button></div>
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn ghost" id="aSave">اعتماد الطلب</button><button class="btn ghost" id="aPrint">طباعة / PDF</button><button class="btn ghost" id="aVerify">افحص المراجع</button><button class="btn ghost" id="aRegen">أعد كتابته بأوراقي الحالية</button></div>
       <div id="aRefs">${refsUsed(txt)}</div><div id="aGate">${gateHtml(engine.verify(txt))}</div>
-      <p class="disc">التقديم عبر القنوات الرسمية للأمانة العامة للجان الفصل، والترافع أمام اللجان عبر محامٍ شريك مرخّص وفق نظام المحاماة.</p></div>`;
+      <p class="disc">التقديم عبر القنوات الرسمية للأمانة العامة للجان الفصل، والمرافعة عبر محامٍ شريك مرخّص وفق نظام المحاماة.</p></div>`;
   }
-  if (caseTab === "fee") body = feeHtml(c);
-  box.innerHTML = `<div class="fade"><button class="back" id="cBack">→ ${isHos() ? "مطالبات المستشفى" : "دعاواي"}</button>
-    <div class="toolbar"><h2 style="margin:0;flex:1;color:var(--brand)">الدعوى <span class="ltr">${esc(c.id)}</span> · ${isHos() ? esc(c.patient) + " · " : ""}${esc(pol.insurer)}</h2><span class="chip">${fmt(c.amount)} ريال</span><span class="chip ${r.verdict === "W" ? "S" : r.verdict === "S" ? "W" : "C"}">${CL[r.verdict]}</span><span class="st ${STC[c.status] || ""}">${esc(c.status)}</span></div>
+  if (caseTab === "fee") body = patFeeHtml(c);
+  box.innerHTML = `<div class="fade"><button class="back" id="cBack">→ مطالباتي</button>
+    <div class="toolbar"><h2 style="margin:0;flex:1;color:var(--brand)">${esc(c.title || "مطالبتي")} <span style="font-weight:400;font-size:14px;color:var(--muted)">· ${esc(pol.insurer)}</span></h2><span class="chip">${fmt(c.amount)} ريال</span><span class="chip ${c.paid ? "ok" : ch[1]}">${c.paid ? "✓ صُرف" : ch[0]}</span></div>
+    ${stepsBar(c)}
+    ${caseTab !== n.tab ? `<div class="next slim"><span>المطلوب منك الآن</span><b>${esc(n.t)}</b><button class="btn ghost" data-go-tab="${n.tab}">${n.b}</button></div>` : ""}
     <div class="tabs" id="cTabs">${tabs.map(([k, t]) => `<button data-k="${k}" class="${k === caseTab ? "on" : ""}">${t}</button>`).join("")}</div>${body}</div>`;
-  const re = (t) => openCase(id, t);
+  const re = (t) => openPatCase(id, t);
   $("#cBack").onclick = () => { caseTab = "file"; renderCases(); };
   $("#cTabs").onclick = (ev) => { const k = ev.target.dataset.k; if (k) re(k); };
-  const on = (s, f) => { const el = $(s); if (el) el.onclick = f; };
-  // الملف: الموقع والصور
-  on("#locGeo", () => { if (!navigator.geolocation) return; navigator.geolocation.getCurrentPosition((p) => { $("#locLat").value = p.coords.latitude.toFixed(5); $("#locLng").value = p.coords.longitude.toFixed(5); }, () => {}); });
-  on("#locSave", () => { const lat = parseFloat($("#locLat").value), lng = parseFloat($("#locLng").value); caseUpdate(id, { facility: { place: $("#locPlace").value.trim() || c.facility.place, lat: isFinite(lat) ? lat : c.facility.lat, lng: isFinite(lng) ? lng : c.facility.lng } }); re("file"); });
-  if ($("#photoIn")) $("#photoIn").onchange = async (ev) => { const fs = [...ev.target.files]; const items = []; for (const f of fs) items.push({ type: "photo", name: f.name, data: await shrinkImage(f) }); addAtt(id, items); re("file"); };
-  // المرفقات
-  document.querySelectorAll(".docIn").forEach((inp) => inp.onchange = () => { const f = inp.files && inp.files[0]; if (!f) return; const docs = { ...(c.docs || {}) }; docs[inp.dataset.i] = { name: f.name, date: today(), point: r.evidence[inp.dataset.i] }; caseUpdate(id, { docs, objection: null, appeal: null }); re("docs"); });
-  on("#attRec", () => { addAtt(id, [{ type: "medical", name: isHos() ? "الملف الطبي للمريض (التشخيص والتقارير والضرورة الطبية)" : "ملخص السجل الطبي (الحالات والأدوية والتحاليل والزيارات)", fromRecord: true }]); caseUpdate(id, { objection: null, appeal: null }); re("docs"); });
-  if ($("#attIn")) $("#attIn").onchange = async (ev) => { const t = $("#attType").value; const items = []; for (const f of [...ev.target.files]) items.push({ type: t, name: f.name, data: t === "photo" && /^image\//.test(f.type) ? await shrinkImage(f) : undefined }); addAtt(id, items); caseUpdate(id, { objection: null, appeal: null }); re("docs"); };
-  document.querySelectorAll("[data-rm]").forEach((b) => b.onclick = () => { caseUpdate(id, { att: (c.att || []).filter((x) => x.id !== b.dataset.rm), objection: null, appeal: null }); re("docs"); });
-  // خطاب الاعتراض
-  const refreshO = () => { const t = $("#oDraft").value; $("#oGate").innerHTML = gateHtml(engine.verify(t)); $("#refBox").innerHTML = refsUsed(t); };
-  on("#oVerify", refreshO);
-  on("#oRegen", () => { caseUpdate(id, { objection: null }); re("objection"); });
-  on("#oSave", () => { const g = engine.verify($("#oDraft").value); refreshO(); if (!g.ok) return; caseUpdate(id, { objection: $("#oDraft").value, drafted: true, status: c.status === "بانتظار رد الشركة" ? "أُرسل الرد" : c.status }); re("objection"); });
-  on("#oEsc", () => { caseUpdate(id, { escalated: true, status: "التصعيد النظامي" }); re("appeal"); });
-  on("#oPrint", () => printLetter("اعتراض على قرار المطالبة " + c.claimNo, $("#oDraft").value));
-  // الاستئناف
-  const refreshA = () => { const t = $("#cAppeal").value; $("#aGate").innerHTML = gateHtml(engine.verify(t)); $("#aRefs").innerHTML = refsUsed(t); };
-  on("#aVerify", refreshA);
-  on("#aRegen", () => { caseUpdate(id, { appeal: null }); re("appeal"); });
-  on("#aSave", () => { const g = engine.verify($("#cAppeal").value); refreshA(); if (!g.ok) return; caseUpdate(id, { appeal: $("#cAppeal").value, status: "طلب استئناف جاهز" }); re("appeal"); });
-  on("#aPrint", () => printLetter("طلب استئناف في الدعوى " + c.id, $("#cAppeal").value));
-  // الأتعاب
-  on("#paySave", () => { const a = parseFloat(String($("#payAmt").value).replace(/[^\d.]/g, "")); if (!(a > 0)) { $("#payAmt").focus(); return; } caseUpdate(id, { paid: { amount: Math.round(a), date: $("#payDate").value || today() }, status: "صُرف التعويض" }); re("fee"); });
-  on("#feePay", () => { caseUpdate(id, { feePaid: true }); re("fee"); });
+  box.querySelectorAll("[data-go-tab]").forEach((b) => b.onclick = () => re(b.dataset.goTab));
+  bindCommon(id, c, r, re, { saved: "أُرسل الرد", escStatus: "الشكوى الرسمية" });
 }
 
+// معالجات مشتركة: الموقع والصور والمرفقات والخطابات والصرف
+function bindCommon(id, c, r, re, o) {
+  const on = (s, f) => { const el = $(s); if (el) el.onclick = f; };
+  const T = { file: isHos() ? "rej" : "file", docs: isHos() ? "prep" : "docs", obj: isHos() ? "prep" : "objection", app: isHos() ? "esc" : "appeal", fee: isHos() ? "settle" : "fee" };
+  on("#locGeo", () => { if (!navigator.geolocation) return; navigator.geolocation.getCurrentPosition((p) => { $("#locLat").value = p.coords.latitude.toFixed(5); $("#locLng").value = p.coords.longitude.toFixed(5); }, () => {}); });
+  on("#locSave", () => { const lat = parseFloat($("#locLat").value), lng = parseFloat($("#locLng").value); caseUpdate(id, { facility: { place: $("#locPlace").value.trim() || c.facility.place, lat: isFinite(lat) ? lat : c.facility.lat, lng: isFinite(lng) ? lng : c.facility.lng } }); re(T.file); });
+  if ($("#photoIn")) $("#photoIn").onchange = async (ev) => { const items = []; for (const f of [...ev.target.files]) items.push({ type: "photo", name: f.name, data: await shrinkImage(f) }); addAtt(id, items); re(T.file); };
+  document.querySelectorAll(".docIn").forEach((inp) => inp.onchange = () => { const f = inp.files && inp.files[0]; if (!f) return; const docs = { ...(c.docs || {}) }; docs[inp.dataset.i] = { name: f.name, date: today(), point: r.evidence[inp.dataset.i] }; caseUpdate(id, { docs, objection: null, appeal: null }); re(T.docs); });
+  on("#attRec", () => { addAtt(id, [{ type: "medical", name: isHos() ? "الملف الطبي للمريض (التشخيص والتقارير والضرورة الطبية)" : "ملخص السجل الطبي (الحالات والأدوية والتحاليل والزيارات)", fromRecord: true }]); caseUpdate(id, { objection: null, appeal: null }); re(T.docs); });
+  if ($("#attIn")) $("#attIn").onchange = async (ev) => { const t = $("#attType").value; const items = []; for (const f of [...ev.target.files]) items.push({ type: t, name: f.name, data: t === "photo" && /^image\//.test(f.type) ? await shrinkImage(f) : undefined }); addAtt(id, items); caseUpdate(id, { objection: null, appeal: null }); re(T.docs); };
+  document.querySelectorAll("[data-rm]").forEach((b) => b.onclick = () => { caseUpdate(id, { att: (c.att || []).filter((x) => x.id !== b.dataset.rm), objection: null, appeal: null }); re(T.docs); });
+  const refreshO = () => { const t = $("#oDraft").value; $("#oGate").innerHTML = gateHtml(engine.verify(t)); $("#refBox").innerHTML = refsUsed(t); };
+  on("#oVerify", refreshO);
+  on("#oRegen", () => { caseUpdate(id, { objection: null }); re(T.obj); });
+  on("#oSave", () => { const g = engine.verify($("#oDraft").value); refreshO(); if (!g.ok) return; caseUpdate(id, { objection: $("#oDraft").value, drafted: true, status: c.status === "بانتظار رد الشركة" ? o.saved : c.status }); re(T.obj); });
+  on("#oEsc", () => { caseUpdate(id, { escalated: true, status: o.escStatus }); re(T.app); });
+  on("#oPrint", () => printLetter("اعتراض على قرار المطالبة " + c.claimNo, $("#oDraft").value));
+  const refreshA = () => { const t = $("#cAppeal").value; $("#aGate").innerHTML = gateHtml(engine.verify(t)); $("#aRefs").innerHTML = refsUsed(t); };
+  on("#aVerify", refreshA);
+  on("#aRegen", () => { caseUpdate(id, { appeal: null }); re(T.app); });
+  on("#aSave", () => { const g = engine.verify($("#cAppeal").value); refreshA(); if (!g.ok) return; caseUpdate(id, { appeal: $("#cAppeal").value, status: "طلب استئناف جاهز" }); re(T.app); });
+  on("#aPrint", () => printLetter("طلب استئناف في المطالبة " + c.claimNo, $("#cAppeal").value));
+  on("#paySave", () => { const a = parseFloat(String($("#payAmt").value).replace(/[^\d.]/g, "")); if (!(a > 0)) { $("#payAmt").focus(); return; } caseUpdate(id, { paid: { amount: Math.round(Math.min(a, c.amount)), date: $("#payDate").value || today() }, status: "صُرف التعويض" }); re(T.fee); });
+  on("#feePay", () => { caseUpdate(id, { feePaid: true }); re(T.fee); });
+}
+
+// --------------------------------------------------------------
+// واجهة المستشفى: لوحة عمل من الرفض إلى التسوية (المراحل 6 ← 10)
+// --------------------------------------------------------------
+const HS = { rejected: ["مرفوض", "w"], prep: ["قيد التجهيز", "d"], signed: ["معتمد طبياً", "c"], resubmitted: ["أُعيد إرساله", "d"], escalated: ["مُصعَّد للجان", "a"], paid: ["صُرف", "p"], partial: ["صُرف جزئياً", "p"] };
+const HS_ORDER = ["rejected", "prep", "signed", "resubmitted", "escalated", "paid"];
+function hosStage(c) { if (c.paid) return c.paid.amount < c.amount ? "partial" : "paid"; if (c.escalated) return "escalated"; if (c.resubmitted) return "resubmitted"; if (c.signoff) return "signed"; if (c.drafted) return "prep"; return "rejected"; }
+const stChip = (k) => `<span class="st ${HS[k][1]}">${HS[k][0]}</span>`;
+let hosF = { ins: "", rsn: "", st: "", q: "" }, hosSel = new Set();
+function hosLedger(all) {
+  const claimed = all.reduce((s, c) => s + (c.claimed || c.amount), 0);
+  const rejected = all.reduce((s, c) => s + c.amount, 0);
+  const appealed = all.filter((c) => c.resubmitted || c.escalated || c.paid).reduce((s, c) => s + c.amount, 0);
+  const paid = all.filter((c) => c.paid).reduce((s, c) => s + c.paid.amount, 0);
+  return { claimed, rejected, appealed, paid, fee: fee15(paid) };
+}
+function ledgerHtml(L, one) {
+  const st = [["المطالب به", L.claimed], ["المرفوض", L.rejected], ["المعترض عليه", L.appealed], ["المصروف", L.paid], [`رسوم سَنَد ${pct()}%`, L.fee]];
+  return `<div class="ledger">${st.map(([t, v], i) => `<div class="lc${i === 4 ? " lcfee" : ""}"><span>${t}</span><b>${fmt(v)}</b><small>ريال</small>${i < 4 ? '<i aria-hidden="true">←</i>' : ""}</div>`).join("")}</div>
+    ${one ? "" : `<p class="disc" style="margin-top:6px">الرسوم ${pct()}% من المصروف فعلاً فقط، ولا شيء على المرفوض أو المعلّق. صافي المستشفى من المسترد: <b>${fmt(L.paid - L.fee)}</b> ريال.</p>`}`;
+}
+function renderHosDash() {
+  const all = myCases().map((c) => caseState(c.id)).map((c) => ({ c, r: checkCase(c), s: hosStage(c) }));
+  const ins = [...new Set(all.map((x) => policyOf(x.c).insurer))];
+  const rsn = [...new Set(all.map((x) => x.r.reason.code))].sort();
+  const cnt = {}; all.forEach((x) => { const k = x.s === "partial" ? "paid" : x.s; cnt[k] = (cnt[k] || 0) + 1; });
+  const list = all.filter(({ c, r, s }) => (!hosF.ins || policyOf(c).insurer === hosF.ins) && (!hosF.rsn || r.reason.code === hosF.rsn) && (!hosF.st || (s === "partial" ? "paid" : s) === hosF.st)
+    && (!hosF.q || [c.claimNo, c.id, c.mrn, c.patient].join(" ").includes(hosF.q)));
+  const batchDone = imported().length > 0;
+  $("#casesList").innerHTML = `<div class="fade">
+    <div class="toolbar"><div style="flex:1"><h2 style="margin:0;color:var(--brand)">لوحة المطالبات المرفوضة · ${esc(ME.org)}</h2><small style="color:var(--muted)">المصدر: رفع يدوي · الربط الآلي بنفيس <a href="#" data-nav="link">قريباً</a></small></div>
+      <label class="btn ghost" style="cursor:pointer;margin:0">⇪ استيراد ملف رفض (JSON/CSV)<input type="file" id="impFile" accept=".json,.csv,application/json,text/csv" hidden></label>
+      ${batchDone ? "" : '<button class="btn" id="impDemo" style="width:auto;margin:0">استيراد دفعة رفض تجريبية</button>'}</div>
+    ${ledgerHtml(hosLedger(all.map((x) => x.c)))}
+    <div class="pipe">${HS_ORDER.map((k) => `<button data-st="${k}" class="${hosF.st === k ? "on" : ""}">${stChip(k)}<b>${cnt[k] || 0}</b></button>`).join("")}${hosF.st ? '<button data-st="">كل المراحل</button>' : ""}</div>
+    <div class="card">
+      <div class="filters">
+        <input id="hQ" placeholder="ابحث برقم المطالبة أو الملف الطبي…" value="${esc(hosF.q)}">
+        <select id="hIns"><option value="">كل شركات التأمين</option>${ins.map((x) => `<option ${hosF.ins === x ? "selected" : ""}>${esc(x)}</option>`).join("")}</select>
+        <select id="hRsn"><option value="">كل أسباب الرفض</option>${rsn.map((x) => `<option value="${x}" ${hosF.rsn === x ? "selected" : ""}>${x} · ${esc(KB.reasons.find((k) => k.code === x).name)}</option>`).join("")}</select>
+        <span style="flex:1"></span>
+        <button class="btn ghost" id="hBulk" ${hosSel.size ? "" : "disabled"}>جهّز اعتراضات المحدد (${hosSel.size})</button>
+        <button class="btn ghost" id="hCsv">تصدير CSV</button>
+      </div>
+      <div class="tblwrap"><table class="tbl list hos-tbl"><tr><th><input type="checkbox" id="hAll"></th><th>المطالبة</th><th>المريض</th><th>الشركة</th><th>رمز الرفض</th><th>سبب الرفض (سَنَد)</th><th>الموقف</th><th>المرفوض (ريال)</th><th>المرحلة</th><th>منذ</th><th></th></tr>
+      ${list.map(({ c, r, s }) => `<tr><td><input type="checkbox" data-sel="${esc(c.id)}" ${hosSel.has(c.id) ? "checked" : ""}></td>
+        <td class="c" style="white-space:nowrap"><b class="ltr">${esc(c.claimNo)}</b><br><span style="font-size:12px;color:var(--faint)" class="ltr">${esc(c.id)}</span></td>
+        <td>${esc(c.patient)}<br><span style="font-size:12px;color:var(--faint)" class="ltr">${esc(c.mrn || "")}</span></td>
+        <td>${esc(policyOf(c).insurer)}</td>
+        <td>${c.denial ? `<code class="dn">${esc(c.denial.code)}</code><br><span style="font-size:12px;color:var(--muted)">${esc(c.denial.text)}</span>` : "—"}</td>
+        <td><b>${esc(r.reason.code)}</b> ${esc(r.reason.name)}</td>
+        <td class="c"><span class="chip ${r.verdict === "W" ? "S" : r.verdict === "S" ? "W" : "C"}">${CL[r.verdict]}</span></td>
+        <td class="c"><b>${fmt(c.amount)}</b></td><td class="c">${stChip(s)}</td><td class="c" style="font-size:12.5px;color:var(--muted)">${daysSince(c.opened)} يوماً</td>
+        <td><button class="btn ghost" data-open="${esc(c.id)}">فتح</button></td></tr>`).join("") || '<tr><td colspan="11" class="c" style="color:var(--faint);padding:24px">لا مطالبات بهذه الفلاتر.</td></tr>'}</table></div>
+      <p class="disc">رموز الرفض في نسخة العرض توضيحية؛ الرموز الفعلية تصل من نفيس عند الربط. سَنَد يصنّف كل رفض ضمن أسباب الرفض الطبية الثمانية، ويعرض ما حكمت به اللجان في حالات مشابهة. البيانات تجريبية.</p>
+    </div></div>`;
+  const L = $("#casesList");
+  L.onclick = (ev) => {
+    const o = ev.target.closest("[data-open]"); if (o) { caseTab = "rej"; openHosCase(o.dataset.open, "rej"); return; }
+    const p = ev.target.closest("[data-st]"); if (p) { hosF.st = p.dataset.st; renderHosDash(); return; }
+    const n = ev.target.closest("[data-nav]"); if (n) { ev.preventDefault(); go("link"); renderLink(); }
+  };
+  L.querySelectorAll("[data-sel]").forEach((x) => x.onchange = () => { x.checked ? hosSel.add(x.dataset.sel) : hosSel.delete(x.dataset.sel); renderHosDash(); });
+  $("#hAll").onchange = (ev) => { list.forEach(({ c }) => ev.target.checked ? hosSel.add(c.id) : hosSel.delete(c.id)); renderHosDash(); };
+  $("#hAll").checked = list.length > 0 && list.every(({ c }) => hosSel.has(c.id));
+  $("#hQ").oninput = (ev) => { hosF.q = ev.target.value.trim(); const pos = ev.target.selectionStart; renderHosDash(); const q = $("#hQ"); q.focus(); q.setSelectionRange(pos, pos); };
+  $("#hIns").onchange = (ev) => { hosF.ins = ev.target.value; renderHosDash(); };
+  $("#hRsn").onchange = (ev) => { hosF.rsn = ev.target.value; renderHosDash(); };
+  $("#hBulk").onclick = () => {
+    let n = 0; hosSel.forEach((id) => { const c = caseState(id); if (c.drafted || c.paid) return; const t = objectionDraft(c, checkCase(c)); if (engine.verify(t).ok) { caseUpdate(id, { objection: t, drafted: true }); n++; } });
+    hosSel.clear(); renderHosDash(); toast(n ? `جُهّز ${n} ${n === 1 ? "اعتراض" : "اعتراضات"} واجتازت فحص المراجع. تنتظر الاعتماد الطبي.` : "لا مطالبات جديدة تحتاج تجهيزاً في المحدد.");
+  };
+  $("#hCsv").onclick = () => {
+    const H = ["رقم المطالبة", "المرجع", "المريض", "رقم الملف", "الشركة", "رمز الرفض", "نص الرفض", "تصنيف سَنَد", "الموقف", "المطالب به", "المرفوض", "المصروف", `رسوم ${pct()}%`, "المرحلة"];
+    const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const rows = list.map(({ c, r, s }) => [c.claimNo, c.id, c.patient, c.mrn, policyOf(c).insurer, c.denial && c.denial.code, c.denial && c.denial.text, r.reason.code + " " + r.reason.name, CL[r.verdict], c.claimed || c.amount, c.amount, c.paid ? c.paid.amount : 0, c.paid ? fee15(c.paid.amount) : 0, HS[s][0]].map(q).join(","));
+    download("sanad-claims-" + today().replace(/\//g, "-") + ".csv", "﻿" + [H.map(q).join(",")].concat(rows).join("\r\n"), "text/csv;charset=utf-8");
+  };
+  if ($("#impDemo")) $("#impDemo").onclick = () => importCases(DEMO.nphiesBatch.cases, "دفعة تجريبية");
+  $("#impFile").onchange = async (ev) => { const f = ev.target.files && ev.target.files[0]; if (!f) return; try { importCases(parseImport(await f.text(), f.name), f.name); } catch (e) { toast("تعذّرت قراءة الملف: " + e.message); } };
+}
+function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 4200); }
+// استيراد ملف رفض: JSON (مصفوفة مطالبات) أو CSV بالأعمدة: claimNo,patient,insurer,amount,denialCode,denialText,reason,facts
+function parseImport(text, name) {
+  if (/\.csv$/i.test(name) || !/^\s*[\[{]/.test(text)) {
+    const lines = text.replace(/^﻿/, "").split(/\r?\n/).filter((l) => l.trim());
+    const cell = (l) => { const o = []; let cur = "", q = false; for (let i = 0; i < l.length; i++) { const ch = l[i]; if (q) { if (ch === '"' && l[i + 1] === '"') { cur += '"'; i++; } else if (ch === '"') q = false; else cur += ch; } else if (ch === '"') q = true; else if (ch === ",") { o.push(cur); cur = ""; } else cur += ch; } o.push(cur); return o.map((x) => x.trim()); };
+    const head = cell(lines[0]); return lines.slice(1).map((l) => { const v = cell(l); const o = {}; head.forEach((h, i) => (o[h] = v[i])); return o; });
+  }
+  const j = JSON.parse(text); return Array.isArray(j) ? j : j.cases || [j];
+}
+function importCases(rows, label) {
+  const have = new Set(allCases().map((c) => c.claimNo)); const st = stGet(); const imp = st.__imp || []; let n = 0, skip = 0;
+  rows.forEach((x, i) => {
+    const claimNo = x.claimNo || x.claim || x["رقم المطالبة"]; const reason = x.reason || x.denialText || (x.denial && x.denial.text) || x["سبب الرفض"];
+    if (!claimNo || !reason || have.has(claimNo)) { skip++; return; }
+    const amount = Math.round(Number(String(x.amount || x["المبلغ"] || 0).replace(/[^\d.]/g, ""))) || 0;
+    const insurer = x.insurer || (x.policy && x.policy.insurer) || "شركة التأمين";
+    imp.push({ id: x.id || "I-" + Date.now().toString(36).toUpperCase() + i, owner: "hospital", track: "health", claimNo, reason, amount, claimed: Number(x.claimed) || amount,
+      patient: x.patient || "مريض", mrn: x.mrn || "", opened: x.opened || today(), status: "بانتظار رد الشركة", facts: x.facts || reason,
+      denial: x.denial || (x.denialCode ? { code: x.denialCode, text: x.denialText || "" } : null), lines: x.lines || [], recordFacts: x.recordFacts || [], facility: x.facility,
+      policy: x.policy || { type: "وثيقة تأمين صحي للمريض", insurer, no: x.policyNo || "—", period: "—", limit: "—", notes: [] } });
+    have.add(claimNo); n++;
+  });
+  st.__imp = imp; stSet(st); renderHosDash();
+  toast(`استُورد ${n} من «${label}»${skip ? ` · تُجوهل ${skip} (مكرر أو ناقص)` : ""}. صنّف سَنَد كل رفض تلقائياً.`);
+}
+
+const H_TABS = [["rej", "6 · الرفض"], ["prep", "7 · تجهيز الاعتراض"], ["sign", "8 · الاعتماد الطبي"], ["settle", "9 · إعادة الإرسال والتسوية"], ["esc", "10 · التصعيد للجان"]];
+function bundleOf(c, r) {
+  return { resourceType: "SanadAppealBundle", note: "حزمة اعتراض من سَنَد لرفعها عبر نظام المستشفى إلى نفيس. ليست FHIR Bundle معتمدة.", createdAt: new Date().toISOString(),
+    provider: ME.org, claim: { claimNo: c.claimNo, patient: c.patient, mrn: c.mrn, insurer: policyOf(c).insurer, policyNo: policyOf(c).no, rejectedAmount: c.amount, denial: c.denial },
+    classification: { code: r.reason.code, name: r.reason.name, position: CL[r.verdict] }, letter: c.objection, attachments: attNames(c), signoff: c.signoff,
+    references: engine.verify(c.objection || "").findings.filter((f) => f.ok).map((f) => ({ type: f.type, value: f.value })) };
+}
+function openHosCase(id, tab) {
+  if (tab) caseTab = tab; if (!H_TABS.some(([k]) => k === caseTab)) caseTab = "rej"; openCaseId = id;
+  const c = caseState(id); const r = checkCase(c); const v = BV[r.verdict](); const pol = policyOf(c); const s = hosStage(c);
+  $("#casesList").style.display = "none"; const box = $("#caseView"); box.style.display = "block";
+  const F = recordFacts(c, r); const idx = HS_ORDER.indexOf(s === "partial" ? "paid" : s);
+  let body = "";
+  if (caseTab === "rej") {
+    body = `<div class="cols"><div class="card"><h2>الرفض كما ورد من الشركة</h2>
+        <div class="kv"><span>رقم المطالبة</span><b class="ltr">${esc(c.claimNo)}</b><span>المريض</span><span style="color:var(--ink)">${esc(c.patient)} · <span class="ltr">${esc(c.mrn || "")}</span></span><span>الشركة</span><span style="color:var(--ink)">${esc(pol.insurer)} · <span class="ltr">${esc(pol.no)}</span></span><span>تاريخ الرفض</span><span style="color:var(--ink)">${esc(c.opened)}</span>${c.denial ? `<span>رمز الرفض</span><span style="color:var(--ink)"><code class="dn">${esc(c.denial.code)}</code> ${esc(c.denial.text)}</span>` : ""}</div>
+        <div class="hint" style="margin-top:8px;background:var(--amberbg);border-color:#F2D3BC;color:#5A2E0B"><b>نص الرفض:</b> ${esc(c.reason)}</div>
+        ${(c.lines || []).length ? `<table class="tbl" style="margin-top:8px"><tr><th>البند</th><th>المبلغ</th><th>الحالة</th></tr>${c.lines.map((l) => `<tr><td>${esc(l.s)}</td><td class="c">${fmt(l.amt)}</td><td class="c">${l.ok ? '<span class="chip ok">مقبول</span>' : '<span class="chip W">مرفوض</span>'}</td></tr>`).join("")}<tr><td><b>المرفوض</b></td><td class="c"><b>${fmt(c.amount)}</b></td><td class="c" style="font-size:12px;color:var(--muted)">من ${fmt(c.claimed || c.amount)}</td></tr></table>` : ""}</div>
+      <div class="card"><h2>تحليل سَنَد</h2>
+        <div class="reason"><span class="chip">التصنيف</span><b>${esc(r.reason.code)} · ${esc(r.reason.name)}</b><span class="meta" style="font-size:12px;color:var(--faint)">ثقة ${Math.round(r.reason.confidence * 100)}%</span></div>
+        <div class="verdict ${v.cls}" style="margin-bottom:10px"><div class="ic">${v.ic}</div><div><h3>${v.h}</h3><p>${v.p}</p></div></div>
+        ${F.length ? `<div class="sec-title">من الملف الطبي: ما يقوّي الاعتراض</div>${F.map((h) => `<div class="hint">${linkify(esc(h))}</div>`).join("")}` : ""}
+        <div class="sec-title">الأحكام الأقرب</div>${r.precedents.map(precCard).join("")}
+        <details class="more"><summary>القواعد الثابتة المرتبطة (المبادئ)</summary>${r.principles.map(princCard).join("") || '<p class="disc">لا يوجد مبدأ مرتبط مباشرة.</p>'}</details>
+        <button class="btn" data-go-tab="prep">جهّز الاعتراض ←</button></div></div>
+      ${c.facility ? facilityCard(c, true) : ""}`;
+  }
+  if (caseTab === "prep") {
+    const txt = c.objection || objectionDraft(c, r);
+    body = docsHtml(c, r) + `<div class="card" style="margin-top:12px"><h2>مسودة الاعتراض على ${esc(pol.insurer)}</h2>
+      ${r.verdict === "S" ? '<div class="banner bad" style="margin-bottom:8px">أحكام اللجان في حالات مشابهة جاءت لصالح الشركة. الاعتراض ضعيف ما لم تُرفق المستندات المطلوبة.</div>' : ""}
+      <textarea class="draft" id="oDraft">${esc(txt)}</textarea>
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn ghost" id="oSave">${c.drafted ? "حفظ التعديل" : "حفظ المسودة وإرسالها للاعتماد"}</button><button class="btn ghost" id="oVerify">افحص المراجع</button><button class="btn ghost" id="oRegen">أعد التوليد بالمرفقات الحالية</button><button class="btn ghost" id="oPrint">طباعة / PDF</button></div>
+      <div id="refBox">${refsUsed(txt)}</div><div id="oGate">${gateHtml(engine.verify(txt))}</div>
+      ${c.signoff ? '<p class="disc">تعديل المسودة بعد الاعتماد يلغي الاعتماد الطبي، ويلزم اعتمادها من جديد.</p>' : ""}</div>`;
+  }
+  if (caseTab === "sign") {
+    body = !c.drafted ? `<div class="card empty"><b>لا توجد مسودة محفوظة بعد</b>جهّز الاعتراض واحفظه في المرحلة 7، ثم يعتمده الطبيب أو المُرمِّز هنا.<div style="margin-top:12px"><button class="btn ghost" data-go-tab="prep">إلى تجهيز الاعتراض</button></div></div>`
+      : c.signoff ? `<div class="card"><h2>معتمد طبياً ✓</h2><div class="kv"><span>المعتمد</span><b>${esc(c.signoff.name)}</b><span>الصفة</span><span style="color:var(--ink)">${esc(c.signoff.role)}</span><span>رقم الترخيص</span><span style="color:var(--ink)" class="ltr">${esc(c.signoff.license)}</span><span>التاريخ</span><span style="color:var(--ink)">${esc(c.signoff.date)}</span></div>
+          ${c.resubmitted ? "" : '<div class="attrow" style="margin-top:10px"><button class="btn ghost" id="sUndo">إلغاء الاعتماد</button><button class="btn" id="sNext" style="width:auto;margin:0">إلى إعادة الإرسال ←</button></div>'}</div>`
+      : `<div class="card"><h2>8 · الاعتماد الطبي قبل إعادة الإرسال</h2>
+          <div class="hint">لا يُعاد إرسال أي اعتراض قبل أن يراجعه طبيب أو مُرمِّز طبي مرخّص، ويؤكد صحة السرد الطبي والمرفقات.</div>
+          <div class="mini" style="margin-top:8px"><input id="sName" placeholder="اسم المعتمد"><input id="sLic" placeholder="رقم الترخيص المهني" class="ltr" style="display:block"></div>
+          <select id="sRole" style="margin-top:8px"><option>الطبيب المعالج</option><option>مُرمِّز طبي</option><option>المدير الطبي</option></select>
+          <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="sChk" style="width:auto"> راجعت المسودة والمرفقات، والسرد الطبي مطابق لملف المريض.</label>
+          <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="sView">عرض المسودة</button><button class="btn" id="sOk" style="width:auto;margin:0">اعتماد</button></div>
+          <pre class="draft" id="sDraft" style="display:none;white-space:pre-wrap;margin-top:10px">${esc(c.objection || "")}</pre></div>`;
+  }
+  if (caseTab === "settle") {
+    const L = hosLedger([c]);
+    body = `<div class="card"><h2>إعادة الإرسال إلى ${esc(pol.insurer)}</h2>
+      ${!c.signoff ? '<div class="banner warn">إعادة الإرسال تتطلب الاعتماد الطبي أولاً (المرحلة 8).</div>'
+        : c.resubmitted ? `<div class="banner ok">أُعيد الإرسال بتاريخ ${esc(c.resubmitted)}.</div>`
+        : `<div class="hint">نزّل حزمة الاعتراض (الخطاب والمرفقات والاعتماد) وارفعها من نظام المستشفى إلى نفيس، ثم سجّل تاريخ الإرسال هنا. <b>مع الربط (قريباً)</b> تُرسل آلياً.</div>
+           <div class="attrow"><button class="btn ghost" id="bDl">تنزيل حزمة الاعتراض (JSON)</button><button class="btn ghost" id="oPrint2">طباعة الخطاب / PDF</button><button class="btn" id="bSent" style="width:auto;margin:0">تم الإرسال</button></div>`}</div>
+      <div class="card" style="margin-top:12px"><h2>التسوية والرسوم</h2>${ledgerHtml(L, true)}
+      ${c.paid ? `<div class="banner ${c.feePaid ? "ok" : "warn"}" style="margin-top:10px">${c.feePaid ? "سُدّدت رسوم سَنَد." : `صُرف ${fmt(c.paid.amount)} ريال بتاريخ ${esc(c.paid.date)}. رسوم سَنَد ${fmt(fee15(c.paid.amount))} ريال مستحقة.`}</div>
+        <div class="invoice"><div><b>مسودة فاتورة</b><span>${esc(ME.org)} · المطالبة <span class="ltr">${esc(c.claimNo)}</span></span></div><div><span>المسترد</span><b>${fmt(c.paid.amount)}</b></div><div><span>الرسوم ${pct()}%</span><b>${fmt(fee15(c.paid.amount))}</b></div></div>
+        <p class="disc">تصدر الفاتورة الضريبية الرسمية من نظام سَنَد المحاسبي المتوافق مع منصة «فاتورة». المبالغ قبل ضريبة القيمة المضافة.</p>
+        ${c.feePaid ? "" : '<div style="margin-top:8px"><button class="btn ghost" id="feePay">تأكيد السداد (محاكاة)</button></div>'}`
+      : c.resubmitted || c.escalated ? `<div class="sec-title">سجّل ما صرفته الشركة</div>
+        <div class="mini"><input id="payAmt" inputmode="numeric" placeholder="المبلغ المصروف (ريال)" class="ltr" style="display:block"><input id="payDate" value="${today()}" class="ltr" style="display:block"></div>
+        <div class="attrow" style="margin-top:8px"><button class="btn ghost" id="paySave">تسجيل الصرف</button>${c.escalated ? "" : '<button class="btn ghost" id="toEsc">رفضت الشركة مرة ثانية ←</button>'}</div>
+        <p class="disc">الصرف الجزئي مقبول؛ تُحسب الرسوم على المصروف فقط. مع الربط (قريباً) يُقرأ إشعار التسوية من نفيس آلياً.</p>`
+      : '<p class="disc">تُسجّل التسوية بعد إعادة الإرسال.</p>'}</div>`;
+  }
+  if (caseTab === "esc") {
+    const txt = c.appeal || appealDraft(c, r);
+    body = !c.escalated ? `<div class="card"><h2>10 · التصعيد إلى لجان الفصل</h2><p style="font-size:14px">إن رفضت الشركة الاعتراض مرة ثانية، يجهّز سَنَد ملف الشكوى والدعوى بالأحكام السابقة والملف الطبي، والمرافعة أمام لجان الفصل عبر محامٍ شريك مرخّص. الرسوم نفسها: ${pct()}% من المسترد فقط.</p>
+        <button class="btn" id="oEsc" style="width:auto" ${c.resubmitted ? "" : "disabled"}>رفضت الشركة الاعتراض: صعّد للجان</button>${c.resubmitted ? "" : '<p class="disc">يتاح بعد إعادة الإرسال (المرحلة 9).</p>'}</div>`
+      : `<div class="card"><h2>10 · ملف التصعيد إلى لجان الفصل</h2>
+        <div class="hint">بدأ التصعيد: الملف بالأحكام السابقة والملف الطبي، والتقديم عبر القنوات الرسمية للأمانة العامة للجان الفصل، والمرافعة عبر محامٍ شريك مرخّص.</div>
+        <textarea class="draft" id="cAppeal">${esc(txt)}</textarea>
+        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn ghost" id="aSave">اعتماد المذكرة</button><button class="btn ghost" id="aVerify">افحص المراجع</button><button class="btn ghost" id="aRegen">أعد التوليد</button><button class="btn ghost" id="aPrint">طباعة / PDF</button></div>
+        <div id="aRefs">${refsUsed(txt)}</div><div id="aGate">${gateHtml(engine.verify(txt))}</div></div>`;
+  }
+  box.innerHTML = `<div class="fade"><button class="back" id="cBack">→ لوحة المطالبات</button>
+    <div class="toolbar"><h2 style="margin:0;flex:1;color:var(--brand)">المطالبة <span class="ltr">${esc(c.claimNo)}</span> · ${esc(c.patient)} · ${esc(pol.insurer)}</h2><span class="chip">${fmt(c.amount)} ريال مرفوض</span><span class="chip ${r.verdict === "W" ? "S" : r.verdict === "S" ? "W" : "C"}">${CL[r.verdict]}</span>${stChip(s)}</div>
+    <div class="hpipe">${HS_ORDER.map((k, i) => `<span class="${k === "escalated" && !c.escalated && i < idx ? "skip" : i < idx ? "done" : i === idx ? "on" : ""}">${HS[k][0]}${k === "escalated" && !c.escalated && i < idx ? " (لم يلزم)" : ""}</span>`).join("")}</div>
+    <div class="tabs" id="cTabs">${H_TABS.map(([k, t]) => `<button data-k="${k}" class="${k === caseTab ? "on" : ""}">${t}</button>`).join("")}</div>${body}</div>`;
+  const re = (t) => openHosCase(id, t);
+  $("#cBack").onclick = () => { caseTab = "rej"; renderCases(); };
+  $("#cTabs").onclick = (ev) => { const k = ev.target.dataset.k; if (k) re(k); };
+  box.querySelectorAll("[data-go-tab]").forEach((b) => b.onclick = () => re(b.dataset.goTab));
+  bindCommon(id, c, r, re, { saved: c.status, escStatus: "التصعيد النظامي" });
+  const on = (sel, f) => { const el = $(sel); if (el) el.onclick = f; };
+  // حفظ المسودة يلغي أي اعتماد سابق لم يُرسل
+  on("#oSave", () => { const t = $("#oDraft").value; const g = engine.verify(t); $("#oGate").innerHTML = gateHtml(g); $("#refBox").innerHTML = refsUsed(t); if (!g.ok) return;
+    const changed = c.objection !== t; caseUpdate(id, { objection: t, drafted: true, ...(changed && c.signoff && !c.resubmitted ? { signoff: null } : {}) }); re(c.signoff && !changed ? "prep" : "sign"); });
+  on("#sView", () => { const d = $("#sDraft"); d.style.display = d.style.display === "none" ? "block" : "none"; });
+  on("#sOk", () => { const name = $("#sName").value.trim(), lic = $("#sLic").value.trim();
+    if (!name) return $("#sName").focus(); if (!lic) return $("#sLic").focus(); if (!$("#sChk").checked) { toast("أكّد مراجعة المسودة والمرفقات أولاً."); return; }
+    if (!engine.verify(c.objection || "").ok) { toast("المسودة فيها مرجع لا يطابق المصدر. صحّحها في المرحلة 7."); return; }
+    caseUpdate(id, { signoff: { name, license: lic, role: $("#sRole").value, date: today() } }); re("sign"); });
+  on("#sUndo", () => { caseUpdate(id, { signoff: null }); re("sign"); });
+  on("#sNext", () => re("settle"));
+  on("#bDl", () => download(`sanad-appeal-${c.claimNo}.json`, JSON.stringify(bundleOf(c, r), null, 2), "application/json"));
+  on("#oPrint2", () => printLetter("اعتراض على قرار المطالبة " + c.claimNo, c.objection || ""));
+  on("#bSent", () => { caseUpdate(id, { resubmitted: today(), status: "أُرسل الاعتراض" }); re("settle"); });
+  on("#toEsc", () => re("esc"));
+}
+
+// ================= الربط (المستشفى) =================
+function renderLink() {
+  const L = [
+    ["نفيس (NPHIES)", "استقبال رد الشركة ورموز الرفض آلياً، وإعادة إرسال الاعتراض، وقراءة إشعار التسوية.", "اليوم: ارفع ملف الرفض المصدَّر من نظامكم، ونزّل حزمة الاعتراض وارفعها من نظامكم."],
+    ["نظام المستشفى (HIS/EMR)", "سحب الملف الطبي والتقارير ونتائج التحاليل والفواتير للمطالبة المرفوضة.", "اليوم: أرفق الملف الطبي والمستندات يدوياً في المرحلة 7."],
+    ["الفوترة الإلكترونية (فاتورة)", "إصدار فاتورة الرسوم آلياً عند تسجيل الصرف.", "اليوم: يحسب سَنَد الرسوم، وتصدر الفاتورة من النظام المحاسبي."],
+  ];
+  $("#linkBox").innerHTML = `<div class="fade"><div class="toolbar"><h2 style="margin:0;flex:1;color:var(--brand)">الربط بالأنظمة الأخرى</h2><span class="chip">إضافة اختيارية</span></div>
+    <div class="hint">سَنَد يعمل كاملاً دون أي ربط: الاستيراد بالملف، والتحليل والاعتراض والاعتماد والتسوية داخل سَنَد، والإرسال من نظامكم الحالي. الربط يوفّر الخطوات اليدوية فقط.</div>
+    <div class="links">${L.map(([t, d, now]) => `<div class="card"><div class="toolbar" style="margin:0 0 6px"><h2 style="margin:0;flex:1">${t}</h2><span class="chip">قريباً</span></div><p style="font-size:14px">${d}</p><p class="disc">${now}</p><button class="btn ghost" disabled>ربط</button></div>`).join("")}</div>
+    <div class="card" style="margin-top:12px"><h2>صيغة ملف الاستيراد</h2><p style="font-size:14px">JSON (مصفوفة مطالبات) أو CSV بالأعمدة التالية:</p><pre class="draft ltr" style="white-space:pre-wrap;min-height:0">claimNo,patient,mrn,insurer,amount,denialCode,denialText,reason,facts</pre>
+      <div class="attrow"><button class="btn ghost" id="tplCsv">تنزيل نموذج CSV</button></div></div></div>`;
+  $("#tplCsv").onclick = () => download("sanad-import-template.csv", "﻿claimNo,patient,mrn,insurer,amount,denialCode,denialText,reason,facts\r\nPR-2026-9001,مريض · 40 سنة,MRN-0000001,شركة التأمين (أ),12000,MN-01,لا ضرورة طبية,رفض لأن التنويم غير ضروري طبياً,نُوّم المريض يومين بقرار الطبيب المعالج\r\n", "text/csv;charset=utf-8");
+}
 // ================= عن سَنَد =================
 (function about() {
   const rM = KB.reasons.filter((r) => (r.track || "motor") === "motor").length, rH = KB.reasons.filter((r) => r.track === "health").length;
   const hR = KB.reasons.filter((r) => r.track === "health"); const hL = hR.reduce((s, r) => s + r.precedents.length, 0);
-  $("#kpis").innerHTML = [["93", "مبدأً في المدونة"], [String(KB.precedents.filter((p) => !p.branch).length), "سابقة في التأمين الصحي"], [String(rH), "سبب رفض طبي"], [String(hL), "ربطاً بين سبب طبي وسابقة بأثرها"]].map((k) => `<div class="kpi"><div class="big">${k[0]}</div><span>${k[1]}</span></div>`).join("");
+  $("#kpis").innerHTML = [["93", "مبدأً في المدونة"], [String(KB.precedents.filter((p) => !p.branch).length), "حكماً في التأمين الصحي"], [String(rH), "أسباب رفض طبية"], [String(hL), "ربطاً بين سبب الرفض والحكم"]].map((k) => `<div class="kpi"><div class="big">${k[0]}</div><span>${k[1]}</span></div>`).join("");
   if (EVAL) {
     const h = EVAL.holdout, g = EVAL.health && EVAL.health.holdout;
     $("#evalTbl").innerHTML = `<table class="tbl"><tr><th>المقياس</th><th>سَنَد</th><th>خط الأساس</th></tr>
@@ -1237,8 +1497,8 @@ function openCase(id, tab) {
     $("#evalNote").textContent = "اختبار على حالات من المدونة لم تُستخدم في بناء قاعدة المعرفة، والمدخل ملخص الحالة قبل قرار اللجنة. خط الأساس: أكثر أسباب الرفض تكراراً في المسار. نتيجة الطبية على عيّنة صغيرة وتصنيفها بانتظار اعتماد خبير التأمين، ولذلك نعرض معها قياس المنهج نفسه على العيّنة الأكبر. تاريخ القياس: " + EVAL.date + ".";
   }
   const cnt = { S: 0, W: 0, C: 0 }; hR.forEach((r) => r.precedents.forEach((p) => cnt[p.effect]++));
-  $("#kbTbl").innerHTML = `<table class="tbl"><tr><th>سبب الرفض الطبي</th><th>سوابق</th><th>قائمة الأدلة</th></tr>${hR.map((r) => `<tr><td>${esc(r.code)} ${esc(r.name)}</td><td>${r.precedents.length}</td><td>${r.mvp ? '<span class="chip ok">معتمد</span>' : '<span class="chip">بانتظار الخبير</span>'}</td></tr>`).join("")}</table>
-    <p class="disc">أثر السوابق: ${cnt.W} لصالح المطالِب · ${cnt.S} لصالح الشركة · ${cnt.C} بحسب المستندات. الربط بشري، يراجعه خبير التأمين.</p>`;
+  $("#kbTbl").innerHTML = `<table class="tbl"><tr><th>سبب الرفض الطبي</th><th>أحكام</th><th>قائمة المستندات</th></tr>${hR.map((r) => `<tr><td>${esc(r.code)} ${esc(r.name)}</td><td>${r.precedents.length}</td><td>${r.mvp ? '<span class="chip ok">معتمد</span>' : '<span class="chip">بانتظار الخبير</span>'}</td></tr>`).join("")}</table>
+    <p class="disc">نتيجة الأحكام: ${cnt.W} لصالح صاحب المطالبة · ${cnt.S} لصالح الشركة · ${cnt.C} حسب المستندات. الربط بشري، يراجعه خبير التأمين.</p>`;
 })();
 renderBen();
 </script>
