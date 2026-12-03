@@ -8,9 +8,13 @@
     "test": "node --test",
     "gate": "node eval/gate_test.js",
     "eval": "node eval/evaluate.js",
-    "check": "node build.js && node --test && node eval/gate_test.js"
+    "check": "node build.js && node --test && node eval/gate_test.js",
+    "dev": "node build.js && node server/dev.js"
   },
   "engines": {
     "node": ">=18"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.16.0"
   }
 }

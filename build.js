@@ -23,6 +23,7 @@ if (ev && fs.existsSync(gatePath)) ev.gate = JSON.parse(fs.readFileSync(gatePath
 const html = r("src/app.html")
   .replace("/*__FONTS__*/", () => fonts)
   .replace("/*__ENGINE__*/", () => r("src/engine.js").replace(/<\/script/gi, "<\\/script"))
+  .replace("/*__PIPELINE__*/", () => r("src/pipeline.js").replace(/<\/script/gi, "<\\/script"))
   .replace("/*__KB__*/null", () => JSON.stringify(kb).replace(/<\//g, "<\\/"))
   .replace("/*__EVAL__*/null", () => JSON.stringify(ev))
   .replace("/*__DEMO__*/null", () => r("data/demo.json").replace(/<\//g, "<\\/"));

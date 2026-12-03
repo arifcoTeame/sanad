@@ -268,6 +268,56 @@ code.dn{font-family:ui-monospace,monospace;background:#151515;color:var(--lime);
 .links{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#151515;color:#fff;padding:12px 22px;border-radius:999px;z-index:90;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:90vw}
 @media(max-width:980px){.kpis.k3,.ledger,.links,.invoice{grid-template-columns:1fr}.pcards{grid-template-columns:1fr}.ledger .lc i{display:none}.filters input{width:100%}.tblwrap{overflow-x:auto;margin:0 -4px}.toolbar{flex-wrap:wrap}.hos-tbl{min-width:980px}header{flex-wrap:wrap;padding:10px 16px;gap:8px}header nav{order:3;width:100%;overflow-x:auto;margin:0;flex-wrap:nowrap}header nav button{white-space:nowrap}.user{margin-inline-start:auto;font-size:12px}main{padding:16px 16px 32px}.next.slim{flex-wrap:wrap}}
+/* ===== شاشة مختص التأمين ===== */
+.hx h1{font-size:22px;font-weight:800;margin:0;line-height:1.4}
+.hx-sub{color:var(--muted);font-size:13.5px}
+.hx-top{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.hx-pill{display:inline-block;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:700;white-space:nowrap}
+.p-new{background:var(--amberbg);color:var(--amber)}.p-ready{background:#EEEBFB;color:#3B2F86}.p-sent{background:#E9E9E3;color:#444}.p-paid{background:#EEF8CF;color:#2F4A00}.p-run{background:#151515;color:var(--lime)}.p-esc{background:#FCE9EF;color:var(--red)}.p-bad{background:var(--redbg);color:var(--red)}
+.btn.hx-b{width:auto;margin:0;padding:9px 16px;font-size:13.5px;white-space:nowrap}
+.btn.hx-b.dark{background:#151515;color:#fff}.btn.hx-b.lime{background:var(--lime);color:#151515}.btn.hx-b.lime:hover{background:#D7EE52}
+.btn.hx-b.ghost{background:#fff;color:#151515;border:1.5px solid #151515}.btn.hx-b.ghostd{background:transparent;color:#fff;border:1.5px solid #666}
+.btn.hx-b.big{font-size:16px;padding:12px 26px}.btn.hx-b:disabled{opacity:.45;cursor:not-allowed}
+.btn.hx-new{width:auto;margin:0;background:var(--lime);color:#151515;font-size:15px;padding:11px 22px;outline:3px solid #151515;outline-offset:2px}.btn.hx-new:hover{background:#D7EE52}
+.hx-imp{cursor:pointer;padding:10px 16px!important;font-size:13.5px!important}
+.hx-filters{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}.hx-filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font:inherit;font-size:13px;cursor:pointer}
+.hx-filters button.on{background:#151515;color:#fff;border-color:#151515}.hx-filters b{font-weight:800;margin-inline-start:3px}
+.hx-list{padding:4px 0}.hx-rows{min-width:760px}
+.hx-row{display:grid;grid-template-columns:1.35fr 1.1fr .6fr .95fr 1.05fr;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);cursor:pointer}
+.hx-row:hover{background:#FAFAF6}.hx-row:last-child{border:0}.hx-row.h{font-size:12px;color:var(--faint);cursor:default;padding-top:6px;padding-bottom:6px}.hx-row.h:hover{background:none}
+.hx-row small{display:block;color:var(--faint);font-size:12px}.hx-row>div:last-child{text-align:end}
+.hx-m{color:var(--muted);font-size:12.5px}.hx-empty{padding:26px;text-align:center;color:var(--faint)}
+.hx-bar{height:6px;border-radius:9px;background:#E6E6E1;overflow:hidden;margin-top:6px;position:relative}.hx-bar.big{margin:10px 0 6px}
+.hx-bar i{position:absolute;inset:0 auto 0 0;width:40%;background:#151515;border-radius:9px;animation:hxrun 1.2s ease-in-out infinite}
+@keyframes hxrun{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+.hx-steps{display:flex;gap:6px;margin:4px 0 14px}.hx-steps span{flex:1;text-align:center;padding:8px 4px;border-radius:10px;background:#E3E4DF;color:var(--muted);font-size:13px}
+.hx-steps span.done{background:#151515;color:#fff}.hx-steps span.on{background:var(--lime);color:#151515;font-weight:700}
+.hx-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:14px;align-items:start}
+.hx-drop{border:2px dashed #C9C9C2;border-radius:14px;padding:16px;text-align:center;color:var(--muted);font-size:13.5px;margin-bottom:8px;cursor:pointer;transition:.15s}
+.hx-drop:hover,.hx-drop.on{border-color:#151515;background:#F7FBE4}.hx-drop b,.hx-drop u{color:#151515}
+.hx-file{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.hx-file:last-child{border:0}
+.hx-file small.ok{color:#2F4A00}.hx-ic{width:36px;height:40px;border-radius:7px;background:#F2F2EE;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;color:var(--muted);flex:none}
+.hx-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}.hx-tags span{background:#F3F1FC;color:#3B2F86;border-radius:8px;padding:2px 8px;font-size:11.5px}
+.hx-chk{list-style:none;margin:0;padding:0}.hx-chk li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.hx-chk li:last-child{border:0}
+.hx-chk .m{width:22px;height:22px;border-radius:7px;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.hx-chk .m.y{background:#EEF8CF;color:#2F4A00}.hx-chk .m.n{background:var(--redbg);color:var(--red)}.hx-chk small{display:block;color:var(--faint);font-size:12px}
+.hx-badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.hx-letter{background:#FAFAF7;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13.5px;line-height:1.9;white-space:pre-wrap;max-height:520px;overflow:auto}
+.hx textarea.draft{min-height:440px}
+.hx-note{margin-top:10px;background:#fff;border-radius:12px;padding:10px 14px;font-size:12.5px;color:var(--muted);border-inline-start:4px solid var(--lime)}
+.hx-emptyl{text-align:center;padding:34px 20px}.hx-emptyl b{display:block;font-size:17px;margin-bottom:6px}.hx-emptyl p{color:var(--muted);font-size:13.5px;margin-bottom:14px}
+.hx-act{margin-top:14px;background:#151515;color:#fff;border-radius:16px;padding:14px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hx-act .t{flex:1;min-width:220px;font-size:13px;color:#ddd}.hx-act .t b{color:#fff;font-size:15px}.hx-act a{color:var(--lime)}
+.hx-pay{margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.hx-pay input{width:150px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font:inherit}
+.hx-modal{position:fixed;inset:0;background:rgba(15,15,20,.45);z-index:60;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:40px 16px}
+.hx-dlg{width:min(720px,100%);padding:22px 24px;position:relative}.hx-dlg h1{font-size:20px}.hx-x{position:absolute;top:12px;inset-inline-end:14px;border:0;background:none;font-size:18px;cursor:pointer;color:var(--muted)}
+.hx-dlg .hx-drop{padding:26px;margin-top:12px}.hx-h2{font-size:15px;font-weight:800;margin:14px 0 8px}.hx-h2 small{font-weight:400;color:var(--faint)}
+.hx-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hx-fields.one{grid-template-columns:1fr}
+.hx-fields label{display:block;background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--lime);border-radius:12px;padding:6px 12px}
+.hx-fields small{display:block;color:var(--faint);font-size:12px}.hx-fields input,.hx-fields select{width:100%;border:0;font:inherit;font-weight:700;font-size:14.5px;background:transparent;padding:2px 0;outline:0;color:var(--ink)}
+.hx-foot{display:flex;gap:10px;margin-top:16px;align-items:center;flex-wrap:wrap}
+.hx-tog{display:flex;gap:8px;align-items:center;font-size:14px;margin-bottom:8px}
+@media (max-width:820px){.hx-grid,.hx-fields{grid-template-columns:1fr}.hx-steps span{font-size:11.5px;padding:7px 2px}.hx-act .btn.hx-b{flex:1}}
 /* ===== الصفحة الأولى ===== */
 #login{position:fixed;inset:0;z-index:50;overflow:auto;background:linear-gradient(110deg,#E7E4F7 0%,#EEF0EC 45%,#F6F6E9 100%);display:block}
 #login.hide{display:none}
@@ -714,6 +764,7 @@ code.dn{font-family:ui-monospace,monospace;background:#151515;color:var(--lime);
 <footer>المصدر: مدونة المبادئ والقرارات التأمينية ومدونة السوابق القضائية · الأمانة العامة للجان الفصل في المنازعات والمخالفات التأمينية (أبريل 2026) · سَنَد 1.0 · سندك في المطالبات الطبية · ليس استشارة قانونية</footer>
 
 <script>/*__ENGINE__*/</script>
+<script>/*__PIPELINE__*/</script>
 <script>
 const KB = /*__KB__*/null;
 const EVAL = /*__EVAL__*/null;
@@ -772,7 +823,7 @@ $("#retBtn").onclick = () => {
 };
 
 // ================= التنقل =================
-const NAVS = { patient: [["cases", "مطالباتي"], ["ben", "ما موقفي؟"], ["records", "سجلي الطبي"], ["about", "عن سَنَد"]], hospital: [["cases", "لوحة المطالبات"], ["ben", "فحص سبب رفض"], ["lib", "مكتبة الأحكام"], ["link", "الربط"], ["about", "عن سَنَد"]] };
+const NAVS = { patient: [["cases", "مطالباتي"], ["ben", "ما موقفي؟"], ["records", "سجلي الطبي"], ["about", "عن سَنَد"]], hospital: [["cases", "المطالبات المرفوضة"], ["ben", "فحص سبب رفض"], ["lib", "مكتبة الأحكام"], ["link", "الإعدادات"], ["about", "عن سَنَد"]] };
 function go(v) {
   document.querySelectorAll("#nav button").forEach((x) => x.classList.toggle("on", x.dataset.v === v));
   document.querySelectorAll(".view").forEach((s) => s.classList.toggle("on", s.id === "v-" + v));
@@ -792,7 +843,7 @@ const imported = () => stGet().__imp || [];
 const allCases = () => DEMO.cases.concat(imported());
 function caseState(id) { const c = allCases().find((x) => x.id === id); const s = stGet()[id] || {}; return { ...c, ...s, facility: c.facility ? { ...c.facility, ...(s.facility || {}) } : undefined }; }
 function caseUpdate(id, patch) { const o = stGet(); o[id] = { ...(o[id] || {}), ...patch }; stSet(o); }
-const checkCase = (c) => engine.check({ facts: c.facts, reason: c.reason, track: c.track, claimNo: c.claimNo });
+const checkCase = (c) => engine.check({ facts: c.facts, reason: c.reason, track: c.track, claimNo: c.claimNo, forceReason: c.reasonCode || (c.prep && c.prep.reason && c.prep.reason.code) || undefined });
 const policyOf = (c) => c.policy || PROF.policies.health;
 const isHos = () => ROLE === "hospital";
 const myCases = () => allCases().filter((c) => (c.owner || "patient") === ROLE);
@@ -1111,7 +1162,7 @@ const fee15 = (n) => Math.round(n * RATE);
 const pct = () => Math.round(RATE * 100);
 const daysSince = (d) => Math.max(0, Math.round((Date.now() - new Date(String(d).replace(/\//g, "-"))) / 864e5));
 function renderCases() { openCaseId = null; $("#caseView").style.display = "none"; $("#casesList").style.display = "block"; (isHos() ? renderHosDash : renderPatHome)(); }
-function openCase(id, tab) { if (isHos()) { if (tab === "analysis" || tab === "file") tab = "rej"; openHosCase(id, tab); } else openPatCase(id, tab); }
+function openCase(id, tab) { if (isHos()) openHosCase(id); else openPatCase(id, tab); }
 
 // --------------------------------------------------------------
 // واجهة المريض: بسيطة وموجّهة
@@ -1255,17 +1306,95 @@ function bindCommon(id, c, r, re, o) {
 }
 
 // --------------------------------------------------------------
-// واجهة المستشفى: لوحة عمل من الرفض إلى التسوية (المراحل 6 ← 10)
+// واجهة المستشفى: المختص يضيف المرفقات، سَنَد يجهّز الرد، المختص يعتمد بضغطة.
+// الحالات: جديد ← جاهز للمراجعة ← أُرسل ← صُرف. وإن رفضت الشركة مجدداً: مُصعَّد للجان.
+// القراءة: خادم سَنَد (Claude) إن توفر، وإلا قراءة تجريبية محلية دون اتصال.
 // --------------------------------------------------------------
-const HS = { rejected: ["مرفوض", "w"], prep: ["قيد التجهيز", "d"], signed: ["معتمد طبياً", "c"], resubmitted: ["أُعيد إرساله", "d"], escalated: ["مُصعَّد للجان", "a"], paid: ["صُرف", "p"], partial: ["صُرف جزئياً", "p"] };
-const HS_ORDER = ["rejected", "prep", "signed", "resubmitted", "escalated", "paid"];
-function hosStage(c) { if (c.paid) return c.paid.amount < c.amount ? "partial" : "paid"; if (c.escalated) return "escalated"; if (c.resubmitted) return "resubmitted"; if (c.signoff) return "signed"; if (c.drafted) return "prep"; return "rejected"; }
-const stChip = (k) => `<span class="st ${HS[k][1]}">${HS[k][0]}</span>`;
-let hosF = { ins: "", rsn: "", st: "", q: "" }, hosSel = new Set();
+const PL = window.SanadPipeline;
+const HS = { new: ["جديد", "new"], run: ["سَنَد يجهّز الرد…", "run"], ready: ["جاهز للمراجعة", "ready"], doc: ["بانتظار اعتماد الطبيب", "ready"], sent: ["أُرسل", "sent"], esc: ["مُصعَّد للجان", "esc"], paid: ["صُرف", "paid"] };
+const RUNNING = new Map();
+const SRV = { checked: null, mode: "local", model: null, auth: false, maxFiles: 10 };
+const HSET_KEY = "sanad_hos_settings";
+function hset() { const d = { signer: ME.name, title: ME.title, doctorRequired: false, doctor: "", token: "" }; try { return { ...d, ...JSON.parse(localStorage.getItem(HSET_KEY) || "{}") }; } catch (e) { return d; } }
+function hsetSave(p) { try { localStorage.setItem(HSET_KEY, JSON.stringify({ ...hset(), ...p })); } catch (e) { /* يبقى الافتراضي */ } }
+const signerLine = () => { const s = hset(); return s.signer + (s.title ? " · " + s.title : ""); };
+function hosStage(c) {
+  if (c.paid) return "paid"; if (c.escalated) return "esc"; if (c.sentAt || c.resubmitted) return "sent"; if (RUNNING.has(c.id)) return "run";
+  if (c.prep) return c.approved && hset().doctorRequired && !c.doctorOk ? "doc" : "ready"; return "new";
+}
+const hGroup = (s) => (s === "run" ? "new" : s === "doc" ? "ready" : s);
+const stPill = (k) => `<span class="hx-pill p-${HS[k][1]}">${k === "paid" ? "✓ " : ""}${HS[k][0]}</span>`;
+const letterOf = (c) => c.letter || (c.prep && c.prep.letter) || c.objection || (c.resubmitted || c.sentAt ? objectionDraft(c, checkCase(c)) : "");
+const shortReason = (c) => (c.denial && c.denial.text) || qt(String(c.reason || ""), 9);
+
+// ---------- خادم القراءة ----------
+function srvCheck() {
+  if (SRV.checked) return SRV.checked;
+  SRV.checked = (async () => {
+    if (location.protocol === "file:") return SRV;
+    try { const r = await fetch("api/status", { cache: "no-store" }); if (r.ok) { const j = await r.json(); if (j && j.ok) Object.assign(SRV, { mode: j.mode, model: j.model, auth: j.auth, maxFiles: j.maxFiles || 10 }); } } catch (e) { /* دون خادم: وضع محلي */ }
+    return SRV;
+  })();
+  return SRV.checked;
+}
+const modeLabel = () => (SRV.mode === "claude" ? "القراءة الآلية: Claude" : "قراءة تجريبية: بيانات افتراضية");
+const ftype = (f) => f.type || (/\.pdf$/i.test(f.name) ? "application/pdf" : /\.txt$/i.test(f.name) ? "text/plain" : /\.jpe?g$/i.test(f.name) ? "image/jpeg" : /\.png$/i.test(f.name) ? "image/png" : "");
+const OK_TYPES = ["application/pdf", "image/png", "image/jpeg", "image/webp", "image/gif", "text/plain"];
+const ACCEPT = ".pdf,.png,.jpg,.jpeg,.webp,.gif,.txt";
+const b64 = (f) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1] || ""); r.onerror = () => rej(new Error("تعذّرت قراءة الملف " + f.name)); r.readAsDataURL(f); });
+function pickFiles(cb, multiple = true) { const i = document.createElement("input"); i.type = "file"; i.accept = ACCEPT; i.multiple = multiple; i.hidden = true; document.body.appendChild(i); i.onchange = () => { const fs = [...i.files]; i.remove(); cb(fs); }; i.click(); }
+function goodFiles(files) {
+  const bad = files.filter((f) => !OK_TYPES.includes(ftype(f)));
+  if (bad.length) toast("تُجوهل ملف غير مدعوم: " + bad.map((f) => f.name).join("، ") + ". المدعوم: PDF وصور ونص.");
+  return files.filter((f) => OK_TYPES.includes(ftype(f))).slice(0, SRV.maxFiles || 10);
+}
+// يقرأ المرفقات ويعيد نتيجة استخراج منظمة (لا يُحفظ أي ملف: تبقى البيانات المستخرجة فقط)
+async function readFiles(files, claim) {
+  await srvCheck();
+  if (SRV.mode === "claude" || SRV.mode === "demo") {
+    const payload = { files: await Promise.all(files.map(async (f) => ({ name: f.name, type: ftype(f), data: await b64(f) }))), claim, org: ME.org, signer: signerLine() };
+    const tok = hset().token;
+    const r = await fetch("api/process", { method: "POST", headers: { "Content-Type": "application/json", ...(tok ? { "x-sanad-token": tok } : {}) }, body: JSON.stringify(payload) });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok || j.error === "no_reason") return PL.normalizeExtraction(j.extraction);
+    throw new Error(j.message || "تعذّرت القراءة الآلية. أعد المحاولة.");
+  }
+  await new Promise((r) => setTimeout(r, 900 + 350 * files.length));
+  return PL.normalizeExtraction(PL.demoExtract(files.map((f) => ({ name: f.name })), { engine, claim }));
+}
+function mergeEx(a, b) {
+  if (!a) return b; const names = new Set(b.documents.map((d) => d.file));
+  return { ...b, source: b.source === "claude" || a.source === "claude" ? "claude" : b.source, documents: a.documents.filter((d) => !names.has(d.file)).concat(b.documents),
+    facts: a.facts.filter((f) => !names.has(f.file)).concat(b.facts), support: a.support.filter((s) => !names.has(s.file)).concat(b.support), denial: b.denial || a.denial };
+}
+const claimOf = (c) => ({ claimNo: c.claimNo, insurer: policyOf(c).insurer, amount: c.amount, reason: c.reason, reasonCode: c.reasonCode, patient: c.patient });
+const prepOf = (c, ex) => PL.prepare({ engine, claim: claimOf(c), extraction: ex, org: ME.org, signer: signerLine() });
+const ATT_KIND = { medical: "report", invoice: "invoice", denial: "other", other: "other" };
+function savePrep(id, ex, ms) {
+  const c = caseState(id); const out = prepOf(c, ex);
+  caseUpdate(id, { extraction: ex, prep: { ...out, ms }, letter: null, approved: null, doctorOk: null,
+    att: ex.documents.map((d) => ({ type: ATT_KIND[d.kind] || "other", name: d.file })), recordFacts: out.facts.map((f) => f.text) });
+  return out;
+}
+function hosRefresh(id) { if (openCaseId && (!id || openCaseId === id)) openHosCase(openCaseId); else if (!openCaseId && $("#casesList").style.display !== "none" && isHos()) renderHosDash(); }
+async function addFiles(id, files) {
+  files = goodFiles(files); if (!files.length) return;
+  const c = caseState(id); if (c.sentAt || c.resubmitted) { toast("أُرسل الرد. أضف المرفقات الجديدة مع التصعيد."); return; }
+  const t0 = Date.now(); RUNNING.set(id, { n: files.length, t0 }); hosRefresh(id);
+  try {
+    const ex = mergeEx(c.extraction, await readFiles(files, claimOf(c)));
+    const out = savePrep(id, ex, Date.now() - t0);
+    toast(out.gate.ok ? "الرد جاهز للمراجعة. كل المراجع مطابقة للمدونة." : "جُهّز الرد، وأوقفت بوابة التحقق مرجعاً. راجعه قبل الاعتماد.");
+  } catch (e) { toast(e.message); }
+  finally { RUNNING.delete(id); hosRefresh(id); }
+}
+
+// ---------- القائمة ----------
+let hosF = "";
 function hosLedger(all) {
   const claimed = all.reduce((s, c) => s + (c.claimed || c.amount), 0);
   const rejected = all.reduce((s, c) => s + c.amount, 0);
-  const appealed = all.filter((c) => c.resubmitted || c.escalated || c.paid).reduce((s, c) => s + c.amount, 0);
+  const appealed = all.filter((c) => c.sentAt || c.resubmitted || c.escalated || c.paid).reduce((s, c) => s + c.amount, 0);
   const paid = all.filter((c) => c.paid).reduce((s, c) => s + c.paid.amount, 0);
   return { claimed, rejected, appealed, paid, fee: fee15(paid) };
 }
@@ -1274,65 +1403,109 @@ function ledgerHtml(L, one) {
   return `<div class="ledger">${st.map(([t, v], i) => `<div class="lc${i === 4 ? " lcfee" : ""}"><span>${t}</span><b>${fmt(v)}</b><small>ريال</small>${i < 4 ? '<i aria-hidden="true">←</i>' : ""}</div>`).join("")}</div>
     ${one ? "" : `<p class="disc" style="margin-top:6px">الرسوم ${pct()}% من المصروف فعلاً فقط، ولا شيء على المرفوض أو المعلّق. صافي المستشفى من المسترد: <b>${fmt(L.paid - L.fee)}</b> ريال.</p>`}`;
 }
+function rowAction(c, s) {
+  if (s === "new") return `<button class="btn hx-b dark" data-add="${esc(c.id)}">أضف المرفقات</button>`;
+  if (s === "run") { const R = RUNNING.get(c.id); return `<small class="hx-m">نستخرج البيانات الطبية من ${R ? R.n : ""} ${R && R.n === 1 ? "مرفق" : "مرفقات"}</small>`; }
+  if (s === "ready") return `<button class="btn hx-b lime" data-open="${esc(c.id)}">راجع واعتمد ←</button>`;
+  if (s === "doc") return `<button class="btn hx-b lime" data-open="${esc(c.id)}">اعتماد الطبيب ←</button>`;
+  if (s === "sent") return `<small class="hx-m">بانتظار رد الشركة</small>`;
+  if (s === "esc") return `<button class="btn hx-b ghost" data-open="${esc(c.id)}">ملف التصعيد ←</button>`;
+  return `<small class="hx-m">رسوم سَنَد ${fmt(fee15(c.paid.amount))}</small>`;
+}
 function renderHosDash() {
-  const all = myCases().map((c) => caseState(c.id)).map((c) => ({ c, r: checkCase(c), s: hosStage(c) }));
-  const ins = [...new Set(all.map((x) => policyOf(x.c).insurer))];
-  const rsn = [...new Set(all.map((x) => x.r.reason.code))].sort();
-  const cnt = {}; all.forEach((x) => { const k = x.s === "partial" ? "paid" : x.s; cnt[k] = (cnt[k] || 0) + 1; });
-  const list = all.filter(({ c, r, s }) => (!hosF.ins || policyOf(c).insurer === hosF.ins) && (!hosF.rsn || r.reason.code === hosF.rsn) && (!hosF.st || (s === "partial" ? "paid" : s) === hosF.st)
-    && (!hosF.q || [c.claimNo, c.id, c.mrn, c.patient].join(" ").includes(hosF.q)));
-  const batchDone = imported().length > 0;
-  $("#casesList").innerHTML = `<div class="fade">
-    <div class="toolbar"><div style="flex:1"><h2 style="margin:0;color:var(--brand)">لوحة المطالبات المرفوضة · ${esc(ME.org)}</h2><small style="color:var(--muted)">المصدر: رفع يدوي · الربط الآلي بنفيس <a href="#" data-nav="link">قريباً</a></small></div>
-      <label class="btn ghost" style="cursor:pointer;margin:0">⇪ استيراد ملف رفض (JSON/CSV)<input type="file" id="impFile" accept=".json,.csv,application/json,text/csv" hidden></label>
-      ${batchDone ? "" : '<button class="btn" id="impDemo" style="width:auto;margin:0">استيراد دفعة رفض تجريبية</button>'}</div>
+  srvCheck().then(() => { const m = $("#hxMode"); if (m) { m.textContent = modeLabel(); m.className = "hx-pill " + (SRV.mode === "claude" ? "p-paid" : "p-new"); } });
+  const all = myCases().map((c) => caseState(c.id)).map((c) => ({ c, s: hosStage(c) }));
+  const cnt = {}; all.forEach((x) => { const k = hGroup(x.s); cnt[k] = (cnt[k] || 0) + 1; });
+  const order = { ready: 0, doc: 0, run: 1, new: 2, esc: 3, sent: 4, paid: 5 };
+  const list = all.filter((x) => !hosF || hGroup(x.s) === hosF).sort((a, b) => order[a.s] - order[b.s]);
+  const F = [["", "الكل", all.length], ["new", "جديد", cnt.new], ["ready", "جاهز للمراجعة", cnt.ready], ["sent", "أُرسل", cnt.sent], ["esc", "مُصعَّد", cnt.esc], ["paid", "صُرف", cnt.paid]].filter((f) => f[0] === "" || f[2]);
+  $("#casesList").innerHTML = `<div class="fade hx">
+    <div class="hx-top"><div style="flex:1"><h1>المطالبات المرفوضة</h1><div class="hx-sub">كل مطالبة لها زر واحد: الخطوة التالية. <span id="hxMode" class="hx-pill p-new">${modeLabel()}</span></div></div>
+      <label class="btn ghost hx-imp">⇪ استيراد دفعة<input type="file" id="impFile" accept=".json,.csv,application/json,text/csv" hidden></label>
+      <button class="btn hx-new" id="hxNew">+ مطالبة جديدة</button></div>
+    ${imported().some((c) => DEMO.nphiesBatch.cases.some((d) => d.claimNo === c.claimNo)) ? "" : '<p class="disc" style="margin:-4px 0 10px">للتجربة: <a href="#" id="impDemo">استورد دفعة رفض تجريبية</a></p>'}
     ${ledgerHtml(hosLedger(all.map((x) => x.c)))}
-    <div class="pipe">${HS_ORDER.map((k) => `<button data-st="${k}" class="${hosF.st === k ? "on" : ""}">${stChip(k)}<b>${cnt[k] || 0}</b></button>`).join("")}${hosF.st ? '<button data-st="">كل المراحل</button>' : ""}</div>
-    <div class="card">
-      <div class="filters">
-        <input id="hQ" placeholder="ابحث برقم المطالبة أو الملف الطبي…" value="${esc(hosF.q)}">
-        <select id="hIns"><option value="">كل شركات التأمين</option>${ins.map((x) => `<option ${hosF.ins === x ? "selected" : ""}>${esc(x)}</option>`).join("")}</select>
-        <select id="hRsn"><option value="">كل أسباب الرفض</option>${rsn.map((x) => `<option value="${x}" ${hosF.rsn === x ? "selected" : ""}>${x} · ${esc(KB.reasons.find((k) => k.code === x).name)}</option>`).join("")}</select>
-        <span style="flex:1"></span>
-        <button class="btn ghost" id="hBulk" ${hosSel.size ? "" : "disabled"}>جهّز اعتراضات المحدد (${hosSel.size})</button>
-        <button class="btn ghost" id="hCsv">تصدير CSV</button>
-      </div>
-      <div class="tblwrap"><table class="tbl list hos-tbl"><tr><th><input type="checkbox" id="hAll"></th><th>المطالبة</th><th>المريض</th><th>الشركة</th><th>رمز الرفض</th><th>سبب الرفض (سَنَد)</th><th>الموقف</th><th>المرفوض (ريال)</th><th>المرحلة</th><th>منذ</th><th></th></tr>
-      ${list.map(({ c, r, s }) => `<tr><td><input type="checkbox" data-sel="${esc(c.id)}" ${hosSel.has(c.id) ? "checked" : ""}></td>
-        <td class="c" style="white-space:nowrap"><b class="ltr">${esc(c.claimNo)}</b><br><span style="font-size:12px;color:var(--faint)" class="ltr">${esc(c.id)}</span></td>
-        <td>${esc(c.patient)}<br><span style="font-size:12px;color:var(--faint)" class="ltr">${esc(c.mrn || "")}</span></td>
-        <td>${esc(policyOf(c).insurer)}</td>
-        <td>${c.denial ? `<code class="dn">${esc(c.denial.code)}</code><br><span style="font-size:12px;color:var(--muted)">${esc(c.denial.text)}</span>` : "—"}</td>
-        <td><b>${esc(r.reason.code)}</b> ${esc(r.reason.name)}</td>
-        <td class="c"><span class="chip ${r.verdict === "W" ? "S" : r.verdict === "S" ? "W" : "C"}">${CL[r.verdict]}</span></td>
-        <td class="c"><b>${fmt(c.amount)}</b></td><td class="c">${stChip(s)}</td><td class="c" style="font-size:12.5px;color:var(--muted)">${daysSince(c.opened)} يوماً</td>
-        <td><button class="btn ghost" data-open="${esc(c.id)}">فتح</button></td></tr>`).join("") || '<tr><td colspan="11" class="c" style="color:var(--faint);padding:24px">لا مطالبات بهذه الفلاتر.</td></tr>'}</table></div>
-      <p class="disc">رموز الرفض في نسخة العرض توضيحية؛ الرموز الفعلية تصل من نفيس عند الربط. سَنَد يصنّف كل رفض ضمن أسباب الرفض الطبية الثمانية، ويعرض ما حكمت به اللجان في حالات مشابهة. البيانات تجريبية.</p>
-    </div></div>`;
+    <div class="hx-filters">${F.map(([k, t, n]) => `<button data-f="${k}" class="${hosF === k ? "on" : ""}">${t} <b>${n || 0}</b></button>`).join("")}</div>
+    <div class="card hx-list"><div class="tblwrap"><div class="hx-rows">
+      <div class="hx-row h"><span>المطالبة</span><span>سبب الرفض</span><span>المبلغ</span><span>الحالة</span><span></span></div>
+      ${list.map(({ c, s }) => `<div class="hx-row" data-open="${esc(c.id)}"><div><b class="ltr">${esc(c.claimNo)}</b> · ${esc(c.patient)}<small>${esc(policyOf(c).insurer)}</small></div>
+        <div>${esc(shortReason(c))}</div><b>${fmt(c.amount)}</b>
+        <div>${stPill(s)}${s === "run" ? '<div class="hx-bar"><i></i></div>' : ""}</div><div>${rowAction(c, s)}</div></div>`).join("") || '<div class="hx-empty">لا مطالبات في هذه الحالة.</div>'}
+    </div></div></div>
+    <p class="disc">البيانات تجريبية. في هذه المرحلة استخدم مرفقات تجريبية أو مجهولة الهوية فقط.</p></div>`;
   const L = $("#casesList");
   L.onclick = (ev) => {
-    const o = ev.target.closest("[data-open]"); if (o) { caseTab = "rej"; openHosCase(o.dataset.open, "rej"); return; }
-    const p = ev.target.closest("[data-st]"); if (p) { hosF.st = p.dataset.st; renderHosDash(); return; }
-    const n = ev.target.closest("[data-nav]"); if (n) { ev.preventDefault(); go("link"); renderLink(); }
+    const a = ev.target.closest("[data-add]"); if (a) { ev.stopPropagation(); const id = a.dataset.add; pickFiles((fs) => addFiles(id, fs)); return; }
+    const f = ev.target.closest("[data-f]"); if (f) { hosF = f.dataset.f; renderHosDash(); return; }
+    const o = ev.target.closest("[data-open]"); if (o) { openHosCase(o.dataset.open); return; }
   };
-  L.querySelectorAll("[data-sel]").forEach((x) => x.onchange = () => { x.checked ? hosSel.add(x.dataset.sel) : hosSel.delete(x.dataset.sel); renderHosDash(); });
-  $("#hAll").onchange = (ev) => { list.forEach(({ c }) => ev.target.checked ? hosSel.add(c.id) : hosSel.delete(c.id)); renderHosDash(); };
-  $("#hAll").checked = list.length > 0 && list.every(({ c }) => hosSel.has(c.id));
-  $("#hQ").oninput = (ev) => { hosF.q = ev.target.value.trim(); const pos = ev.target.selectionStart; renderHosDash(); const q = $("#hQ"); q.focus(); q.setSelectionRange(pos, pos); };
-  $("#hIns").onchange = (ev) => { hosF.ins = ev.target.value; renderHosDash(); };
-  $("#hRsn").onchange = (ev) => { hosF.rsn = ev.target.value; renderHosDash(); };
-  $("#hBulk").onclick = () => {
-    let n = 0; hosSel.forEach((id) => { const c = caseState(id); if (c.drafted || c.paid) return; const t = objectionDraft(c, checkCase(c)); if (engine.verify(t).ok) { caseUpdate(id, { objection: t, drafted: true }); n++; } });
-    hosSel.clear(); renderHosDash(); toast(n ? `جُهّز ${n} ${n === 1 ? "اعتراض" : "اعتراضات"} واجتازت فحص المراجع. تنتظر الاعتماد الطبي.` : "لا مطالبات جديدة تحتاج تجهيزاً في المحدد.");
-  };
-  $("#hCsv").onclick = () => {
-    const H = ["رقم المطالبة", "المرجع", "المريض", "رقم الملف", "الشركة", "رمز الرفض", "نص الرفض", "تصنيف سَنَد", "الموقف", "المطالب به", "المرفوض", "المصروف", `رسوم ${pct()}%`, "المرحلة"];
-    const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-    const rows = list.map(({ c, r, s }) => [c.claimNo, c.id, c.patient, c.mrn, policyOf(c).insurer, c.denial && c.denial.code, c.denial && c.denial.text, r.reason.code + " " + r.reason.name, CL[r.verdict], c.claimed || c.amount, c.amount, c.paid ? c.paid.amount : 0, c.paid ? fee15(c.paid.amount) : 0, HS[s][0]].map(q).join(","));
-    download("sanad-claims-" + today().replace(/\//g, "-") + ".csv", "﻿" + [H.map(q).join(",")].concat(rows).join("\r\n"), "text/csv;charset=utf-8");
-  };
-  if ($("#impDemo")) $("#impDemo").onclick = () => importCases(DEMO.nphiesBatch.cases, "دفعة تجريبية");
+  $("#hxNew").onclick = newClaimModal;
+  if ($("#impDemo")) $("#impDemo").onclick = (ev) => { ev.preventDefault(); importCases(DEMO.nphiesBatch.cases, "دفعة تجريبية"); };
   $("#impFile").onchange = async (ev) => { const f = ev.target.files && ev.target.files[0]; if (!f) return; try { importCases(parseImport(await f.text(), f.name), f.name); } catch (e) { toast("تعذّرت قراءة الملف: " + e.message); } };
+}
+
+// ---------- مطالبة جديدة: إشعار الرفض والمرفقات معاً، وسَنَد يعبّي البيانات ----------
+function newClaimModal() {
+  const m = document.createElement("div"); m.className = "hx-modal"; document.body.appendChild(m);
+  const reasons = KB.reasons.filter((r) => r.track === "health");
+  const insurers = [...new Set(allCases().filter((c) => c.owner === "hospital").map((c) => policyOf(c).insurer))];
+  let files = [], ex = null, mode = "drop", err = "";
+  const close = () => m.remove();
+  const fileRows = () => files.map((f) => { const d = ex && ex.documents.find((x) => x.file === f.name);
+    return `<div class="hx-file"><div class="hx-ic">${esc((f.name.split(".").pop() || "").toUpperCase().slice(0, 4))}</div><div style="flex:1"><b>${esc(f.name)}</b> ${d ? `<small class="ok">✓ ${d.kind === "denial" ? "تعرّفنا عليه: إشعار رفض" : PL.KINDS[d.kind]}</small>` : mode === "reading" ? '<small class="hx-m">نقرأ…</small>' : ""}</div></div>`; }).join("");
+  const draw = () => {
+    const den = ex && ex.denial; const manual = mode === "manual" || (mode === "confirm" && !den);
+    const auto = den && den.reasonText ? engine.classify(den.reasonText, "health")[0] : null;
+    m.innerHTML = `<div class="hx-dlg card" role="dialog" aria-label="مطالبة جديدة"><button class="hx-x" aria-label="إغلاق">✕</button>
+      <h1>مطالبة جديدة</h1><div class="hx-sub">ضع إشعار الرفض والمرفقات الطبية معاً. سَنَد يعبّي البيانات بنفسه.</div>
+      <div class="hx-drop" id="nDrop" tabindex="0"><b>⇩ اسحب الملفات هنا</b> أو <u>اختر من جهازك</u><br><small>إشعار الرفض + التقارير والتحاليل · PDF أو صور</small></div>
+      ${fileRows()}
+      ${mode === "reading" ? '<div class="hx-bar big"><i></i></div><p class="hx-m" style="text-align:center">نقرأ إشعار الرفض ونستخرج البيانات الطبية…</p>' : ""}
+      ${err ? `<div class="banner bad">${esc(err)}</div>` : ""}
+      ${mode === "confirm" || mode === "manual" ? `<h2 class="hx-h2">${manual ? (files.length && !den ? "لم نجد إشعار رفض في المرفقات. اختر البيانات:" : "بيانات المطالبة") : 'قرأنا من إشعار الرفض <small>· تأكد فقط، والتعديل بضغطة</small>'}</h2>
+        <div class="hx-fields">
+          <label><small>رقم المطالبة</small><input id="nNo" class="ltr" value="${esc(den ? den.claimNo : "")}" placeholder="PR-2026-…"></label>
+          <label><small>شركة التأمين</small><select id="nIns">${[...new Set([den && den.insurer, ...insurers].filter(Boolean))].map((x) => `<option>${esc(x)}</option>`).join("")}<option value="__o">أخرى…</option></select></label>
+          <label><small>المبلغ المرفوض (ريال)</small><input id="nAmt" inputmode="numeric" value="${den && den.amount ? den.amount : ""}"></label>
+          <label><small>سبب الرفض</small><select id="nRsn">${den && den.reasonText ? `<option value="">كما ورد: ${esc(qt(den.reasonText, 8))}</option>` : ""}${reasons.map((r) => `<option value="${r.code}">${esc(r.name)}</option>`).join("")}</select></label>
+        </div>${auto ? `<p class="hx-m">صنّفه سَنَد: <b>${esc(auto.name)}</b></p>` : ""}` : ""}
+      <div class="hx-foot">${mode === "drop" ? '<small class="hx-m" style="flex:1">ما عندك إشعار الرفض؟ <a href="#" id="nManual">أدخل البيانات يدوياً</a> (قوائم اختيار + الرقم والمبلغ فقط)</small>' : '<span style="flex:1"></span>'}
+        ${mode === "confirm" || mode === "manual" ? `<button class="btn hx-b lime big" id="nGo">${ex ? "ابدأ التجهيز ←" : "أضف المطالبة ←"}</button>` : ""}</div>
+      <p class="disc">مرحلة تجريبية: استخدم مرفقات تجريبية أو مجهولة الهوية فقط. لا يحتفظ سَنَد بالملفات، بل بالبيانات المستخرجة منها.</p></div>`;
+    m.querySelector(".hx-x").onclick = close;
+    const drop = m.querySelector("#nDrop");
+    const take = async (fs) => {
+      fs = goodFiles(fs); if (!fs.length || mode === "reading") return;
+      files = files.concat(fs.filter((f) => !files.some((g) => g.name === f.name))); mode = "reading"; err = ""; draw();
+      try { const got = await readFiles(fs, {}); ex = mergeEx(ex, got); mode = "confirm"; }
+      catch (e) { err = e.message; mode = ex ? "confirm" : "drop"; }
+      draw();
+    };
+    drop.onclick = () => pickFiles(take);
+    drop.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pickFiles(take); } };
+    drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("on"); };
+    drop.ondragleave = () => drop.classList.remove("on");
+    drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove("on"); take([...e.dataTransfer.files]); };
+    const man = m.querySelector("#nManual"); if (man) man.onclick = (e) => { e.preventDefault(); mode = "manual"; draw(); };
+    const ins = m.querySelector("#nIns"); if (ins) ins.onchange = () => { if (ins.value === "__o") { const v = prompt("اسم شركة التأمين"); if (v && v.trim()) { const o = document.createElement("option"); o.textContent = v.trim(); ins.insertBefore(o, ins.firstChild); ins.value = v.trim(); } else ins.selectedIndex = 0; } };
+    const go = m.querySelector("#nGo"); if (go) go.onclick = () => {
+      const no = m.querySelector("#nNo").value.trim(), amount = Math.round(Number(String(m.querySelector("#nAmt").value).replace(/[^\d.]/g, ""))) || 0;
+      if (!no) return m.querySelector("#nNo").focus(); if (!amount) return m.querySelector("#nAmt").focus();
+      if (allCases().some((c) => c.claimNo === no)) { err = "هذه المطالبة موجودة في القائمة."; return draw(); }
+      const code = m.querySelector("#nRsn").value; const rr = code && reasons.find((r) => r.code === code);
+      const reason = rr ? (rr.insurer_wording || rr.name) : (den && den.reasonText) || "";
+      const id = "N-" + Date.now().toString(36).toUpperCase();
+      const st = stGet(); st.__imp = (st.__imp || []).concat([{ id, owner: "hospital", track: "health", claimNo: no, reason, reasonCode: code || undefined, amount, claimed: amount,
+        patient: "مريض", mrn: "", opened: today(), status: "", facts: reason, denial: { code: rr ? rr.code : "—", text: rr ? rr.name : qt(reason, 9) }, lines: [], recordFacts: [],
+        policy: { type: "وثيقة تأمين صحي للمريض", insurer: m.querySelector("#nIns").value, no: "—", period: "—", limit: "—", notes: [] } }]);
+      stSet(st);
+      const hasMed = ex && ex.documents.length;
+      if (hasMed) savePrep(id, ex, 0);
+      close(); if (hasMed) { openHosCase(id); toast("الرد جاهز للمراجعة."); } else { renderHosDash(); toast("أُضيفت المطالبة. أضف المرفقات ليجهّز سَنَد الرد."); }
+    };
+  };
+  m.onclick = (e) => { if (e.target === m) close(); };
+  draw();
 }
 function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 4200); }
 // استيراد ملف رفض: JSON (مصفوفة مطالبات) أو CSV بالأعمدة: claimNo,patient,insurer,amount,denialCode,denialText,reason,facts
@@ -1361,120 +1534,115 @@ function importCases(rows, label) {
   toast(`استُورد ${n} من «${label}»${skip ? ` · تُجوهل ${skip} (مكرر أو ناقص)` : ""}. صنّف سَنَد كل رفض تلقائياً.`);
 }
 
-const H_TABS = [["rej", "6 · الرفض"], ["prep", "7 · تجهيز الاعتراض"], ["sign", "8 · الاعتماد الطبي"], ["settle", "9 · إعادة الإرسال والتسوية"], ["esc", "10 · التصعيد للجان"]];
-function bundleOf(c, r) {
-  return { resourceType: "SanadAppealBundle", note: "حزمة اعتراض من سَنَد لرفعها عبر نظام المستشفى إلى نفيس. ليست FHIR Bundle معتمدة.", createdAt: new Date().toISOString(),
+function bundleOf(c) {
+  const pr = c.prep || {};
+  return { resourceType: "SanadAppealBundle", note: "حزمة رد من سَنَد لرفعها عبر نظام المستشفى إلى نفيس. ليست FHIR Bundle معتمدة.", createdAt: new Date().toISOString(),
     provider: ME.org, claim: { claimNo: c.claimNo, patient: c.patient, mrn: c.mrn, insurer: policyOf(c).insurer, policyNo: policyOf(c).no, rejectedAmount: c.amount, denial: c.denial },
-    classification: { code: r.reason.code, name: r.reason.name, position: CL[r.verdict] }, letter: c.objection, attachments: attNames(c), signoff: c.signoff,
-    references: engine.verify(c.objection || "").findings.filter((f) => f.ok).map((f) => ({ type: f.type, value: f.value })) };
+    classification: pr.reason ? { code: pr.reason.code, name: pr.reason.name, position: CL[pr.verdict] } : null, letter: letterOf(c), attachments: attNames(c),
+    evidence: (pr.evidence || []).map((e) => ({ item: e.text, found: e.found, file: e.file || null, page: e.page || null })), approvedBy: c.approved || c.signoff || null, doctor: c.doctorOk || null, sentAt: c.sentAt || c.resubmitted || null,
+    references: engine.verify(letterOf(c)).findings.filter((f) => f.ok).map((f) => ({ type: f.type, value: f.value })) };
 }
-function openHosCase(id, tab) {
-  if (tab) caseTab = tab; if (!H_TABS.some(([k]) => k === caseTab)) caseTab = "rej"; openCaseId = id;
-  const c = caseState(id); const r = checkCase(c); const v = BV[r.verdict](); const pol = policyOf(c); const s = hosStage(c);
+let hxEdit = false;
+function openHosCase(id) {
+  if (openCaseId !== id) hxEdit = false; openCaseId = id;
+  const c = caseState(id); const s = hosStage(c); const pol = policyOf(c); const pr = c.prep; const H = hset();
   $("#casesList").style.display = "none"; const box = $("#caseView"); box.style.display = "block";
-  const F = recordFacts(c, r); const idx = HS_ORDER.indexOf(s === "partial" ? "paid" : s);
-  let body = "";
-  if (caseTab === "rej") {
-    body = `<div class="cols"><div class="card"><h2>الرفض كما ورد من الشركة</h2>
-        <div class="kv"><span>رقم المطالبة</span><b class="ltr">${esc(c.claimNo)}</b><span>المريض</span><span style="color:var(--ink)">${esc(c.patient)} · <span class="ltr">${esc(c.mrn || "")}</span></span><span>الشركة</span><span style="color:var(--ink)">${esc(pol.insurer)} · <span class="ltr">${esc(pol.no)}</span></span><span>تاريخ الرفض</span><span style="color:var(--ink)">${esc(c.opened)}</span>${c.denial ? `<span>رمز الرفض</span><span style="color:var(--ink)"><code class="dn">${esc(c.denial.code)}</code> ${esc(c.denial.text)}</span>` : ""}</div>
-        <div class="hint" style="margin-top:8px;background:var(--amberbg);border-color:#F2D3BC;color:#5A2E0B"><b>نص الرفض:</b> ${esc(c.reason)}</div>
-        ${(c.lines || []).length ? `<table class="tbl" style="margin-top:8px"><tr><th>البند</th><th>المبلغ</th><th>الحالة</th></tr>${c.lines.map((l) => `<tr><td>${esc(l.s)}</td><td class="c">${fmt(l.amt)}</td><td class="c">${l.ok ? '<span class="chip ok">مقبول</span>' : '<span class="chip W">مرفوض</span>'}</td></tr>`).join("")}<tr><td><b>المرفوض</b></td><td class="c"><b>${fmt(c.amount)}</b></td><td class="c" style="font-size:12px;color:var(--muted)">من ${fmt(c.claimed || c.amount)}</td></tr></table>` : ""}</div>
-      <div class="card"><h2>تحليل سَنَد</h2>
-        <div class="reason"><span class="chip">التصنيف</span><b>${esc(r.reason.code)} · ${esc(r.reason.name)}</b><span class="meta" style="font-size:12px;color:var(--faint)">ثقة ${Math.round(r.reason.confidence * 100)}%</span></div>
-        <div class="verdict ${v.cls}" style="margin-bottom:10px"><div class="ic">${v.ic}</div><div><h3>${v.h}</h3><p>${v.p}</p></div></div>
-        ${F.length ? `<div class="sec-title">من الملف الطبي: ما يقوّي الاعتراض</div>${F.map((h) => `<div class="hint">${linkify(esc(h))}</div>`).join("")}` : ""}
-        <div class="sec-title">الأحكام الأقرب</div>${r.precedents.map(precCard).join("")}
-        <details class="more"><summary>القواعد الثابتة المرتبطة (المبادئ)</summary>${r.principles.map(princCard).join("") || '<p class="disc">لا يوجد مبدأ مرتبط مباشرة.</p>'}</details>
-        <button class="btn" data-go-tab="prep">جهّز الاعتراض ←</button></div></div>
-      ${c.facility ? facilityCard(c, true) : ""}`;
-  }
-  if (caseTab === "prep") {
-    const txt = c.objection || objectionDraft(c, r);
-    body = docsHtml(c, r) + `<div class="card" style="margin-top:12px"><h2>مسودة الاعتراض على ${esc(pol.insurer)}</h2>
-      ${r.verdict === "S" ? '<div class="banner bad" style="margin-bottom:8px">أحكام اللجان في حالات مشابهة جاءت لصالح الشركة. الاعتراض ضعيف ما لم تُرفق المستندات المطلوبة.</div>' : ""}
-      <textarea class="draft" id="oDraft">${esc(txt)}</textarea>
-      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn ghost" id="oSave">${c.drafted ? "حفظ التعديل" : "حفظ المسودة وإرسالها للاعتماد"}</button><button class="btn ghost" id="oVerify">افحص المراجع</button><button class="btn ghost" id="oRegen">أعد التوليد بالمرفقات الحالية</button><button class="btn ghost" id="oPrint">طباعة / PDF</button></div>
-      <div id="refBox">${refsUsed(txt)}</div><div id="oGate">${gateHtml(engine.verify(txt))}</div>
-      ${c.signoff ? '<p class="disc">تعديل المسودة بعد الاعتماد يلغي الاعتماد الطبي، ويلزم اعتمادها من جديد.</p>' : ""}</div>`;
-  }
-  if (caseTab === "sign") {
-    body = !c.drafted ? `<div class="card empty"><b>لا توجد مسودة محفوظة بعد</b>جهّز الاعتراض واحفظه في المرحلة 7، ثم يعتمده الطبيب أو المُرمِّز هنا.<div style="margin-top:12px"><button class="btn ghost" data-go-tab="prep">إلى تجهيز الاعتراض</button></div></div>`
-      : c.signoff ? `<div class="card"><h2>معتمد طبياً ✓</h2><div class="kv"><span>المعتمد</span><b>${esc(c.signoff.name)}</b><span>الصفة</span><span style="color:var(--ink)">${esc(c.signoff.role)}</span><span>رقم الترخيص</span><span style="color:var(--ink)" class="ltr">${esc(c.signoff.license)}</span><span>التاريخ</span><span style="color:var(--ink)">${esc(c.signoff.date)}</span></div>
-          ${c.resubmitted ? "" : '<div class="attrow" style="margin-top:10px"><button class="btn ghost" id="sUndo">إلغاء الاعتماد</button><button class="btn" id="sNext" style="width:auto;margin:0">إلى إعادة الإرسال ←</button></div>'}</div>`
-      : `<div class="card"><h2>8 · الاعتماد الطبي قبل إعادة الإرسال</h2>
-          <div class="hint">لا يُعاد إرسال أي اعتراض قبل أن يراجعه طبيب أو مُرمِّز طبي مرخّص، ويؤكد صحة السرد الطبي والمرفقات.</div>
-          <div class="mini" style="margin-top:8px"><input id="sName" placeholder="اسم المعتمد"><input id="sLic" placeholder="رقم الترخيص المهني" class="ltr" style="display:block"></div>
-          <select id="sRole" style="margin-top:8px"><option>الطبيب المعالج</option><option>مُرمِّز طبي</option><option>المدير الطبي</option></select>
-          <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="sChk" style="width:auto"> راجعت المسودة والمرفقات، والسرد الطبي مطابق لملف المريض.</label>
-          <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="sView">عرض المسودة</button><button class="btn" id="sOk" style="width:auto;margin:0">اعتماد</button></div>
-          <pre class="draft" id="sDraft" style="display:none;white-space:pre-wrap;margin-top:10px">${esc(c.objection || "")}</pre></div>`;
-  }
-  if (caseTab === "settle") {
-    const L = hosLedger([c]);
-    body = `<div class="card"><h2>إعادة الإرسال إلى ${esc(pol.insurer)}</h2>
-      ${!c.signoff ? '<div class="banner warn">إعادة الإرسال تتطلب الاعتماد الطبي أولاً (المرحلة 8).</div>'
-        : c.resubmitted ? `<div class="banner ok">أُعيد الإرسال بتاريخ ${esc(c.resubmitted)}.</div>`
-        : `<div class="hint">نزّل حزمة الاعتراض (الخطاب والمرفقات والاعتماد) وارفعها من نظام المستشفى إلى نفيس، ثم سجّل تاريخ الإرسال هنا. <b>مع الربط (قريباً)</b> تُرسل آلياً.</div>
-           <div class="attrow"><button class="btn ghost" id="bDl">تنزيل حزمة الاعتراض (JSON)</button><button class="btn ghost" id="oPrint2">طباعة الخطاب / PDF</button><button class="btn" id="bSent" style="width:auto;margin:0">تم الإرسال</button></div>`}</div>
-      <div class="card" style="margin-top:12px"><h2>التسوية والرسوم</h2>${ledgerHtml(L, true)}
-      ${c.paid ? `<div class="banner ${c.feePaid ? "ok" : "warn"}" style="margin-top:10px">${c.feePaid ? "سُدّدت رسوم سَنَد." : `صُرف ${fmt(c.paid.amount)} ريال بتاريخ ${esc(c.paid.date)}. رسوم سَنَد ${fmt(fee15(c.paid.amount))} ريال مستحقة.`}</div>
-        <div class="invoice"><div><b>مسودة فاتورة</b><span>${esc(ME.org)} · المطالبة <span class="ltr">${esc(c.claimNo)}</span></span></div><div><span>المسترد</span><b>${fmt(c.paid.amount)}</b></div><div><span>الرسوم ${pct()}%</span><b>${fmt(fee15(c.paid.amount))}</b></div></div>
-        <p class="disc">تصدر الفاتورة الضريبية الرسمية من نظام سَنَد المحاسبي المتوافق مع منصة «فاتورة». المبالغ قبل ضريبة القيمة المضافة.</p>
-        ${c.feePaid ? "" : '<div style="margin-top:8px"><button class="btn ghost" id="feePay">تأكيد السداد (محاكاة)</button></div>'}`
-      : c.resubmitted || c.escalated ? `<div class="sec-title">سجّل ما صرفته الشركة</div>
-        <div class="mini"><input id="payAmt" inputmode="numeric" placeholder="المبلغ المصروف (ريال)" class="ltr" style="display:block"><input id="payDate" value="${today()}" class="ltr" style="display:block"></div>
-        <div class="attrow" style="margin-top:8px"><button class="btn ghost" id="paySave">تسجيل الصرف</button>${c.escalated ? "" : '<button class="btn ghost" id="toEsc">رفضت الشركة مرة ثانية ←</button>'}</div>
-        <p class="disc">الصرف الجزئي مقبول؛ تُحسب الرسوم على المصروف فقط. مع الربط (قريباً) يُقرأ إشعار التسوية من نفيس آلياً.</p>`
-      : '<p class="disc">تُسجّل التسوية بعد إعادة الإرسال.</p>'}</div>`;
-  }
-  if (caseTab === "esc") {
-    const txt = c.appeal || appealDraft(c, r);
-    body = !c.escalated ? `<div class="card"><h2>10 · التصعيد إلى لجان الفصل</h2><p style="font-size:14px">إن رفضت الشركة الاعتراض مرة ثانية، يجهّز سَنَد ملف الشكوى والدعوى بالأحكام السابقة والملف الطبي، والمرافعة أمام لجان الفصل عبر محامٍ شريك مرخّص. الرسوم نفسها: ${pct()}% من المسترد فقط.</p>
-        <button class="btn" id="oEsc" style="width:auto" ${c.resubmitted ? "" : "disabled"}>رفضت الشركة الاعتراض: صعّد للجان</button>${c.resubmitted ? "" : '<p class="disc">يتاح بعد إعادة الإرسال (المرحلة 9).</p>'}</div>`
-      : `<div class="card"><h2>10 · ملف التصعيد إلى لجان الفصل</h2>
-        <div class="hint">بدأ التصعيد: الملف بالأحكام السابقة والملف الطبي، والتقديم عبر القنوات الرسمية للأمانة العامة للجان الفصل، والمرافعة عبر محامٍ شريك مرخّص.</div>
-        <textarea class="draft" id="cAppeal">${esc(txt)}</textarea>
-        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn ghost" id="aSave">اعتماد المذكرة</button><button class="btn ghost" id="aVerify">افحص المراجع</button><button class="btn ghost" id="aRegen">أعد التوليد</button><button class="btn ghost" id="aPrint">طباعة / PDF</button></div>
-        <div id="aRefs">${refsUsed(txt)}</div><div id="aGate">${gateHtml(engine.verify(txt))}</div></div>`;
-  }
-  box.innerHTML = `<div class="fade"><button class="back" id="cBack">→ لوحة المطالبات</button>
-    <div class="toolbar"><h2 style="margin:0;flex:1;color:var(--brand)">المطالبة <span class="ltr">${esc(c.claimNo)}</span> · ${esc(c.patient)} · ${esc(pol.insurer)}</h2><span class="chip">${fmt(c.amount)} ريال مرفوض</span><span class="chip ${r.verdict === "W" ? "S" : r.verdict === "S" ? "W" : "C"}">${CL[r.verdict]}</span>${stChip(s)}</div>
-    <div class="hpipe">${HS_ORDER.map((k, i) => `<span class="${k === "escalated" && !c.escalated && i < idx ? "skip" : i < idx ? "done" : i === idx ? "on" : ""}">${HS[k][0]}${k === "escalated" && !c.escalated && i < idx ? " (لم يلزم)" : ""}</span>`).join("")}</div>
-    <div class="tabs" id="cTabs">${H_TABS.map(([k, t]) => `<button data-k="${k}" class="${k === caseTab ? "on" : ""}">${t}</button>`).join("")}</div>${body}</div>`;
-  const re = (t) => openHosCase(id, t);
-  $("#cBack").onclick = () => { caseTab = "rej"; renderCases(); };
-  $("#cTabs").onclick = (ev) => { const k = ev.target.dataset.k; if (k) re(k); };
-  box.querySelectorAll("[data-go-tab]").forEach((b) => b.onclick = () => re(b.dataset.goTab));
-  bindCommon(id, c, r, re, { saved: c.status, escStatus: "التصعيد النظامي" });
-  const on = (sel, f) => { const el = $(sel); if (el) el.onclick = f; };
-  // حفظ المسودة يلغي أي اعتماد سابق لم يُرسل
-  on("#oSave", () => { const t = $("#oDraft").value; const g = engine.verify(t); $("#oGate").innerHTML = gateHtml(g); $("#refBox").innerHTML = refsUsed(t); if (!g.ok) return;
-    const changed = c.objection !== t; caseUpdate(id, { objection: t, drafted: true, ...(changed && c.signoff && !c.resubmitted ? { signoff: null } : {}) }); re(c.signoff && !changed ? "prep" : "sign"); });
-  on("#sView", () => { const d = $("#sDraft"); d.style.display = d.style.display === "none" ? "block" : "none"; });
-  on("#sOk", () => { const name = $("#sName").value.trim(), lic = $("#sLic").value.trim();
-    if (!name) return $("#sName").focus(); if (!lic) return $("#sLic").focus(); if (!$("#sChk").checked) { toast("أكّد مراجعة المسودة والمرفقات أولاً."); return; }
-    if (!engine.verify(c.objection || "").ok) { toast("المسودة فيها مرجع لا يطابق المصدر. صحّحها في المرحلة 7."); return; }
-    caseUpdate(id, { signoff: { name, license: lic, role: $("#sRole").value, date: today() } }); re("sign"); });
-  on("#sUndo", () => { caseUpdate(id, { signoff: null }); re("sign"); });
-  on("#sNext", () => re("settle"));
-  on("#bDl", () => download(`sanad-appeal-${c.claimNo}.json`, JSON.stringify(bundleOf(c, r), null, 2), "application/json"));
-  on("#oPrint2", () => printLetter("اعتراض على قرار المطالبة " + c.claimNo, c.objection || ""));
-  on("#bSent", () => { caseUpdate(id, { resubmitted: today(), status: "أُرسل الاعتراض" }); re("settle"); });
-  on("#toEsc", () => re("esc"));
+  const steps = c.escalated ? [["new", "جديد"], ["ready", "جاهز للمراجعة"], ["sent", "أُرسل"], ["esc", "مُصعَّد للجان"], ["paid", "صُرف"]] : [["new", "جديد"], ["ready", "جاهز للمراجعة"], ["sent", "أُرسل"], ["paid", "صُرف"]];
+  const cur = steps.findIndex(([k]) => k === hGroup(s));
+  const run = RUNNING.get(id); const letter = letterOf(c);
+  const docs = (pr && pr.documents) || [];
+  const attCard = `<div class="card"><h2>المرفقات</h2>
+      ${c.sentAt || c.resubmitted ? "" : `<div class="hx-drop" id="cDrop" tabindex="0"><b>⇩ اسحب الملفات هنا</b> أو <u>اختر من جهازك</u><br><small>PDF أو صور · تُقرأ وتُضاف إلى الرد</small></div>`}
+      ${run ? `<div class="hx-bar big"><i></i></div><p class="hx-m" style="text-align:center">نستخرج البيانات الطبية من ${run.n} ${run.n === 1 ? "مرفق" : "مرفقات"}…</p>` : ""}
+      ${docs.map((d) => `<div class="hx-file"><div class="hx-ic">${esc((d.file.split(".").pop() || "").toUpperCase().slice(0, 4))}</div><div style="flex:1"><b>${esc(d.file)}</b> <small class="ok">✓ ${d.kind === "denial" ? "إشعار رفض" : "قُرئ"}${d.pages > 1 ? " · " + d.pages + " صفحات" : ""}</small>
+        ${d.findings.length ? `<div class="hx-tags">${d.findings.slice(0, 4).map((f) => `<span title="ص ${f.page}">${esc(qt(f.text, 7))}</span>`).join("")}</div>` : ""}</div></div>`).join("")}
+      ${!docs.length && !run ? '<p class="hx-m">لا مرفقات بعد.</p>' : ""}</div>`;
+  const evCard = pr ? `<div class="card" style="margin-top:12px"><h2>ما تطلبه اللجان لهذا الرفض</h2><ul class="hx-chk">
+      ${pr.evidence.map((e) => `<li><span class="m ${e.found ? "y" : "n"}">${e.found ? "✓" : "!"}</span><div style="flex:1">${esc(e.text)}<small>${e.found ? `وُجد في: ${esc(e.file)}${e.page ? " · ص " + e.page : ""}` : "ناقص: يقوّي الرد ولا يمنع إرساله"}</small></div>${!e.found && !(c.sentAt || c.resubmitted) ? '<button class="btn ghost hx-add">+ أضف</button>' : ""}</li>`).join("")}</ul></div>` : "";
+  const g = engine.verify(letter);
+  const letterCard = !pr && !letter ? `<div class="card hx-emptyl"><b>أضف المرفقات ليجهّز سَنَد الرد</b><p>إشعار الرفض والتقرير الطبي ونتائج التحاليل وملخص الخروج. سَنَد يقرأها ويكتب الرد بالأحكام المطابقة للمدونة.</p><button class="btn hx-b dark" id="cPick">أضف المرفقات</button></div>`
+    : `<div class="card"><h2>الرد الجاهز</h2>
+      <div class="hx-badges">${pr ? `<span class="hx-pill ${pr.verdict === "W" ? "p-paid" : pr.verdict === "S" ? "p-bad" : "p-new"}">الموقف: ${CL[pr.verdict]}</span>` : ""}
+        <span class="hx-pill ${g.ok ? "p-paid" : "p-bad"}">${g.ok ? `✓ ${g.findings.length} مراجع مطابقة للمدونة` : `✕ ${g.blocked.length} مرجع لا يطابق المدونة`}</span>
+        ${pr ? `<span class="hx-pill p-sent">${pr.source === "claude" ? "قرأها Claude" : "قراءة تجريبية"}${pr.ms ? " · " + Math.max(1, Math.round(pr.ms / 1000)) + " ث" : ""}</span>` : ""}</div>
+      ${pr && pr.verdict === "S" ? '<div class="banner bad" style="margin-bottom:8px">أحكام اللجان في حالات مشابهة جاءت لصالح الشركة. أرفق المستندات الناقصة قبل الإرسال.</div>' : ""}
+      ${hxEdit ? `<textarea class="draft" id="cLetter">${esc(letter)}</textarea><div id="cGate"></div>` : `<div class="hx-letter">${linkify(esc(letter))}</div>`}
+      ${g.ok ? "" : gateHtml(g)}</div>
+      <div class="note hx-note">دور الذكاء الاصطناعي: قرأ المرفقات واستخرج البيانات الطبية. أما الأحكام والأرقام فاختارها محرك سَنَد، وطابقتها بوابة التحقق حرفاً بحرف مع المدونة.</div>`;
+  let act = "";
+  if (s === "ready" && hxEdit) act = `<div class="t"><b>تعديل الرد</b><br>يُفحص كل مرجع في النص قبل الحفظ.</div><button class="btn hx-b ghostd" id="cCancel">إلغاء</button><button class="btn hx-b lime big" id="cSave">حفظ التعديل</button>`;
+  else if (s === "ready") act = `<div class="t"><b>يُعتمد باسمك: ${esc(signerLine())}</b><br>${H.doctorRequired ? "ثم يعتمده الطبيب ويُرسل." : `يُسجَّل الإرسال مع ${docs.length === 1 ? "المرفق" : docs.length + " مرفقات"}. إن رفضته الشركة يظهر زر «صعّد للجان».`}</div>
+      <button class="btn hx-b ghostd" id="cEdit">تعديل الرد</button><button class="btn hx-b lime big" id="cOk" ${g.ok ? "" : "disabled"}>✓ ${H.doctorRequired ? "اعتماد" : "اعتماد وإرسال"}</button>`;
+  else if (s === "doc") act = `<div class="t"><b>اعتمده ${esc(c.approved.by)} · بانتظار اعتماد الطبيب${H.doctor ? ": " + esc(H.doctor) : ""}</b><br>الطبيب يؤكد صحة السرد الطبي والمرفقات.</div><button class="btn hx-b lime big" id="cDoc">✓ اعتماد الطبيب وإرسال</button>`;
+  else if (s === "sent") act = `<div class="t"><b>أُرسل في ${esc(c.sentAt || c.resubmitted)} · بانتظار رد الشركة</b><br><a href="#" id="cDl">تنزيل حزمة الرد</a> · <a href="#" id="cPrint">طباعة / PDF</a></div>
+      <button class="btn hx-b ghostd" id="cEsc">رفضت الشركة مجدداً: صعّد للجان</button><button class="btn hx-b lime big" id="cPaid">✓ صُرف المبلغ</button>`;
+  else if (s === "esc") act = `<div class="t"><b>مُصعَّد للجان منذ ${esc(c.escalated)}</b><br>المرافعة عبر محامٍ شريك مرخّص. الرسوم نفسها: ${pct()}% من المسترد فقط.</div><button class="btn hx-b lime big" id="cPaid">✓ صُرف المبلغ</button>`;
+  else if (s === "paid") act = `<div class="t"><b>صُرف ${fmt(c.paid.amount)} ريال في ${esc(c.paid.date)}</b><br>رسوم سَنَد ${pct()}%: ${fmt(fee15(c.paid.amount))} ريال · صافي المستشفى ${fmt(c.paid.amount - fee15(c.paid.amount))} ريال</div>`;
+  const escCard = c.escalated ? (() => { const r = checkCase(c); const t = c.appeal || appealDraft(c, r); return `<div class="card" style="margin-top:12px"><h2>ملف التصعيد إلى لجان الفصل</h2><div class="hx-letter">${linkify(esc(t))}</div><div class="attrow"><button class="btn ghost" id="cAppPrint">طباعة / PDF</button></div></div>`; })() : "";
+  box.innerHTML = `<div class="fade hx"><button class="back" id="cBack">→ المطالبات المرفوضة</button>
+    <div class="hx-top"><div style="flex:1"><h1><span class="ltr">${esc(c.claimNo)}</span> · ${esc(c.patient)} · ${esc(pol.insurer)}</h1>
+      <div class="hx-sub">رُفضت ${fmt(c.amount)} ريال: «${esc(qt(String(c.reason || ""), 16))}»</div></div>${stPill(s)}</div>
+    <div class="hx-steps">${steps.map(([k, t], i) => `<span class="${i < cur ? "done" : i === cur ? "on" : ""}">${i < cur ? "✓ " : ""}${t}</span>`).join("")}</div>
+    <div class="hx-grid"><div>${attCard}${evCard}</div><div>${letterCard}${escCard}</div></div>
+    ${act ? `<div class="hx-act">${act}</div>` : ""}
+    <div id="cPay"></div></div>`;
+  const on = (sel, f) => { const el = box.querySelector(sel); if (el) el.onclick = f; };
+  on("#cBack", () => { openCaseId = null; hxEdit = false; renderCases(); });
+  const drop = box.querySelector("#cDrop");
+  if (drop) { drop.onclick = () => pickFiles((fs) => addFiles(id, fs)); drop.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pickFiles((fs) => addFiles(id, fs)); } };
+    drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("on"); }; drop.ondragleave = () => drop.classList.remove("on");
+    drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove("on"); addFiles(id, [...e.dataTransfer.files]); }; }
+  box.querySelectorAll(".hx-add").forEach((b) => b.onclick = () => pickFiles((fs) => addFiles(id, fs)));
+  on("#cPick", () => pickFiles((fs) => addFiles(id, fs)));
+  on("#cEdit", () => { hxEdit = true; openHosCase(id); });
+  on("#cCancel", () => { hxEdit = false; openHosCase(id); });
+  on("#cSave", () => { const t = box.querySelector("#cLetter").value; const gg = engine.verify(t); if (!gg.ok) { box.querySelector("#cGate").innerHTML = gateHtml(gg); return; } caseUpdate(id, { letter: t }); hxEdit = false; openHosCase(id); toast("حُفظ التعديل، وكل المراجع مطابقة."); });
+  on("#cOk", () => {
+    if (!engine.verify(letterOf(c)).ok) return toast("في الرد مرجع لا يطابق المدونة. عدّله أولاً.");
+    const approved = { by: signerLine(), date: today() };
+    if (H.doctorRequired) { caseUpdate(id, { approved }); toast("اعتمدتَه. بانتظار اعتماد الطبيب."); }
+    else { caseUpdate(id, { approved, sentAt: today(), status: "أُرسل الرد" }); toast("سُجّل الإرسال. نزّل الحزمة أو اطبع الخطاب لإرساله من نظامكم (الربط بنفيس قريباً)."); }
+    openHosCase(id);
+  });
+  on("#cDoc", () => { caseUpdate(id, { doctorOk: { name: H.doctor || "الطبيب المعالج", date: today() }, sentAt: today(), status: "أُرسل الرد" }); toast("اعتمده الطبيب وسُجّل الإرسال."); openHosCase(id); });
+  on("#cDl", (e) => { e.preventDefault(); download(`sanad-appeal-${c.claimNo}.json`, JSON.stringify(bundleOf(caseState(id)), null, 2), "application/json"); });
+  on("#cPrint", (e) => { e.preventDefault(); printLetter("اعتراض على قرار المطالبة " + c.claimNo, letterOf(c)); });
+  on("#cAppPrint", () => printLetter("طلب إلى لجان الفصل في المطالبة " + c.claimNo, c.appeal || appealDraft(c, checkCase(c))));
+  on("#cEsc", () => { caseUpdate(id, { escalated: today(), status: "التصعيد النظامي" }); toast("صُعّدت المطالبة، وملف التصعيد جاهز."); openHosCase(id); });
+  on("#cPaid", () => {
+    box.querySelector("#cPay").innerHTML = `<div class="card hx-pay"><b>كم صُرف؟</b><input id="pAmt" inputmode="numeric" value="${c.amount}"><button class="btn hx-b lime" id="pOk">سجّل الصرف</button><small class="hx-m">الرسوم ${pct()}% من المصروف فعلاً فقط.</small></div>`;
+    box.querySelector("#pOk").onclick = () => { const v = Math.round(Number(String(box.querySelector("#pAmt").value).replace(/[^\d.]/g, ""))) || 0; if (!v) return box.querySelector("#pAmt").focus();
+      caseUpdate(id, { paid: { amount: Math.min(v, c.amount), date: today() }, status: "صُرف التعويض" }); toast(`سُجّل الصرف. رسوم سَنَد ${fmt(fee15(Math.min(v, c.amount)))} ريال.`); openHosCase(id); };
+    box.querySelector("#pAmt").select();
+  });
 }
 
-// ================= الربط (المستشفى) =================
+// ================= الإعدادات والربط (المستشفى) =================
 function renderLink() {
+  const H = hset();
   const L = [
-    ["نفيس (NPHIES)", "استقبال رد الشركة ورموز الرفض آلياً، وإعادة إرسال الاعتراض، وقراءة إشعار التسوية.", "اليوم: ارفع ملف الرفض المصدَّر من نظامكم، ونزّل حزمة الاعتراض وارفعها من نظامكم."],
-    ["نظام المستشفى (HIS/EMR)", "سحب الملف الطبي والتقارير ونتائج التحاليل والفواتير للمطالبة المرفوضة.", "اليوم: أرفق الملف الطبي والمستندات يدوياً في المرحلة 7."],
+    ["نفيس (NPHIES)", "استقبال الرفض آلياً، وإرسال الرد، وقراءة إشعار التسوية.", "اليوم: أضف المطالبة بإشعار الرفض، ونزّل حزمة الرد وارفعها من نظامكم."],
+    ["نظام المستشفى (HIS/EMR)", "سحب الملف الطبي والتقارير ونتائج التحاليل للمطالبة المرفوضة.", "اليوم: اسحب المرفقات إلى المطالبة."],
     ["الفوترة الإلكترونية (فاتورة)", "إصدار فاتورة الرسوم آلياً عند تسجيل الصرف.", "اليوم: يحسب سَنَد الرسوم، وتصدر الفاتورة من النظام المحاسبي."],
   ];
-  $("#linkBox").innerHTML = `<div class="fade"><div class="toolbar"><h2 style="margin:0;flex:1;color:var(--brand)">الربط بالأنظمة الأخرى</h2><span class="chip">إضافة اختيارية</span></div>
-    <div class="hint">سَنَد يعمل كاملاً دون أي ربط: الاستيراد بالملف، والتحليل والاعتراض والاعتماد والتسوية داخل سَنَد، والإرسال من نظامكم الحالي. الربط يوفّر الخطوات اليدوية فقط.</div>
-    <div class="links">${L.map(([t, d, now]) => `<div class="card"><div class="toolbar" style="margin:0 0 6px"><h2 style="margin:0;flex:1">${t}</h2><span class="chip">قريباً</span></div><p style="font-size:14px">${d}</p><p class="disc">${now}</p><button class="btn ghost" disabled>ربط</button></div>`).join("")}</div>
-    <div class="card" style="margin-top:12px"><h2>صيغة ملف الاستيراد</h2><p style="font-size:14px">JSON (مصفوفة مطالبات) أو CSV بالأعمدة التالية:</p><pre class="draft ltr" style="white-space:pre-wrap;min-height:0">claimNo,patient,mrn,insurer,amount,denialCode,denialText,reason,facts</pre>
+  $("#linkBox").innerHTML = `<div class="fade hx"><div class="hx-top"><div style="flex:1"><h1>الإعدادات</h1><div class="hx-sub">تُحفظ مرة واحدة، فلا يكتب المختص شيئاً عند الاعتماد.</div></div></div>
+    <div class="links">
+      <div class="card"><h2>المعتمِد</h2><div class="hx-fields one">
+        <label><small>الاسم</small><input id="sSigner" value="${esc(H.signer)}"></label><label><small>الصفة</small><input id="sTitle" value="${esc(H.title)}"></label></div></div>
+      <div class="card"><h2>اعتماد الطبيب</h2><label class="hx-tog"><input type="checkbox" id="sDocReq" ${H.doctorRequired ? "checked" : ""}> اشتراط اعتماد طبيب قبل الإرسال</label>
+        <div class="hx-fields one"><label><small>اسم الطبيب المعتمد</small><input id="sDoc" value="${esc(H.doctor)}" placeholder="اختياري"></label></div><p class="disc">الافتراضي: يعتمد المختص بضغطة واحدة.</p></div>
+      <div class="card"><h2>القراءة الآلية</h2><p style="font-size:14px"><span id="sMode" class="hx-pill p-new">${modeLabel()}</span></p>
+        <p class="disc">يقرأ خادم سَنَد المرفقات بـ Claude ويستخرج البيانات الطبية، ثم يختار محرك سَنَد الأحكام. دون خادم تعمل القراءة التجريبية.</p>
+        <div class="hx-fields one" id="sTokWrap" style="${SRV.auth ? "" : "display:none"}"><label><small>رمز الدخول للخادم</small><input id="sTok" type="password" value="${esc(H.token)}"></label></div></div>
+    </div>
+    <div class="attrow"><button class="btn" id="sSave" style="width:auto">حفظ الإعدادات</button></div>
+    <h2 class="hx-h2" style="margin-top:22px">الربط بالأنظمة الأخرى <span class="chip">إضافة اختيارية</span></h2>
+    <div class="hint">سَنَد يعمل كاملاً دون أي ربط. الربط يوفّر الخطوات اليدوية فقط.</div>
+    <div class="links">${L.map(([t, d, now]) => `<div class="card"><div class="toolbar" style="margin:0 0 6px"><h2 style="margin:0;flex:1">${t}</h2><span class="chip">قريباً</span></div><p style="font-size:14px">${d}</p><p class="disc">${now}</p></div>`).join("")}</div>
+    <div class="card" style="margin-top:12px"><h2>صيغة ملف الاستيراد (دفعة)</h2><p style="font-size:14px">JSON (مصفوفة مطالبات) أو CSV بالأعمدة التالية:</p><pre class="draft ltr" style="white-space:pre-wrap;min-height:0">claimNo,patient,mrn,insurer,amount,denialCode,denialText,reason,facts</pre>
       <div class="attrow"><button class="btn ghost" id="tplCsv">تنزيل نموذج CSV</button></div></div></div>`;
+  srvCheck().then(() => { const m = $("#sMode"); if (m) { m.textContent = modeLabel(); m.className = "hx-pill " + (SRV.mode === "claude" ? "p-paid" : "p-new"); } if (SRV.auth) $("#sTokWrap").style.display = ""; });
+  $("#sSave").onclick = () => { hsetSave({ signer: $("#sSigner").value.trim() || ME.name, title: $("#sTitle").value.trim(), doctorRequired: $("#sDocReq").checked, doctor: $("#sDoc").value.trim(), token: $("#sTok").value.trim() }); toast("حُفظت الإعدادات."); };
   $("#tplCsv").onclick = () => download("sanad-import-template.csv", "﻿claimNo,patient,mrn,insurer,amount,denialCode,denialText,reason,facts\r\nPR-2026-9001,مريض · 40 سنة,MRN-0000001,شركة التأمين (أ),12000,MN-01,لا ضرورة طبية,رفض لأن التنويم غير ضروري طبياً,نُوّم المريض يومين بقرار الطبيب المعالج\r\n", "text/csv;charset=utf-8");
 }
 // ================= عن سَنَد =================

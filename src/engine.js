@@ -211,6 +211,7 @@
       check: (input) => pick(input.track).check(input),
       verify: (text) => eng.motor.verify(text),
       batch: (rows) => rows.map((row) => pick(row.track).batch([row])[0]),
+      evidenceList: (code) => (EVIDENCE[code] || []).map((e) => e[0]),
       reasons: kb.reasons, tracks, version: "1.0",
     };
   }
