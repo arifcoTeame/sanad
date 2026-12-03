@@ -87,7 +87,7 @@
     if (!EVIDENCE[code]) return precs.map((p) => p.note);
     return EVIDENCE[code].filter((e) => !e[1] || e[1].test(t)).map((e) => e[0]);
   }
-  const EFFECT = { S: "يعضد الرفض", W: "يُضعف الرفض", C: "مشروط" };
+  const EFFECT = { S: "لصالح الشركة", W: "ضد الرفض", C: "حسب المستندات" };
 
   // ---------- 4. بناء المحرك ----------
   function createTrackEngine(kb, opts = {}) {
