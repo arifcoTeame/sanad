@@ -1,0 +1,90 @@
+// اختبارات محرك سَنَد: node --test
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("fs");
+const path = require("path");
+const { createEngine } = require("../src/engine.js");
+const kb = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/kb.json"), "utf8"));
+const demo = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/demo.json"), "utf8"));
+const e = createEngine(kb);
+const byId = Object.fromEntries(demo.cases.map((c) => [c.id, c]));
+const run = (id) => { const c = byId[id]; return e.check({ facts: c.facts, reason: c.reason, track: c.track }); };
+
+test("المحرك يحمّل المسارين", () => {
+  assert.deepEqual([...e.tracks].sort(), ["health", "motor"]);
+  assert.equal(e.reasons.filter((r) => (r.track || "motor") === "motor").length, 14);
+  assert.equal(e.reasons.filter((r) => r.track === "health").length, 8);
+});
+
+test("التصنيف يبقى داخل المسار", () => {
+  const h = e.classify("مريض سكري رفضت الشركة علاجه لأنه حالة سابقة", "health");
+  assert.ok(h.every((x) => x.code.startsWith("H")));
+  assert.equal(h[0].code, "H01");
+  const m = e.classify("بضاعة متضررة في الحادث والفاتورة صادرة بعد الحادث", "motor");
+  assert.ok(m.every((x) => x.code.startsWith("R")));
+});
+
+test("مركبات: بضاعة بفاتورة لاحقة ← R02 والقضاء يعضد الرفض (سَنَد يصارح العميل بضعف موقفه)", () => {
+  const r = e.check({ track: "motor", facts: "تعرضت شاحنة الطرف الثالث المحمّلة ببضاعة (مواد غذائية) لحادث مروري، وأُدين قائد المركبة المؤمن عليها لدينا بكامل المسؤولية بحسب تقرير نجم. قدّم الطرف الثالث فاتورة شراء البضاعة بقيمة 86,000 ريال، والفاتورة مؤرخة بعد الحادث بأسبوعين، ولا يظهر فيها ما يربطها بالشحنة.", reason: "رفض التعويض عن البضاعة لعدم إثبات ماهيتها وملكيتها وصلة تلفها بالحادث، لأن الفاتورة لاحقة للحادث." });
+  assert.equal(r.reason.code, "R02"); assert.equal(r.verdict, "S");
+  assert.equal(r.precedents[0].code, "99/س.ت");
+});
+
+test("مركبات: تخفيض بتقرير معاين الشركة ← R05 والقضاء يُضعف التخفيض", () => {
+  const r = run("D-2026-0152"); assert.equal(r.reason.code, "R05"); assert.equal(r.verdict, "W");
+});
+
+test("صحي: حالة سابقة شُخّصت بعد بدء الوثيقة ← H01 والقضاء يُضعف الرفض", () => {
+  const r = run("D-2026-0161"); assert.equal(r.track, "health"); assert.equal(r.reason.code, "H01"); assert.equal(r.verdict, "W");
+});
+
+test("صحي: طارئ خارج الشبكة ← H02", () => {
+  const r = run("D-2026-0164"); assert.equal(r.reason.code, "H02");
+});
+
+test("كل رد يصوغه سَنَد يجتاز بوابة التحقق", () => {
+  for (const c of demo.cases) { const r = run(c.id); assert.ok(r.draft.length > 50); assert.equal(r.gate.ok, true, c.id); }
+});
+
+test("البوابة تقبل المرجع الحقيقي وتحجب المحرّف", () => {
+  const p = kb.precedents.find((x) => x.appeal_no);
+  const m = String(p.appeal_no).match(/(\d{1,5})\s*\/\s*(أع|أ|ر)\s*\/?\s*(\d{4})/);
+  assert.equal(e.verify(`القرار ${m[1]}/${m[2]}/${m[3]}`).ok, true);
+  assert.equal(e.verify("القرار 755/أ/1444").ok, false);
+  assert.equal(e.verify(`(${p.code})`).ok, true);
+  assert.equal(e.verify("(999/س.ت)").ok, false);
+});
+
+test("البوابة تحجب اقتباساً غُيّرت فيه كلمة واحدة", () => {
+  const p = kb.precedents.find((x) => (x.statement || "").split(" ").length > 12);
+  const s = p.statement.split(/[.،]/)[0].trim();
+  assert.equal(e.verify(`«${s}»`).ok, true);
+  const w = s.split(" "); w[3] = "كلمة_مختلقة";
+  assert.equal(e.verify(`«${w.join(" ")}»`).ok, false);
+});
+
+test("الأدلة المطلوبة موجودة لكل سبب رفض", () => {
+  for (const c of demo.cases) assert.ok(run(c.id).evidence.length >= 2, c.id);
+});
+
+test("النسخة المبنية تعمل دون إنترنت: لا موارد خارجية", () => {
+  const f = path.join(__dirname, "../dist/index.html");
+  if (!fs.existsSync(f)) return;
+  const html = fs.readFileSync(f, "utf8");
+  assert.equal(/<script[^>]+src=["']https?:/i.test(html), false);
+  assert.equal(/<link[^>]+href=["']https?:/i.test(html), false);
+  assert.equal(/fetch\(\s*["']https?:/i.test(html), false);
+});
+
+test("نتيجة القياس المحجوب مسجلة ولا تقل عن المعلن", () => {
+  const r = JSON.parse(fs.readFileSync(path.join(__dirname, "../eval/results.json"), "utf8"));
+  assert.equal(r.holdout.n, 24); assert.ok(r.holdout.reason_top3 >= 16);
+  assert.ok(r.holdout.reason_top3 > r.holdout.baseline_prior_reason_top3);
+});
+
+test("الفحص بالدفعة سريع: 1,000 مطالبة في أقل من 5 ثوانٍ", () => {
+  const rows = []; for (let i = 0; i < 250; i++) for (const c of demo.cases) rows.push({ claimNo: "C" + i, facts: c.facts, reason: c.reason, track: c.track });
+  const t = Date.now(); const out = e.batch(rows);
+  assert.equal(out.length, 1000); assert.ok(Date.now() - t < 5000);
+  assert.ok(out.every((x) => x.gateOk));
+});

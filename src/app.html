@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%230F4C3A%27/%3E%3Cpath d=%27M33 72 V47 a17 17 0 0 1 34 0 V72%27 fill=%27none%27 stroke=%27white%27 stroke-width=%279.5%27 stroke-linecap=%27round%27/%3E%3Ccircle cx=%2750%27 cy=%2753%27 r=%278%27 fill=%27%237FCFB0%27/%3E%3C/svg%3E">
+<meta name="description" content="سَنَد: سندك أمام شركة التأمين في المطالبات الصحية والمركبات، بما قضت به لجان الفصل التأمينية.">
+<title>سَنَد · سندك في مطالبات التأمين</title>
+<style>
+/*__FONTS__*/
+:root{--ink:#0F172A;--muted:#475569;--faint:#94A3B8;--line:#E2E8F0;--bg:#F1F5F9;--card:#fff;--brand:#064E3B;--brand2:#059669;--mint:#34D399;--mintbg:#ECFDF5;--red:#B91C1C;--redbg:#FEF2F2;--amber:#B45309;--amberbg:#FFFBEB;--gold:#F5B700}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.65}
+button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
+header{background:var(--brand);color:#fff;display:flex;align-items:center;gap:18px;padding:12px 28px;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px}
+.brand b{font-size:26px;font-weight:800;line-height:1}
+.brand small{display:block;font-size:12px;color:#A7F3D0;font-weight:600}
+nav{display:flex;gap:6px;margin-inline-start:auto;background:rgba(255,255,255,.08);padding:4px;border-radius:12px}
+nav button{background:none;border:0;color:#D1FAE5;padding:7px 16px;border-radius:9px;cursor:pointer;font-weight:700;font-size:14px}
+nav button.on{background:#fff;color:var(--brand)}
+.offline{font-size:12px;color:#A7F3D0;display:flex;align-items:center;gap:6px}
+.offline:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mint)}
+main{max-width:1320px;margin:0 auto;padding:22px 28px 40px}
+.view{display:none}.view.on{display:block}
+.grid{display:grid;grid-template-columns:420px 1fr;gap:20px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.card h2{font-size:17px;font-weight:800;color:var(--brand);margin-bottom:10px}
+label{display:block;font-weight:700;font-size:13.5px;margin:12px 0 5px}
+label small{font-weight:500;color:var(--faint)}
+input,textarea,select{width:100%;border:1px solid #CBD5E1;border-radius:10px;padding:9px 12px;background:#fff;outline:none}
+input:focus,textarea:focus{border-color:var(--brand2);box-shadow:0 0 0 3px rgba(5,150,105,.15)}
+textarea{resize:vertical;min-height:96px}
+.row{display:flex;gap:10px}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:11px;padding:11px 18px;font-weight:800;cursor:pointer;width:100%;margin-top:14px;font-size:15.5px}
+.btn:hover{background:#053F30}
+.btn.ghost{background:#fff;color:var(--brand);border:1px solid #A7F3D0;width:auto;margin:0;padding:7px 12px;font-size:13px}
+.examples{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.examples button{background:var(--mintbg);border:1px solid #A7F3D0;color:var(--brand);border-radius:20px;padding:4px 11px;font-size:12.5px;font-weight:700;cursor:pointer}
+.empty{color:var(--faint);text-align:center;padding:70px 20px}
+.empty b{display:block;color:var(--muted);font-size:17px;margin-bottom:4px}
+.verdict{border-radius:16px;padding:16px 20px;display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.verdict .ic{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;flex:none}
+.verdict h3{font-size:19px;font-weight:800;line-height:1.35}
+.verdict p{font-size:13.5px}
+.v-S{background:var(--mintbg);border:1px solid #A7F3D0}.v-S .ic{background:var(--brand2);color:#fff}.v-S h3{color:var(--brand)}
+.v-W{background:var(--redbg);border:1px solid #FECACA}.v-W .ic{background:var(--red);color:#fff}.v-W h3{color:var(--red)}
+.v-C{background:var(--amberbg);border:1px solid #FDE68A}.v-C .ic{background:var(--amber);color:#fff}.v-C h3{color:var(--amber)}
+.reason{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+.code{direction:rtl;unicode-bidi:isolate;font-weight:800}
+.chip{display:inline-flex;align-items:center;gap:5px;border-radius:20px;padding:2px 11px;font-size:12.5px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--muted)}
+.chip.S{background:var(--mintbg);color:var(--brand);border-color:#A7F3D0}
+.chip.W{background:var(--redbg);color:var(--red);border-color:#FECACA}
+.chip.C{background:var(--amberbg);color:var(--amber);border-color:#FDE68A}
+.chip.ok{background:var(--mintbg);color:var(--brand);border-color:#A7F3D0}
+.chip.bad{background:var(--redbg);color:var(--red);border-color:#FECACA}
+.bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden;width:120px}.bar i{display:block;height:100%;background:var(--brand2)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.prec{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.prec .hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.prec .hd b{font-size:15px}
+.prec .meta{font-size:12px;color:var(--faint)}
+.quote{border-inline-start:3px solid var(--mint);padding:2px 10px;font-size:13.5px;color:#1E293B;background:#F8FAFC;border-radius:4px}
+.note{font-size:13px;color:var(--muted);margin-top:6px}
+ul.ev{list-style:none}
+ul.ev li{padding:7px 10px 7px 0;border-bottom:1px dashed var(--line);display:flex;gap:9px;align-items:flex-start;font-size:14px}
+ul.ev li:before{content:"";flex:none;width:16px;height:16px;border:2px solid var(--brand2);border-radius:4px;margin-top:4px}
+ul.ev.info li:before{width:8px;height:8px;border:0;background:var(--brand2);border-radius:50%;margin-top:10px}
+.draft{min-height:190px;font-size:14px;line-height:1.8;background:#FCFCFD}
+.gate{margin-top:10px}
+.gate .f{display:flex;gap:8px;align-items:center;font-size:13px;padding:5px 0;border-bottom:1px solid #F1F5F9}
+.gate .f span.v{flex:1;color:var(--muted)}
+.banner{border-radius:12px;padding:10px 14px;font-weight:700;font-size:14px;margin-top:8px}
+.banner.ok{background:var(--mintbg);color:var(--brand)}
+.banner.bad{background:var(--redbg);color:var(--red)}
+.banner.warn{background:#ECFEFF;color:#0E7490;border:1px solid #A5F3FC}
+.scope{background:var(--amberbg);border:1px solid #FDE68A;color:#78350F;border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:12px}
+.sec-title{font-size:14.5px;font-weight:800;color:var(--brand);margin:16px 0 8px;display:flex;align-items:center;gap:8px}
+.sec-title:before{content:"";width:5px;height:18px;background:var(--brand2);border-radius:3px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{background:var(--brand);color:#fff;padding:8px;font-weight:700}
+.tbl td{border:1px solid var(--line);padding:8px;text-align:center}
+.tbl td:first-child{text-align:right;font-weight:700}
+.big{font-size:30px;font-weight:800;color:var(--brand2);direction:ltr;unicode-bidi:isolate}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.kpi span{font-size:13px;color:var(--muted);display:block}
+.ben-reasons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.ben-reasons button{text-align:right;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font-weight:700;font-size:14px}
+.ben-reasons button.on{border-color:var(--brand2);background:var(--mintbg);color:var(--brand)}
+.steps{counter-reset:s;list-style:none}
+.steps li{counter-increment:s;display:flex;gap:10px;margin-bottom:9px;font-size:14.5px}
+.steps li:before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px}
+.disc{font-size:12.5px;color:var(--faint);margin-top:10px}
+footer{text-align:center;font-size:12px;color:var(--faint);padding:0 20px 24px}
+.hl{background:#FEF3C7;border-radius:3px;padding:0 2px}
+.ver{font-size:11px;font-weight:700;background:rgba(52,211,153,.18);color:#A7F3D0;border-radius:8px;padding:2px 7px;vertical-align:middle;margin-inline-start:4px}
+.chip{white-space:nowrap}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.tbl.list td{text-align:right;font-size:13.5px}
+.tbl.list td.c{text-align:center}
+.risk{background:#FEF2F2}
+#printArea{display:none}
+@media print{
+  body{background:#fff}
+  header,main,footer{display:none!important}
+  #printArea{display:block!important;padding:18mm 18mm;font-size:12.5pt;line-height:1.9}
+  #printArea .lh{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #064E3B;padding-bottom:8px;margin-bottom:18px}
+  #printArea .lh b{font-size:18pt;color:#064E3B}
+  #printArea pre{white-space:pre-wrap;font-family:Cairo;font-size:12.5pt;line-height:1.9}
+  #printArea .ft{margin-top:24px;border-top:1px solid #CBD5E1;padding-top:8px;font-size:9.5pt;color:#475569}
+}
+#login{position:fixed;inset:0;z-index:50;background:radial-gradient(1100px 650px at 75% 25%,#0B6B50 0%,#064E3B 55%,#04372A 100%);display:flex;align-items:center;justify-content:center}
+#login.hide{display:none}
+.lg{background:#fff;border-radius:22px;width:460px;padding:30px 32px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.lg .top{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.lg .top b{font-size:28px;font-weight:800;color:var(--brand)}
+.lg p.sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+.lg .step{display:none}.lg .step.on{display:block}
+.nfz{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;border:2px solid var(--brand);color:var(--brand);border-radius:12px;padding:12px;font-weight:800;font-size:16px;cursor:pointer;width:100%}
+.nfz:hover{background:var(--mintbg)}
+.code2{font-size:56px;font-weight:800;color:var(--brand);text-align:center;letter-spacing:2px;margin:8px 0}
+.acct{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;cursor:pointer;text-align:right;width:100%;background:#fff}
+.acct:hover{border-color:var(--brand2);background:var(--mintbg)}
+.acct .av{width:42px;height:42px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.sim{font-size:11.5px;color:#92400E;background:var(--amberbg);border:1px solid #FDE68A;border-radius:8px;padding:6px 10px;margin-top:14px}
+.user{display:flex;align-items:center;gap:8px;color:#D1FAE5;font-size:13px}
+.user b{color:#fff}
+.user button{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:8px;padding:4px 10px;cursor:pointer;font-size:12px}
+.seg{display:inline-flex;background:var(--bg);border-radius:10px;padding:3px;gap:3px}
+.seg button{border:0;background:none;padding:6px 14px;border-radius:8px;font-weight:700;font-size:13.5px;cursor:pointer;color:var(--muted)}
+.seg button.on{background:#fff;color:var(--brand);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.prof{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:4px 10px;font-size:13.5px}
+.kv span{color:var(--faint)}
+.tl{list-style:none;border-inline-start:2px solid var(--line);margin-inline-start:6px}
+.tl li{position:relative;padding:4px 14px 8px 0;font-size:13.5px}
+.tl li:before{content:"";position:absolute;right:-7px;top:10px;width:10px;height:10px;border-radius:50%;background:var(--brand2);border:2px solid #fff}
+.tl li em{font-style:normal;color:var(--faint);font-size:12px;margin-inline-end:6px}
+.tl li b{color:var(--brand)}
+.hint{background:#EFF6FF;border:1px solid #BFDBFE;color:#1E3A8A;border-radius:10px;padding:8px 12px;font-size:13.5px;margin-bottom:8px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.tabs button{border:0;background:none;padding:9px 16px;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent}
+.tabs button.on{color:var(--brand);border-bottom-color:var(--brand2)}
+.st{white-space:nowrap;border-radius:20px;padding:2px 10px;font-size:12px;font-weight:700;background:var(--bg);color:var(--muted)}
+.st.w{background:var(--amberbg);color:var(--amber)}.newdoc{display:inline-block;margin-top:4px;border-radius:20px;padding:1px 9px;font-size:11.5px;font-weight:700;background:#ECFEFF;color:#0E7490;border:1px solid #A5F3FC}
+.doclist{list-style:none;padding:0;margin:0}.doclist li{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.doclist li:last-child{border-bottom:0}.doclist .dx{flex:1}.doclist .dx small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.doclist .ok{color:var(--brand);font-weight:700}.doclist .burden{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.st.d{background:#EFF6FF;color:#1D4ED8}.st.a{background:#F5F3FF;color:#6D28D9}.st.c{background:var(--mintbg);color:var(--brand)}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.back{background:none;border:0;color:var(--brand);font-weight:700;cursor:pointer;margin-bottom:10px}
+.fade{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ref{color:#0E7490;font-weight:800;text-decoration:none;border-bottom:1px dashed #67E8F9;cursor:pointer;direction:rtl;unicode-bidi:isolate}
+.ref:hover{background:#ECFEFF}
+.prec.flash,.lib-card.flash{animation:flash 2.2s ease;border-color:#0E7490!important;box-shadow:0 0 0 3px rgba(14,116,144,.18)}
+@keyframes flash{0%,40%{background:#CFFAFE}100%{background:#fff}}
+.retbar{position:sticky;top:84px;z-index:4;display:none;justify-content:space-between;align-items:center;background:#0E7490;color:#fff;border-radius:12px;padding:8px 14px;margin-bottom:12px;font-weight:700;font-size:14px}
+.retbar.on{display:flex}.retbar button{background:#fff;color:#0E7490;border:0;border-radius:9px;padding:5px 12px;font-weight:800;cursor:pointer}
+.lib-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;scroll-margin-top:150px}
+.lib-card .hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.lib-card .hd b{font-size:16px;color:var(--brand)}
+.lib-card details{margin-top:8px;font-size:13.5px;color:var(--muted)}.lib-card summary{cursor:pointer;font-weight:700;color:var(--brand)}
+.lib-card .cited{margin-top:6px;font-size:12.5px;color:#0E7490;font-weight:700}
+.gal{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.gal figure{width:150px;margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#F8FAFC}
+.gal img,.gal svg{display:block;width:150px;height:100px;object-fit:cover}.gal figcaption{font-size:11.5px;color:var(--muted);padding:4px 6px}
+.loc{display:flex;gap:12px;align-items:flex-start;background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.loc .pin{width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+.attrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.fee{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}.fee div{background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:10px 12px}.fee b{display:block;font-size:22px;color:var(--brand);direction:ltr;unicode-bidi:isolate;text-align:right}.fee span{font-size:12.5px;color:var(--muted)}
+.gpt{background:#F0FDFA;border:1px solid #99F6E4;border-radius:14px;padding:14px 16px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mini input{padding:7px 10px}
+.st.p{background:#DCFCE7;color:#166534}
+@media(max-width:980px){.grid,.cols,.kpis,.fee,.prof{grid-template-columns:1fr}nav button{padding:6px 9px}}
+</style>
+</head>
+<body>
+<div id="login">
+  <div class="lg">
+    <div class="top"><svg width="44" height="44" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0F4C3A"/><path d="M33 72 V47 a17 17 0 0 1 34 0 V72" fill="none" stroke="#fff" stroke-width="9.5" stroke-linecap="round"/><circle cx="50" cy="53" r="8" fill="#7FCFB0"/></svg><b>سَنَد</b></div>
+    <p class="sub">سندك أمام شركة التأمين: نقرأ سبب رفض مطالبتك، ونعرض ما قضت به لجان الفصل في حالات مثلها، ونجهّز اعتراضك بالوقائع والمرفقات.</p>
+    <div class="step on" id="lg1">
+      <button class="nfz" id="lgNafath">الدخول عبر النفاذ الوطني الموحد</button>
+      <p class="disc" style="margin-top:12px">لا رسوم مقدّمة. نسبة سَنَد 15% من التعويض الذي يُصرف لك، بعد صرفه فقط.</p>
+    </div>
+    <div class="step" id="lg2">
+      <label>رقم الهوية الوطنية أو الإقامة</label>
+      <input id="lgId" inputmode="numeric" maxlength="10" value="1000000002">
+      <button class="btn" id="lgNext">متابعة</button>
+    </div>
+    <div class="step" id="lg3">
+      <p style="text-align:center;color:var(--muted);font-size:14px">افتح تطبيق نفاذ واختر الرقم</p>
+      <div class="code2" id="lgCode">47</div>
+      <button class="btn" id="lgOk">تم التحقق</button>
+    </div>
+    <div class="sim">نسخة العرض: خطوة نفاذ هنا محاكاة ولا تتصل بالخدمة الفعلية، والحساب والبيانات تجريبية مصطنعة.</div>
+  </div>
+</div>
+<header>
+  <div class="brand">
+    <svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#fff"/><rect x="9" y="9" width="82" height="82" rx="16" fill="#0F4C3A"/><path d="M33 72 V47 a17 17 0 0 1 34 0 V72" fill="none" stroke="#fff" stroke-width="9.5" stroke-linecap="round"/><circle cx="50" cy="53" r="8" fill="#7FCFB0"/></svg>
+    <div><b>سَنَد <span class="ver">الإصدار 1.0</span></b><small>سندك في المطالبات الطبية والمركبات</small></div>
+  </div>
+  <nav id="nav"></nav>
+  <div class="user" id="user"></div>
+</header>
+
+<main>
+<div class="retbar" id="retbar"><span id="retTxt">تعرض السابقة المستشهد بها</span><button id="retBtn">↩ العودة</button></div>
+
+<!-- ============ دعاواي ============ -->
+<section class="view" id="v-cases">
+  <div id="casesList"></div>
+  <div id="caseView" style="display:none"></div>
+</section>
+
+<!-- ============ ما موقفي؟ ============ -->
+<section class="view" id="v-ben">
+  <div class="grid">
+    <div class="card">
+      <h2>رُفضت مطالبتي: ما موقفي؟</h2>
+      <label>نوع المطالبة</label>
+      <div class="seg" id="benTrack"><button data-t="health" class="on">طبية</button><button data-t="motor">مركبات</button></div>
+      <label>ما السبب الذي ذكرته الشركة؟</label>
+      <div class="ben-reasons" id="benReasons"></div>
+      <label>أو الصق نص خطاب الرفض <small>(اختياري)</small></label>
+      <textarea id="benText" rows="4" placeholder="الصق هنا ما كتبته الشركة…"></textarea>
+      <button class="btn" id="benRun">اعرف ما قضت به اللجان</button>
+      <p class="disc">معلومات من مدونات الأمانة العامة للجان الفصل، وليست استشارة قانونية.</p>
+    </div>
+    <div id="benOut"><div class="card empty"><b>اختر سبب الرفض</b>نشرح لك بلغة بسيطة ما قضت به لجان الفصل في حالات مماثلة، وما المستندات التي تقوّي موقفك.</div></div>
+  </div>
+</section>
+
+<!-- ============ السوابق القضائية ============ -->
+<section class="view" id="v-lib">
+  <div class="toolbar"><h2 style="margin:0;flex:1;color:var(--brand)">السوابق القضائية والمبادئ</h2>
+    <div class="seg" id="libSeg"><button data-f="all">الكل</button><button data-f="health">الطبية</button><button data-f="motor">المركبات</button><button data-f="princ">المبادئ</button></div>
+    <input id="libQ" placeholder="ابحث برقم السابقة أو القرار أو كلمة…" style="width:300px"></div>
+  <div id="libList"></div>
+</section>
+
+<!-- ============ سجلي ============ -->
+<section class="view" id="v-records"><div id="recBox"></div></section>
+
+<!-- ============ عن سَنَد ============ -->
+<section class="view" id="v-about">
+  <div class="kpis" id="kpis"></div>
+  <div class="cols">
+    <div class="card"><h2>دقة التصنيف</h2><div id="evalTbl"></div><p class="disc" id="evalNote"></p></div>
+    <div class="card"><h2>قاعدة المعرفة</h2><div id="kbTbl"></div></div>
+  </div>
+  <div class="cols" style="margin-top:14px">
+    <div class="card"><h2>الخصوصية وأمن البيانات</h2><ul class="ev info">
+      <li>الدخول بالهوية الوطنية عبر نفاذ. سجلك الطبي وسجل حوادثك لك وحدك، ولا يُشارك إلا بما ترفقه أنت في خطابك.</li>
+      <li>سَنَد لا يرسل بياناتك إلى أي جهة. تصدير السجل إلى ChatGPT Health خطوة تقوم بها أنت بحسابك، وتخضع لسياسة خصوصيته.</li>
+      <li>التزام بنظام حماية البيانات الشخصية. ونسخة العرض هذه تعمل دون إنترنت ببيانات تجريبية، والمرفقات تُحفظ في متصفحك فقط.</li>
+    </ul></div>
+    <div class="card"><h2>نموذج العمل وحدود الخدمة</h2><ul class="ev info">
+      <li>لا رسوم مقدّمة. نسبة سَنَد 15% من المبلغ الذي يُصرف لك فعلاً، وتُستحق بعد صرفه فقط. إن لم يُصرف لك شيء فلا تدفع شيئاً.</li>
+      <li>سَنَد يُعِدّ خطاب الاعتراض ومذكرة الاستئناف ويتحقق من كل استشهاد فيها، والتقديم تقوم به أنت عبر القنوات الرسمية.</li>
+      <li>لا يقدّم استشارة قانونية، ولا يترافع أمام اللجان. وإن كان موقفك ضعيفاً في قضاء اللجان يخبرك بذلك صراحة.</li>
+      <li>النطاق: المطالبات الطبية والمركبات. كل اقتباس ورقم قرار يُطابَق حرفياً مع المدونتين قبل عرضه.</li>
+    </ul>
+    <p class="disc">الإصدار 1.0 · قاعدة المعرفة: مدونتا الأمانة العامة للجان الفصل، إصدار أبريل 2026.</p></div>
+  </div>
+</section>
+</main>
+<div id="printArea"></div>
+<footer>المصدر: مدونة المبادئ والقرارات التأمينية ومدونة السوابق القضائية · الأمانة العامة للجان الفصل في المنازعات والمخالفات التأمينية (أبريل 2026) · سَنَد 1.0 · سندك في المطالبات الطبية والمركبات · ليس استشارة قانونية</footer>
+
+<script>/*__ENGINE__*/</script>
+<script>
+const KB = /*__KB__*/null;
+const EVAL = /*__EVAL__*/null;
+const DEMO = /*__DEMO__*/null;
+const engine = Sanad.createEngine(KB);
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = (n) => Number(n || 0).toLocaleString("en-US");
+const RATE = (DEMO.fee && DEMO.fee.rate) || 0.15;
+const ME = DEMO.users.client;
+const PROF = DEMO.claimants[ME.claimant];
+const trackName = (t) => t === "health" ? "طبية" : "مركبات";
+const today = () => { const d = new Date(); return d.getFullYear() + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + String(d.getDate()).padStart(2, "0"); };
+
+// ================= المراجع القابلة للنقر =================
+const PREC = new Map(KB.precedents.map((p) => [p.code, p]));
+const PRINC = new Map(KB.principles.map((p) => [p.code, p]));
+const DEC = new Map();
+const dn = (s) => String(s).replace(/\s+/g, "");
+KB.precedents.forEach((p) => ["appeal_no", "primary_no"].forEach((k) => { if (p[k]) DEC.set(dn(p[k]), p.code); }));
+KB.principles.forEach((p) => (p.decisions || []).forEach((d) => { if (!DEC.has(dn(d))) DEC.set(dn(d), p.code); }));
+const refId = (c) => "ref-" + c.replace(/[^\d]/g, "_") + (c.includes("س.ت") ? "s" : c.includes("م.ش") ? "ms" : "mm");
+function ref(codeStr, label) {
+  const c = String(codeStr); const known = PREC.has(c) || PRINC.has(c);
+  return known ? `<a class="ref" data-ref="${esc(c)}" title="افتح ${PREC.has(c) ? "السابقة" : "المبدأ"} في المدونة">${esc(label || c)}</a>` : `<span class="code">${esc(label || c)}</span>`;
+}
+const code = (s) => ref(s);
+// يحوّل كل رمز سابقة أو مبدأ أو رقم قرار في نص (مُهرَّب) إلى رابط
+function linkify(html) {
+  return html
+    .replace(/(\d{1,3}\/(?:س\.ت|س\.ع|م\.م|م\.ش|م\.ع))/g, (m) => ref(m))
+    .replace(/(\d{1,5}\/(?:أع|أ|ر)\/\d{4})/g, (m) => DEC.has(dn(m)) ? ref(DEC.get(dn(m)), m) : m);
+}
+let RETURN = null;
+document.addEventListener("click", (ev) => {
+  const a = ev.target.closest && ev.target.closest(".ref"); if (!a) return;
+  ev.preventDefault(); openRef(a.dataset.ref);
+});
+function openRef(c) {
+  const cur = document.querySelector(".view.on"); const curV = cur ? cur.id.slice(2) : "cases";
+  if (curV !== "lib") RETURN = { v: curV, caseId: openCaseId, tab: caseTab, y: window.scrollY };
+  libFilter = PRINC.has(c) ? "princ" : "all"; $("#libQ").value = "";
+  go("lib"); renderLib();
+  const el = document.getElementById(refId(c));
+  $("#retTxt").textContent = (PREC.has(c) ? "السابقة " : "المبدأ ") + c + " كما وردت في المدونة";
+  $("#retbar").classList.toggle("on", !!RETURN);
+  if (el) { const d = el.querySelector("details"); if (d) d.open = true; el.scrollIntoView({ behavior: "auto", block: "start" }); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+}
+$("#retBtn").onclick = () => {
+  const R = RETURN; RETURN = null; $("#retbar").classList.remove("on"); if (!R) return;
+  go(R.v);
+  if (R.v === "cases" && R.caseId) openCase(R.caseId, R.tab); else if (R.v === "cases") renderCases();
+  setTimeout(() => window.scrollTo({ top: R.y }), 30);
+};
+
+// ================= التنقل =================
+const NAV = [["cases", "دعاواي"], ["ben", "ما موقفي؟"], ["lib", "السوابق القضائية"], ["records", "سجلي"], ["about", "عن سَنَد"]];
+function go(v) {
+  document.querySelectorAll("#nav button").forEach((x) => x.classList.toggle("on", x.dataset.v === v));
+  document.querySelectorAll(".view").forEach((s) => s.classList.toggle("on", s.id === "v-" + v));
+  if (v !== "lib") $("#retbar").classList.remove("on");
+  window.scrollTo({ top: 0 });
+}
+function setNav() {
+  $("#nav").innerHTML = NAV.map(([v, t]) => `<button data-v="${v}">${t}</button>`).join("");
+  $("#nav").onclick = (ev) => { const v = ev.target.dataset.v; if (!v) return; RETURN = null; go(v); if (v === "cases") renderCases(); if (v === "lib") renderLib(); if (v === "records") renderRecords(); };
+}
+
+// ================= الحالة المحلية =================
+const STATE_KEY = "sanad_client_v1"; let memState = {};
+function stGet() { try { return JSON.parse(localStorage.getItem(STATE_KEY) || "{}"); } catch (e) { return memState; } }
+function stSet(o) { memState = o; try { localStorage.setItem(STATE_KEY, JSON.stringify(o)); } catch (e) { /* سعة المتصفح: تبقى في الذاكرة */ } }
+function caseState(id) { const c = DEMO.cases.find((x) => x.id === id); const s = stGet()[id] || {}; return { ...c, ...s, accident: c.accident ? { ...c.accident, ...(s.accident || {}) } : s.accident }; }
+function caseUpdate(id, patch) { const o = stGet(); o[id] = { ...(o[id] || {}), ...patch }; stSet(o); }
+const checkCase = (c) => engine.check({ facts: c.facts, reason: c.reason, track: c.track, claimNo: c.claimNo });
+const policyOf = (c) => PROF.policies[c.track];
+
+// ================= الحكم بلغة العميل =================
+const BV = {
+  S: () => ({ cls: "v-S", ic: "i", h: "اللجان أيّدت هذا النوع من الرفض في حالات مماثلة", p: "تأييده كان لأن المستندات المطلوبة لم تُقدَّم. إن كانت لديك فأرفقها، وإلا فموقفك ضعيف ونخبرك بذلك صراحة." }),
+  W: () => ({ cls: "v-W", ic: "✓", h: "قضت اللجان بأن هذا السبب وحده لا يكفي للرفض", p: "في حالات مماثلة لم تقبل اللجان هذا السبب. موقفك قوي، وخطاب الاعتراض جاهز بالسوابق والمرفقات." }),
+  C: () => ({ cls: "v-C", ic: "؟", h: "الحكم يتوقف على مستنداتك", p: "قضت اللجان بحسب ما يثبت في الملف. أرفق المستندات أدناه لتقوية موقفك." }),
+};
+const CL = { W: "لصالحك", S: "لصالح الشركة", C: "بحسب المستندات" };
+function precCard(p) {
+  return `<div class="prec"><div class="hd"><b>السابقة ${ref(p.code)}</b><span class="chip ${p.effect}">${p.effect === "W" ? "لصالح المطالِب" : p.effect === "S" ? "لصالح الشركة" : "بحسب المستندات"}</span><span class="chip ok">✓ مطابق للمدونة</span></div>
+  <div class="meta">القرار الاستئنافي ${ref(p.code, p.appeal_no)} · ص ${p.page}</div>
+  <div class="quote">${esc(p.statement)}</div><div class="note">الخلاصة: ${esc(p.note)}</div></div>`;
+}
+function princCard(p) { return `<div class="prec"><div class="hd"><b>المبدأ ${ref(p.code)}</b><span class="meta">ص ${p.page}</span></div><div class="quote">${esc(p.text)}</div></div>`; }
+function gateHtml(g) {
+  return `<div class="gate">${g.findings.map((f) => `<div class="f"><span class="chip ${f.ok ? "ok" : "bad"}">${f.ok ? "✓ مطابق" : "✕ محجوب"}</span><b>${esc(f.type)}</b><span class="v">${f.type === "اقتباس" ? "«" + esc(f.value) + "»" : f.ok ? (f.type === "رمز" ? ref(f.value) : ref(f.source, f.value)) : esc(f.value)}</span>${f.source ? `<span class="meta">${f.ok && f.type === "اقتباس" ? esc(f.source.split(" ")[0]) + " " + ref(f.source.split(" ").slice(1).join(" ")) : ""}</span>` : ""}</div>`).join("")}</div>
+  <div class="banner ${g.ok ? "ok" : "bad"}">${g.ok ? "اجتاز التحقق: كل استشهاد مطابق للمدونة. اضغط أي رقم للانتقال إلى السابقة." : `حُجب ${g.blocked.length} ${g.blocked.length === 1 ? "استشهاد" : "استشهادات"} لا تطابق المدونة. صحّحه قبل الإرسال.`}</div>`;
+}
+
+// ================= وقائع من سجلك تعضّد الرد =================
+function recordFacts(c, r) {
+  const p = PROF, H = [];
+  const d = (x) => new Date(String(x).replace(/\//g, "-"));
+  const med = p.medical, acc = p.accidents;
+  if (r.reason.code === "H01" && med.conditions.length) {
+    const cn = med.conditions[0], start = p.policies.health.start;
+    if (d(cn.since) > d(start)) H.push(`أول تشخيص لـ«${cn.name}» كان في ${cn.since}، أي بعد بدء الوثيقة في ${start}، وتحليل السكر التراكمي قبل التأمين (${med.labs[0].date}) كان ${med.labs[0].value} (${med.labs[0].flag}). ودفع «الحالة سابقة» يحتاج إثباتاً عبؤه على الشركة، السابقة (168/س.ت).`);
+    if (med.history.some((h) => /مطالبة سابقة/.test(h.k) && /قبلتها/.test(h.t))) H.push("الشركة قبلت في 2026/03/05 مطالبة لأدوية الحالة نفسها ودفعتها، فهي على علم بها، السابقة (179/س.ت).");
+  }
+  if (r.reason.code === "H02" && med.history.some((h) => /طارئ/.test(h.k + h.t))) H.push("نُقلت بالإسعاف إلى أقرب مستشفى بألم حاد في الصدر، والتقرير الطبي وصفها بالطارئة، وتحليل التروبونين كان مرتفعاً. والوثيقة تغطي الطارئ خارج الشبكة، السابقة (169/س.ت).");
+  if (r.reason.code === "R05" && acc.history.filter((h) => h.k === "تقدير").length >= 2) H.push("تقرير تقدير الأضرار المعتمد 31,000 ريال، وتقرير معاين الشركة 19,000 ريال. واللجان تعتد بالتقدير المعتمد، السابقة (138/س.ت).");
+  if (r.reason.code === "R01" && acc.history.some((h) => /بعد 5 أيام/.test(h.t))) H.push("تأخر الإبلاغ كان بسبب التنويم في المستشفى، وصدر تقرير نجم بالحادث وإدانة الطرف الآخر. وعدم الإبلاغ وقت الحادث لا يعدم التغطية متى صدر التقرير، السابقة (117/س.ت).");
+  if (c.accident) H.push(`الحادث في ${c.accident.date} الساعة ${c.accident.time}، ${c.accident.city}: ${c.accident.place}. تقرير نجم ${c.accident.najm}: ${c.accident.fault}.`);
+  return H;
+}
+
+// ================= المرفقات =================
+const ATT_T = { medical: "السجل الطبي", accident: "سجل الحوادث", photo: "صورة الحادث", report: "تقرير طبي", najm: "تقرير نجم", other: "مستند آخر" };
+function attList(c) { return (c.att || []).slice(); }
+function attNames(c) {
+  const a = attList(c).map((x) => `${ATT_T[x.type] || "مرفق"}: ${x.name}`);
+  Object.values(c.docs || {}).forEach((x) => a.push(`${x.point}: ${x.name}`));
+  return a;
+}
+function shrinkImage(file) {
+  return new Promise((res) => {
+    const rd = new FileReader();
+    rd.onload = () => { const im = new Image(); im.onload = () => { const s = Math.min(1, 640 / Math.max(im.width, im.height)); const cv = document.createElement("canvas"); cv.width = Math.round(im.width * s); cv.height = Math.round(im.height * s); cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height); res(cv.toDataURL("image/jpeg", 0.72)); }; im.onerror = () => res(null); im.src = rd.result; };
+    rd.onerror = () => res(null); rd.readAsDataURL(file);
+  });
+}
+const SKETCH = `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="مخطط الحادث"><rect width="300" height="200" fill="#E2E8F0"/><rect x="0" y="60" width="300" height="80" fill="#475569"/><line x1="0" y1="100" x2="300" y2="100" stroke="#F8FAFC" stroke-width="3" stroke-dasharray="14 10"/><rect x="150" y="108" width="58" height="26" rx="6" fill="#059669"/><text x="179" y="126" font-size="13" fill="#fff" text-anchor="middle" font-family="Cairo">أ</text><rect x="88" y="108" width="58" height="26" rx="6" fill="#B91C1C"/><text x="117" y="126" font-size="13" fill="#fff" text-anchor="middle" font-family="Cairo">ب</text><path d="M60 121 h22" stroke="#B91C1C" stroke-width="4" marker-end="url(#ar)"/><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#B91C1C"/></marker></defs><text x="150" y="40" font-size="13" fill="#0F172A" text-anchor="middle" font-family="Cairo">تصادم خلفي · أ: مركبتك · ب: المتسبب</text><text x="150" y="172" font-size="11" fill="#475569" text-anchor="middle" font-family="Cairo">مخطط توضيحي من تقرير نجم، وليس صورة</text></svg>`;
+function accidentCard(c, editable) {
+  const a = c.accident; if (!a) return "";
+  const photos = attList(c).filter((x) => x.type === "photo");
+  const maps = a.lat && a.lng ? `https://www.google.com/maps?q=${a.lat},${a.lng}` : "";
+  return `<div class="card" style="margin-top:12px"><h2>الحادث: الموقع والصور</h2>
+    <div class="loc"><div class="pin">⌖</div><div style="flex:1"><b>${esc(a.city)} · ${esc(a.place)}</b><br><span style="font-size:13px;color:var(--muted)">${esc(a.date)} · الساعة <span class="ltr">${esc(a.time)}</span> · تقرير نجم <span class="ltr">${esc(a.najm)}</span> · ${esc(a.fault)}</span>
+      ${a.lat ? `<br><span style="font-size:12.5px;color:var(--faint)">الإحداثيات: <span class="ltr">${a.lat}, ${a.lng}</span></span>` : ""}</div>
+      ${maps ? `<a class="btn ghost" href="${maps}" target="_blank" rel="noopener">فتح في الخرائط</a>` : ""}</div>
+    ${editable ? `<details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700;color:var(--brand);font-size:13.5px">تعديل موقع الحادث</summary>
+      <div class="mini" style="margin-top:8px"><input id="locPlace" value="${esc(a.place)}" style="grid-column:1/-1"><input id="locLat" value="${a.lat || ""}" placeholder="خط العرض" class="ltr" style="display:block"><input id="locLng" value="${a.lng || ""}" placeholder="خط الطول" class="ltr" style="display:block"></div>
+      <div class="attrow"><button class="btn ghost" id="locGeo">استخدم موقعي الحالي</button><button class="btn ghost" id="locSave">حفظ الموقع</button></div></details>` : ""}
+    <div class="sec-title">صور الحادث ${photos.length ? `<span class="chip">${photos.length}</span>` : ""}</div>
+    <div class="gal">${a.sketch ? `<figure>${SKETCH}<figcaption>مخطط الحادث (توضيحي)</figcaption></figure>` : ""}${photos.map((x) => `<figure>${x.data ? `<img src="${x.data}" alt="${esc(x.name)}">` : ""}<figcaption>${esc(x.name)} · ${esc(x.date)}</figcaption></figure>`).join("")}</div>
+    ${editable ? `<div class="attrow"><label class="btn ghost" style="cursor:pointer;margin:0">+ أضف صور الحادث<input type="file" id="photoIn" accept="image/*" multiple hidden></label></div>` : ""}
+    <p class="disc">الصور والموقع تُرفق بخطاب الاعتراض ومذكرة الاستئناف. في نسخة العرض تُحفظ مصغّرة في متصفحك فقط.</p></div>`;
+}
+
+// ================= ملخص السجل الطبي لـ ChatGPT Health =================
+function healthExport(c) {
+  const m = PROF.medical, pol = PROF.policies.health;
+  const L = ["ملخص سجلي الصحي (أعددته عبر سَنَد لأطرحه على ChatGPT Health)", "", `العمر: ${PROF.age} · الوثيقة: ${pol.type} · بدء الوثيقة: ${pol.start}`, "", "الحالات:"];
+  m.conditions.forEach((x) => L.push(`- ${x.name} منذ ${x.since}`));
+  L.push("", "الأدوية:"); m.medications.forEach((x) => L.push(`- ${x.name} · ${x.dose} · منذ ${x.since}`));
+  L.push("", "التحاليل:"); m.labs.forEach((x) => L.push(`- ${x.name}: ${x.value} (${x.flag}) بتاريخ ${x.date}`));
+  L.push("", "الزيارات:"); m.history.forEach((x) => L.push(`- ${x.d}: ${x.k} · ${x.t}`));
+  if (c) L.push("", `سبب رفض شركة التأمين للمطالبة ${c.claimNo}: ${c.reason}`);
+  L.push("", "أسئلتي:", "1. هل تدل التحاليل والزيارات قبل تاريخ بدء الوثيقة على وجود هذه الحالة قبل التأمين؟", "2. هل تتفق الأعراض والتحاليل في الزيارة الطارئة مع وصفها حالة طارئة؟", "3. ما التقارير الطبية التي أطلبها من طبيبي لتوثيق ذلك؟", "", "ملاحظة: هذا الملخص للفهم والاستعداد، والمعتمد أمام الشركة واللجان هو التقرير الطبي الصادر من الجهة المعالِجة.");
+  return L.join("\n");
+}
+function gptCard(c) {
+  return `<div class="gpt" style="margin-top:12px"><h2 style="color:#115E59">افهم سجلك الصحي مع ChatGPT Health</h2>
+    <p style="font-size:13.5px;color:#134E4A">ChatGPT Health مساحة مخصصة للصحة داخل ChatGPT، تحلّل السجلات الطبية التي يربطها المستخدم بحسابه. يجهّز لك سَنَد ملخص سجلك وسبب الرفض وأسئلة محددة، وأنت من يرفعه بحسابك، فلا يرسل سَنَد بياناتك إلى أي جهة.</p>
+    <div class="attrow"><button class="btn ghost" data-gpt="dl" data-c="${c ? esc(c.id) : ""}">تنزيل الملخص</button><button class="btn ghost" data-gpt="copy" data-c="${c ? esc(c.id) : ""}">نسخ الملخص</button><a class="btn ghost" href="https://chatgpt.com/" target="_blank" rel="noopener">فتح ChatGPT</a></div>
+    <p class="disc">نتيجة ChatGPT Health تساعدك على الفهم وتحديد التقرير الذي تطلبه من طبيبك، ولا يُستشهد بها أمام الشركة أو اللجان. التوفر بحسب حسابك ومنطقتك.</p></div>`;
+}
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest && ev.target.closest("[data-gpt]"); if (!b) return;
+  const c = b.dataset.c ? caseState(b.dataset.c) : null; const txt = healthExport(c);
+  if (b.dataset.gpt === "dl") download("sanad-health-summary.txt", "﻿" + txt, "text/plain;charset=utf-8");
+  else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => { b.textContent = "✓ نُسخ"; }).catch(() => {});
+});
+
+// ================= سجلي =================
+function recordsHtml() {
+  const p = PROF, m = p.medical, a = p.accidents;
+  return `<div class="fade"><div class="toolbar"><h2 style="margin:0;flex:1;color:var(--brand)">سجلي</h2><span class="chip">بيانات تجريبية</span></div>
+  <div class="cols">
+    <div class="card"><h2>السجل الطبي</h2>
+      <div class="kv"><span>الاسم</span><b>${esc(p.name)}</b><span>الهوية</span><span style="color:var(--ink)"><span class="ltr">${esc(p.idMasked)}</span></span><span>العمر</span><span style="color:var(--ink)">${p.age}</span><span>الوثيقة الصحية</span><span style="color:var(--ink)">${esc(p.policies.health.type)} · ${esc(p.policies.health.insurer)}</span></div>
+      <div class="sec-title">الحالات والأدوية والتحاليل</div>
+      <div class="kv">${m.conditions.map((c) => `<span>حالة</span><span style="color:var(--ink)">${esc(c.name)} · منذ ${esc(c.since)}</span>`).join("")}${m.medications.map((x) => `<span>دواء</span><span style="color:var(--ink)">${esc(x.name)} · ${esc(x.dose)}</span>`).join("")}${m.labs.map((l) => `<span>تحليل</span><span style="color:var(--ink)">${esc(l.name)}: ${esc(l.value)} (${esc(l.flag)}) · ${esc(l.date)}</span>`).join("")}</div>
+      <div class="sec-title">الزيارات</div><ul class="tl">${m.history.map((h) => `<li><em>${esc(h.d)}</em><b>${esc(h.k)}:</b> ${esc(h.t)}</li>`).join("")}</ul>
+      ${gptCard(null)}</div>
+    <div class="card"><h2>سجل الحوادث</h2>
+      <div class="kv"><span>المركبة</span><span style="color:var(--ink)">${esc(a.vehicle)}</span></div>
+      <ul class="tl" style="margin-top:10px">${a.history.map((h) => `<li><em>${esc(h.d)}</em><b>${esc(h.k)}:</b> ${esc(h.t)}</li>`).join("")}</ul>
+      <p class="disc">يُعرض السجل بموافقتك عبر نفاذ. ولا يُشارك مع أي جهة إلا ما ترفقه أنت بخطاب الاعتراض.</p></div>
+  </div></div>`;
+}
+function renderRecords() { $("#recBox").innerHTML = recordsHtml(); }
+
+// ================= ما موقفي؟ =================
+const BEN = [
+  { r: "R01", t: "لم أقدّم تقرير الحادث أو تأخرت في الإبلاغ", q: "رفض المطالبة لتأخر الإبلاغ عن الحادث أو عدم تقديم تقرير نجم" },
+  { r: "R02", t: "قالوا: المستندات لا تثبت الضرر", q: "رفض لأن الفواتير والمستندات لا تثبت الضرر أو صلته بالحادث" },
+  { r: "R03", t: "شكّوا في صحة الحادث", q: "رفض للاشتباه في صحة الحادث أو احتيال" },
+  { r: "R04", t: "اعترضوا على نسبة الخطأ", q: "رفض أو تخفيض لعدم القناعة بنسبة الإدانة في تقرير الحادث" },
+  { r: "R05", t: "خفّضوا مبلغ التعويض", q: "تخفيض التعويض لأن التقدير مبالغ فيه بحسب معاين الشركة" },
+  { r: "", t: "سبب آخر (أكتبه)", q: "" },
+];
+const BEN_H = [
+  { r: "H01", t: "قالوا: حالتي سابقة أو لم أفصح عنها", q: "رفض لأن الحالة سابقة للتأمين أو مزمنة ولم يُفصح عنها" },
+  { r: "H02", t: "قالوا: العلاج خارج الشبكة", q: "رفض لأن العلاج تم خارج شبكة مقدمي الخدمة المعتمدين" },
+  { r: "H04", t: "قالوا: الخدمة مستثناة أو تجميلية", q: "رفض لأن الخدمة مستثناة أو تجميلية" },
+  { r: "H05", t: "قالوا: حالتي لم تكن طارئة", q: "رفض لأن الحالة ليست طارئة" },
+  { r: "H03", t: "قالوا: المصروفات غير مثبتة", q: "رفض لأن المصروفات الطبية غير مثبتة أو لم يدفعها المطالب" },
+  { r: "", t: "سبب آخر (أكتبه)", q: "" },
+];
+let benTrack = "health", benSel = null;
+const benList = () => benTrack === "health" ? BEN_H : BEN;
+function renderBen() { $("#benReasons").innerHTML = benList().map((b, i) => `<button data-i="${i}">${esc(b.t)}</button>`).join(""); document.querySelectorAll("#benTrack button").forEach((b) => b.classList.toggle("on", b.dataset.t === benTrack)); }
+$("#benTrack").onclick = (ev) => { const t = ev.target.dataset.t; if (!t) return; benTrack = t; benSel = null; renderBen(); };
+$("#benReasons").onclick = (ev) => { const i = ev.target.dataset.i; if (i == null) return; benSel = benList()[i]; document.querySelectorAll("#benReasons button").forEach((x, j) => x.classList.toggle("on", j == i)); if (benSel.q) runBen(); else $("#benText").focus(); };
+function runBen() {
+  const txt = $("#benText").value.trim();
+  const input = { facts: txt, reason: (benSel && benSel.q) || txt, forceReason: txt ? null : benSel && benSel.r, track: benTrack };
+  if (!input.reason) return;
+  const r = engine.check(input); const v = BV[r.verdict]();
+  $("#benOut").innerHTML = `<div class="fade">
+    <div class="verdict ${v.cls}"><div class="ic">${v.ic}</div><div><h3>${v.h}</h3><p>${v.p}</p></div></div>
+    <div class="cols">
+      <div class="card"><h2>المستندات التي تقوّي موقفك</h2><ul class="ev">${r.evidence.map((e) => `<li>${esc(e)}</li>`).join("")}</ul></div>
+      <div class="card"><h2>خطواتك التالية</h2><ol class="steps">
+        <li>اطلب من الشركة سبب الرفض مكتوباً ومسبّباً.</li>
+        <li>أضف المطالبة في «دعاواي»، وأرفق سجلك الطبي أو سجل الحوادث والمستندات، فيجهّز سَنَد خطاب الاعتراض.</li>
+        <li>إن لم تُحل المطالبة، قدّم شكوى إلى هيئة التأمين ثم دعوى أمام لجان الفصل عبر قنواتها الرسمية.</li>
+      </ol></div>
+    </div>
+    <div class="sec-title">ما قضت به اللجان في حالات مماثلة</div>
+    ${r.precedents.map(precCard).join("")}
+    <p class="disc">التصنيف: ${esc(r.reason.code)} ${esc(r.reason.name)}. اضغط رقم أي سابقة لقراءتها كاملة في المدونة. معلومات وليست استشارة قانونية.</p>
+  </div>`;
+}
+$("#benRun").onclick = runBen;
+
+// ================= السوابق القضائية =================
+let libFilter = "all";
+const precTrack = (p) => p.branch ? "motor" : "health";
+function citedIn() {
+  const m = new Map();
+  DEMO.cases.forEach((c) => { const r = checkCase(c); r.precedents.forEach((p) => { if (!m.has(p.code)) m.set(p.code, []); m.get(p.code).push(c.id); }); r.principles.forEach((p) => { if (!m.has(p.code)) m.set(p.code, []); m.get(p.code).push(c.id); }); });
+  return m;
+}
+const clip = (s, n) => { s = String(s || "").replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n) + " …" : s; };
+function renderLib() {
+  document.querySelectorAll("#libSeg button").forEach((b) => b.classList.toggle("on", b.dataset.f === libFilter));
+  const q = $("#libQ").value.trim(); const cited = citedIn();
+  const hit = (s) => !q || String(s).includes(q);
+  const precs = libFilter === "princ" ? [] : KB.precedents.filter((p) => (libFilter === "all" || precTrack(p) === libFilter) && hit([p.code, p.appeal_no, p.primary_no, p.topic, p.statement, p.summary].join(" ")))
+    .sort((a, b) => (precTrack(a) === "health" ? 0 : 1) - (precTrack(b) === "health" ? 0 : 1) || parseInt(a.code) - parseInt(b.code));
+  const princs = libFilter === "princ" || (libFilter === "all" && q) ? KB.principles.filter((p) => hit([p.code, p.topic, p.text, (p.decisions || []).join(" ")].join(" "))) : [];
+  const citeLine = (c) => cited.has(c) ? `<div class="cited">استُشهد بها في: ${cited.get(c).map((id) => `<a href="#" data-case="${esc(id)}" style="color:#0E7490;font-weight:800">${esc(id)}</a>`).join("، ")}</div>` : "";
+  $("#libList").innerHTML = `<p class="disc" style="margin:0 0 10px">${precs.length} سابقة${princs.length ? " · " + princs.length + " مبدأ" : ""} · النصوص منقولة من مدونتي الأمانة العامة للجان الفصل (أبريل 2026).</p>` +
+    precs.map((p) => `<div class="lib-card" id="${refId(p.code)}"><div class="hd"><b>السابقة <span class="code">${esc(p.code)}</span></b><span class="chip">${precTrack(p) === "health" ? "طبية" : "مركبات"}</span><span class="chip">القرار الاستئنافي <span class="ltr">${esc(p.appeal_no || "—")}</span></span>${p.primary_no ? `<span class="chip">الابتدائي <span class="ltr">${esc(p.primary_no)}</span></span>` : ""}<span class="meta" style="font-size:12px;color:var(--faint)">ص ${(p.pages || []).join("–")}${p.topic ? " · " + esc(p.topic) : ""}</span></div>
+      <div class="quote">${esc(p.statement)}</div>${citeLine(p.code)}
+      <details><summary>الوقائع وما قضت به اللجنة</summary><p style="margin-top:6px">${esc(clip(p.summary, 1400))}</p>${p.appeal_text ? `<p style="margin-top:6px"><b>منطوق الاستئناف:</b> ${esc(clip(p.appeal_text, 700))}</p>` : ""}</details></div>`).join("") +
+    (princs.length ? `<div class="sec-title">المبادئ</div>` + princs.map((p) => `<div class="lib-card" id="${refId(p.code)}"><div class="hd"><b>المبدأ <span class="code">${esc(p.code)}</span></b><span class="chip">${esc(p.chapter)}</span><span class="meta" style="font-size:12px;color:var(--faint)">ص ${p.page} · ${esc(p.topic || "")}</span></div><div class="quote">${esc(p.text)}</div>${(p.decisions || []).length ? `<div class="meta" style="font-size:12px;color:var(--faint);margin-top:4px">القرارات: <span class="ltr">${(p.decisions || []).map(esc).join(" · ")}</span></div>` : ""}${citeLine(p.code)}</div>`).join("") : "");
+}
+$("#libSeg").onclick = (ev) => { const f = ev.target.dataset.f; if (!f) return; libFilter = f; renderLib(); };
+$("#libQ").oninput = () => renderLib();
+$("#libList").addEventListener("click", (ev) => { const a = ev.target.closest("[data-case]"); if (!a) return; ev.preventDefault(); ev.stopPropagation(); RETURN = null; $("#retbar").classList.remove("on"); go("cases"); openCase(a.dataset.case, "analysis"); }, true);
+
+// ================= الطباعة والتنزيل =================
+function printLetter(title, text) {
+  const g = engine.verify(text);
+  if (!g.ok) { alertBox("لا يُطبع النص: فيه استشهاد لا يطابق المدونة."); return; }
+  const d = new Date().toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", { year: "numeric", month: "long", day: "numeric" });
+  $("#printArea").innerHTML = `<div class="lh"><b>${esc(title)}</b><span>${d}</span></div><pre>${esc(text)}</pre>
+    <div class="ft">أعدّه سَنَد وتحقق آلياً من ${g.findings.length} استشهاداً مقابل مدونة المبادئ ومدونة السوابق القضائية (الأمانة العامة للجان الفصل، أبريل 2026). ليس استشارة قانونية.</div>`;
+  window.print();
+}
+function alertBox(msg) { const t = $("#aGate") || $("#oGate"); if (!t) return; const b = document.createElement("div"); b.className = "banner bad"; b.textContent = msg; t.prepend(b); }
+function download(name, text, type) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: type || "text/plain;charset=utf-8" })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
+
+// ================= الدخول (محاكاة نفاذ) =================
+function lgStep(n) { ["lg1", "lg2", "lg3"].forEach((x, i) => $("#" + x).classList.toggle("on", i + 1 === n)); }
+$("#lgNafath").onclick = () => lgStep(2);
+$("#lgNext").onclick = () => { $("#lgCode").textContent = String(10 + Math.floor(Math.random() * 89)); lgStep(3); };
+$("#lgOk").onclick = () => login();
+function login() {
+  $("#user").innerHTML = `<span><b>${esc(ME.name)}</b> · ${esc(ME.title)}</span><button id="logout">خروج</button>`;
+  $("#logout").onclick = () => { $("#login").classList.remove("hide"); lgStep(1); };
+  setNav(); $("#login").classList.add("hide"); go("cases"); renderCases();
+}
+
+// ================= دعاواي =================
+const STC = { "بانتظار رد الشركة": "w", "أُرسل الاعتراض": "d", "صدر قرار ابتدائي": "a", "طلب استئناف جاهز": "c", "صُرف التعويض": "p" };
+let caseFilter = "all", openCaseId = null;
+function renderCases() {
+  openCaseId = null;
+  $("#caseView").style.display = "none"; $("#casesList").style.display = "block";
+  const all = DEMO.cases.map((c) => caseState(c.id));
+  const list = all.filter((c) => caseFilter === "all" || c.track === caseFilter).map((c) => ({ c, r: checkCase(c) }));
+  const paid = all.filter((c) => c.paid).reduce((s, c) => s + c.paid.amount, 0);
+  const open = all.filter((c) => !c.paid);
+  $("#casesList").innerHTML = `<div class="fade">
+    <div class="toolbar"><h2 style="margin:0;flex:1;color:var(--brand)">دعاواي</h2>
+      <div class="seg" id="caseSeg"><button data-f="all">الكل</button><button data-f="health">الطبية</button><button data-f="motor">المركبات</button></div></div>
+    <div class="kpis">
+      <div class="kpi"><div class="big">${open.length}</div><span>مطالبة قائمة</span></div>
+      <div class="kpi"><div class="big" style="color:var(--brand2)">${all.map(checkCase).filter((r) => r.verdict === "W").length}</div><span>قضاء اللجان فيها لصالحك</span></div>
+      <div class="kpi"><div class="big">${fmt(paid)}</div><span>ريال صُرفت لك عبر سَنَد</span></div>
+      <div class="kpi"><div class="big">0</div><span>ريال رسوم مقدّمة · نسبتنا ${Math.round(RATE * 100)}% بعد الصرف فقط</span></div>
+    </div>
+    <div class="card"><table class="tbl list"><tr><th>رقم الدعوى</th><th>الشركة</th><th>النوع</th><th>سبب الرفض</th><th>موقفك</th><th>المبلغ (ريال)</th><th>صافي لك بعد ${Math.round(RATE * 100)}%</th><th>الحالة</th><th></th></tr>
+    ${list.map(({ c, r }) => { const base = c.paid ? c.paid.amount : c.amount; return `<tr><td class="c" style="white-space:nowrap"><b class="ltr">${esc(c.id)}</b><br><span style="font-size:12px;color:var(--faint)">${esc(c.opened)}</span></td><td>${esc(policyOf(c).insurer)}</td><td class="c">${trackName(c.track)}</td><td>${esc(r.reason.name)}</td><td class="c"><span class="chip ${r.verdict === "W" ? "S" : r.verdict === "S" ? "W" : "C"}">${CL[r.verdict]}</span></td><td class="c">${fmt(c.amount)}</td><td class="c">${fmt(Math.round(base * (1 - RATE)))}${c.paid ? "" : '<br><span style="font-size:11.5px;color:var(--faint)">إن صُرف كاملاً</span>'}</td><td class="c"><span class="st ${STC[c.status] || ""}">${esc(c.status)}</span></td><td class="c"><button class="btn ghost" data-open="${esc(c.id)}">فتح</button></td></tr>`; }).join("")}</table>
+    <p class="disc">البيانات تجريبية مصطنعة لنسخة العرض.</p></div></div>`;
+  document.querySelectorAll("#caseSeg button").forEach((b) => b.classList.toggle("on", b.dataset.f === caseFilter));
+  $("#caseSeg").onclick = (ev) => { const f = ev.target.dataset.f; if (!f) return; caseFilter = f; renderCases(); };
+  $("#casesList").onclick = (ev) => { const id = ev.target.dataset.open; if (id) { caseTab = "file"; openCase(id); } };
+}
+
+// ================= الخطابات =================
+const qt = (s, n) => { const w = s.split(" "); return w.length > n ? w.slice(0, n).join(" ") + " …" : s; };
+const plainFacts = (H) => H.map((h) => h.replace(/«|»/g, '"'));
+function objectionDraft(c, r) {
+  const pol = policyOf(c); const forMe = r.precedents.filter((p) => p.effect === "W"); const cond = r.precedents.filter((p) => p.effect === "C");
+  const reduce = c.offered ? `، والفرق المطالب به ${fmt(c.amount - c.offered)} ريال بعد عرض الشركة ${fmt(c.offered)} ريال` : "";
+  const L = [`السادة/ ${pol.insurer} المحترمين`, `الموضوع: اعتراض على قرار ${c.offered ? "تخفيض" : "رفض"} المطالبة رقم ${c.claimNo}`, "",
+    `أنا ${ME.name}، رقم الهوية ${PROF.idMasked}، صاحب المطالبة رقم ${c.claimNo} على الوثيقة ${pol.no} بمبلغ ${fmt(c.amount)} ريال${reduce}. أعترض على قرار الشركة: ${c.reason}`, ""];
+  const F = plainFacts(recordFacts(c, r));
+  if (F.length) { L.push("أولاً: الوقائع الثابتة في سجلي:"); F.forEach((f) => L.push("- " + f)); L.push(""); }
+  const use = forMe.length ? forMe : cond;
+  if (use.length) {
+    L.push(`${F.length ? "ثانياً" : "أولاً"}: ما استقر عليه قضاء لجان الفصل في وقائع مماثلة:`);
+    use.forEach((p, i) => L.push(`${i + 1}. السابقة (${p.code})، القرار الاستئنافي رقم ${p.appeal_no}، ص ${p.page}: «${qt(p.statement, 26)}»`));
+    const pr = r.principles[0]; if (pr) L.push(`ويؤيد ذلك المبدأ (${pr.code}) من مدونة المبادئ، ص ${pr.page}.`);
+    L.push("");
+  }
+  L.push("الطلب: إعادة النظر في القرار وصرف " + (c.offered ? `كامل التقدير المعتمد (${fmt(c.amount)} ريال)` : `كامل المبلغ (${fmt(c.amount)} ريال)`) + " خلال المدة النظامية، وفي حال عدم الاستجابة سأتقدم بشكوى إلى هيئة التأمين ثم بدعوى أمام لجان الفصل في المنازعات التأمينية.");
+  const A = attNames(c); if (A.length) { L.push("", "المرفقات:"); A.forEach((a) => L.push("- " + a)); }
+  L.push("", `مقدّمه: ${ME.name} · ${today()}`);
+  return L.join("\n");
+}
+function appealDraft(c, r) {
+  const forMe = r.precedents.filter((p) => p.effect === "W");
+  const L = [`طلب استئناف مقدم من ${ME.name} في الدعوى ${c.id} (المطالبة ${c.claimNo}) ضد ${policyOf(c).insurer}.`];
+  if (c.decision) L.push(`القرار المستأنف: ${c.decision}`);
+  if (!forMe.length) {
+    L.push("تنبيه: قضاء اللجان في وقائع مماثلة يعضد قرار الشركة، والاستئناف ضعيف ما لم تُقدَّم المستندات التالية:"); r.evidence.forEach((e) => L.push("- " + e));
+    return L.join("\n");
+  }
+  const F = plainFacts(recordFacts(c, r)); if (F.length) { L.push("الوقائع الثابتة في السجل:"); F.forEach((f) => L.push("- " + f)); }
+  L.push("أسباب الاستئناف:");
+  forMe.forEach((p, i) => L.push(`${i + 1}. استقر قضاء اللجان في السابقة (${p.code})، القرار الاستئنافي رقم ${p.appeal_no}، ص ${p.page}، على أن: «${qt(p.statement, 26)}»`));
+  const pr = r.principles[0]; if (pr) L.push(`ويؤيد ذلك المبدأ (${pr.code}) من مدونة المبادئ، ص ${pr.page}.`);
+  const A = attNames(c); L.push("المرفقات:"); (A.length ? A : r.evidence).forEach((a) => L.push("- " + a));
+  L.push("يُقدَّم هذا الطلب عبر القنوات الرسمية للأمانة العامة للجان الفصل.");
+  return L.join("\n");
+}
+function refsUsed(text) {
+  const g = engine.verify(text); const seen = new Set(); const out = [];
+  g.findings.filter((f) => f.ok && f.type !== "اقتباس").forEach((f) => { const c = f.type === "رمز" ? f.value : f.source; if (c && !seen.has(c)) { seen.add(c); out.push(c); } });
+  return out.length ? `<div class="sec-title">المراجع في هذا الخطاب <span style="font-weight:600;color:var(--faint);font-size:12.5px">(اضغط للانتقال إلى نص السابقة أو المبدأ)</span></div><div class="attrow">${out.map((c) => `<span class="chip">${PREC.has(c) ? "السابقة" : "المبدأ"} ${ref(c)}</span>`).join("")}</div>` : "";
+}
+
+// ================= المستندات والمرفقات =================
+const companyBurden = (e) => /العبء على الشركة|وحده لا يغلب|لدى الشركة/.test(e);
+function docsHtml(c, r) {
+  const docs = c.docs || {};
+  const need = r.evidence.map((e, i) => ({ e, i, d: docs[i], burden: companyBurden(e) }));
+  const att = attList(c).filter((x) => x.type !== "photo");
+  const rec = c.track === "health" ? "medical" : "accident";
+  const hasRec = att.some((x) => x.type === rec && x.fromRecord);
+  return `<div class="card"><h2>عندي دليل يغيّر القرار</h2>
+    <div class="hint">هذه النقاط هي ما يحتاج إثباته في سبب الرفض كما يظهر من قضاء اللجان. أرفق المستند تحت النقطة التي يثبتها، فيُذكر في خطاب الاعتراض مربوطاً بها.</div>
+    <ul class="doclist">${need.map((x) => `<li><div class="dx"><b>${esc(x.e)}</b>${x.d ? `<small class="ok">✓ مُرفق: <bdi>${esc(x.d.name)}</bdi> · <bdi>${esc(x.d.date)}</bdi></small>` : x.burden ? "<small>إثبات هذه النقطة على الشركة، لا عليك.</small>" : "<small>لم يُرفق بعد</small>"}</div>${x.burden ? '<span class="burden">على الشركة</span>' : `<label class="btn ghost" style="cursor:pointer">${x.d ? "استبدال" : "أرفق مستنداً"}<input type="file" class="docIn" data-i="${x.i}" hidden></label>`}</li>`).join("")}</ul></div>
+  <div class="card" style="margin-top:12px"><h2>مرفقات تعضّد ردّك</h2>
+    <p style="font-size:13.5px;color:var(--muted)">أرفق ${c.track === "health" ? "السجل الطبي والتقارير الطبية" : "سجل الحوادث وتقرير نجم وصور الحادث"}. يستخرج سَنَد منها الوقائع التي تؤيد موقفك، ويضعها في خطاب الاعتراض ومذكرة الاستئناف مع قائمة المرفقات.</p>
+    <div class="attrow">
+      ${hasRec ? "" : `<button class="btn ghost" id="attRec">+ أرفق ${ATT_T[rec]} من ملفي في سَنَد</button>`}
+      <select id="attType" style="width:auto">${(c.track === "health" ? ["medical", "report", "other"] : ["accident", "najm", "photo", "other"]).map((t) => `<option value="${t}">${ATT_T[t]}</option>`).join("")}</select>
+      <label class="btn ghost" style="cursor:pointer;margin:0">+ رفع ملف<input type="file" id="attIn" multiple hidden></label>
+    </div>
+    ${att.length ? `<ul class="doclist">${att.map((x, i) => `<li><div class="dx"><b>${esc(ATT_T[x.type])}: <bdi>${esc(x.name)}</bdi></b><small>${esc(x.date)}${x.fromRecord ? " · من ملفك في سَنَد" : ""}</small></div><button class="btn ghost" data-rm="${esc(x.id)}">إزالة</button></li>`).join("")}</ul>` : '<p class="disc">لا مرفقات بعد.</p>'}
+    ${c.track === "motor" ? '<p class="disc">صور الحادث وموقعه في تبويب «الملف».</p>' : ""}
+    <p class="disc">سَنَد يربط المستند بالنقطة التي يغطيها، ولا يحكم على صحته. في نسخة العرض يُحفظ اسم الملف فقط في متصفحك، ولا يُرفع إلى أي خادم.</p></div>`;
+}
+function addAtt(id, items) { const c = caseState(id); const att = (c.att || []).concat(items.map((x) => ({ id: "a" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), date: today(), ...x }))); caseUpdate(id, { att }); }
+
+// ================= الأتعاب =================
+function feeHtml(c) {
+  const pct = Math.round(RATE * 100);
+  if (c.paid) {
+    const fee = Math.round(c.paid.amount * RATE);
+    return `<div class="card"><h2>الأتعاب: مستحقة بعد الصرف</h2>
+      <div class="fee"><div><span>صُرف لك بتاريخ ${esc(c.paid.date)}</span><b>${fmt(c.paid.amount)}</b></div><div><span>نسبة سَنَد ${pct}%</span><b>${fmt(fee)}</b></div><div><span>صافي لك</span><b>${fmt(c.paid.amount - fee)}</b></div></div>
+      <div class="banner ${c.feePaid ? "ok" : "warn"}">${c.feePaid ? "تم سداد أتعاب سَنَد. شكراً لك." : `أتعاب سَنَد ${fmt(fee)} ريال مستحقة الآن، لأن التعويض صُرف لك.`}</div>
+      ${c.feePaid ? "" : '<div style="margin-top:10px"><button class="btn ghost" id="feePay">تأكيد السداد (محاكاة)</button></div>'}
+      <p class="disc">لا رسوم مقدّمة. النسبة تُحسب على ما صُرف لك فعلاً، لا على المبلغ المطالب به.</p></div>`;
+  }
+  const exp = c.amount, fee = Math.round(exp * RATE);
+  return `<div class="card"><h2>الأتعاب: لا تدفع شيئاً الآن</h2>
+    <p style="font-size:14px">نسبة سَنَد ${pct}% من المبلغ الذي يُصرف لك فعلاً، وتُستحق بعد صرفه فقط. إن لم يُصرف لك شيء فلا تدفع شيئاً.</p>
+    <div class="fee"><div><span>إن صُرف لك كامل المبلغ</span><b>${fmt(exp)}</b></div><div><span>نسبة سَنَد ${pct}%</span><b>${fmt(fee)}</b></div><div><span>صافي لك</span><b>${fmt(exp - fee)}</b></div></div>
+    ${c.offered ? `<div class="hint">عرض الشركة الحالي ${fmt(c.offered)} ريال. المبلغ النهائي يحدده ما يُصرف لك، وتُحسب النسبة عليه.</div>` : ""}
+    <div class="sec-title">صُرف لي التعويض</div>
+    <div class="mini"><input id="payAmt" inputmode="numeric" placeholder="المبلغ المصروف (ريال)" class="ltr" style="display:block"><input id="payDate" value="${today()}" class="ltr" style="display:block"></div>
+    <div style="margin-top:8px"><button class="btn ghost" id="paySave">تسجيل الصرف</button></div>
+    <p class="disc">تسجيل الصرف ينقل الدعوى إلى «صُرف التعويض» ويحسب الأتعاب المستحقة. في نسخة العرض لا يتم أي دفع فعلي.</p></div>`;
+}
+
+// ================= صفحة الدعوى =================
+let caseTab = "file";
+function openCase(id, tab) {
+  if (tab) caseTab = tab; openCaseId = id;
+  const c = caseState(id); const r = checkCase(c); const v = BV[r.verdict](); const pol = policyOf(c);
+  $("#casesList").style.display = "none"; const box = $("#caseView"); box.style.display = "block";
+  const nAtt = attList(c).length + Object.keys(c.docs || {}).length;
+  const tabs = [["file", "الملف"], ["analysis", "تحليل سَنَد"], ["docs", nAtt ? `المرفقات (${nAtt})` : "المرفقات"], ["objection", "خطاب الاعتراض"], ["appeal", "الاستئناف"], ["fee", "الأتعاب"]];
+  const F = recordFacts(c, r);
+  let body = "";
+  if (caseTab === "file") {
+    const recs = c.track === "health" ? PROF.medical.history : PROF.accidents.history;
+    body = `<div class="cols"><div class="card"><h2>المطالبة وسبب الرفض</h2><p>${esc(c.facts)}</p>
+        <div class="hint" style="margin-top:8px;background:var(--amberbg);border-color:#FDE68A;color:#78350F"><b>سبب الرفض:</b> ${esc(c.reason)}</div>
+        ${c.decision ? `<div class="hint" style="background:#F5F3FF;border-color:#DDD6FE;color:#5B21B6"><b>القرار الابتدائي:</b> ${esc(c.decision)}</div>` : ""}</div>
+      <div class="card"><h2>الوثيقة</h2><div class="kv"><span>الشركة</span><span style="color:var(--ink)">${esc(pol.insurer)}</span><span>الوثيقة</span><span style="color:var(--ink)">${esc(pol.type)}</span><span>الرقم</span><span style="color:var(--ink)">${esc(pol.no)}</span><span>السريان</span><span style="color:var(--ink)">${esc(pol.period)}</span><span>الحد</span><span style="color:var(--ink)">${esc(pol.limit)}</span>${pol.network ? `<span>الشبكة</span><span style="color:var(--ink)">${esc(pol.network)}</span>` : ""}</div>
+        <ul class="ev info" style="margin-top:6px">${pol.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></div></div>
+      ${accidentCard(c, true)}
+      <div class="card" style="margin-top:12px"><h2>${c.track === "health" ? "من سجلك الطبي" : "من سجل حوادثك"}</h2><ul class="tl">${recs.map((h) => `<li><em>${esc(h.d)}</em><b>${esc(h.k)}:</b> ${esc(h.t)}</li>`).join("")}</ul></div>
+      ${c.track === "health" ? gptCard(c) : ""}`;
+  }
+  if (caseTab === "analysis") body = (F.length ? `<div class="sec-title" style="margin-top:0">وقائع من سجلك تعضّد موقفك</div>${F.map((h) => `<div class="hint">${linkify(esc(h))}</div>`).join("")}` : "") +
+    `<div class="verdict ${v.cls}"><div class="ic">${v.ic}</div><div><h3>${v.h}</h3><p>${v.p}</p></div></div>
+    <div class="reason"><span class="chip">سبب الرفض المصنَّف</span><b>${esc(r.reason.code)} · ${esc(r.reason.name)}</b></div>
+    <div class="cols"><div><div class="sec-title">السوابق الأقرب <span style="font-weight:600;color:var(--faint);font-size:12.5px">(اضغط الرقم لقراءتها في المدونة)</span></div>${r.precedents.map(precCard).join("")}</div>
+    <div><div class="sec-title">المبادئ المرتبطة</div>${r.principles.map(princCard).join("") || '<p class="disc">لا يوجد مبدأ مربوط مباشرة.</p>'}
+    <div class="sec-title">الأدلة التي اشترطتها اللجان</div><div class="card" style="padding:6px 14px"><ul class="ev">${r.evidence.map((e, i) => `<li>${esc(e)}${(c.docs || {})[i] ? ' <b style="color:var(--brand)">· أرفقته</b>' : ""}</li>`).join("")}</ul></div></div></div>`;
+  if (caseTab === "docs") body = docsHtml(c, r);
+  if (caseTab === "objection") {
+    const txt = c.objection || objectionDraft(c, r);
+    body = `<div class="card"><h2>خطاب الاعتراض إلى ${esc(pol.insurer)}</h2>
+      ${r.verdict === "S" ? '<div class="banner bad" style="margin-bottom:8px">صراحة: قضاء اللجان في وقائع مماثلة يعضد قرار الشركة. الاعتراض ضعيف ما لم ترفق المستندات المطلوبة.</div>' : ""}
+      <textarea class="draft" id="oDraft">${esc(txt)}</textarea>
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn ghost" id="oVerify">تحقق</button><button class="btn ghost" id="oRegen">إعادة التوليد بالمرفقات الحالية</button><button class="btn ghost" id="oSave">اعتماد الخطاب</button><button class="btn ghost" id="oPrint">طباعة / PDF</button></div>
+      <div id="refBox">${refsUsed(txt)}</div><div id="oGate">${gateHtml(engine.verify(txt))}</div>
+      <p class="disc">أنت من يرسل الخطاب إلى الشركة عبر قنواتها الرسمية. سَنَد يُعِدّه ويتحقق من استشهاداته، وليس استشارة قانونية.</p></div>`;
+  }
+  if (caseTab === "appeal") {
+    const txt = c.appeal || appealDraft(c, r);
+    body = `<div class="card"><h2>طلب الاستئناف</h2>
+      ${c.status !== "صدر قرار ابتدائي" && c.status !== "طلب استئناف جاهز" ? '<div class="hint">لم يصدر في الدعوى قرار ابتدائي بعد. المسودة هنا للاستعداد فقط.</div>' : ""}
+      <textarea class="draft" id="cAppeal">${esc(txt)}</textarea>
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn ghost" id="aVerify">تحقق</button><button class="btn ghost" id="aRegen">إعادة التوليد بالمرفقات الحالية</button><button class="btn ghost" id="aSave">اعتماد الطلب</button><button class="btn ghost" id="aPrint">طباعة / PDF</button></div>
+      <div id="aRefs">${refsUsed(txt)}</div><div id="aGate">${gateHtml(engine.verify(txt))}</div>
+      <p class="disc">سَنَد يُعِدّ الطلب ويتحقق من استشهاداته، والتقديم تقوم به أنت عبر القنوات الرسمية للأمانة العامة للجان الفصل.</p></div>`;
+  }
+  if (caseTab === "fee") body = feeHtml(c);
+  box.innerHTML = `<div class="fade"><button class="back" id="cBack">→ دعاواي</button>
+    <div class="toolbar"><h2 style="margin:0;flex:1;color:var(--brand)">الدعوى <span class="ltr">${esc(c.id)}</span> · ${esc(pol.insurer)}</h2><span class="chip">${trackName(c.track)}</span><span class="chip">${fmt(c.amount)} ريال</span><span class="chip ${r.verdict === "W" ? "S" : r.verdict === "S" ? "W" : "C"}">${CL[r.verdict]}</span><span class="st ${STC[c.status] || ""}">${esc(c.status)}</span></div>
+    <div class="tabs" id="cTabs">${tabs.map(([k, t]) => `<button data-k="${k}" class="${k === caseTab ? "on" : ""}">${t}</button>`).join("")}</div>${body}</div>`;
+  const re = (t) => openCase(id, t);
+  $("#cBack").onclick = () => { caseTab = "file"; renderCases(); };
+  $("#cTabs").onclick = (ev) => { const k = ev.target.dataset.k; if (k) re(k); };
+  const on = (s, f) => { const el = $(s); if (el) el.onclick = f; };
+  // الملف: الموقع والصور
+  on("#locGeo", () => { if (!navigator.geolocation) return; navigator.geolocation.getCurrentPosition((p) => { $("#locLat").value = p.coords.latitude.toFixed(5); $("#locLng").value = p.coords.longitude.toFixed(5); }, () => {}); });
+  on("#locSave", () => { const lat = parseFloat($("#locLat").value), lng = parseFloat($("#locLng").value); caseUpdate(id, { accident: { place: $("#locPlace").value.trim() || c.accident.place, lat: isFinite(lat) ? lat : c.accident.lat, lng: isFinite(lng) ? lng : c.accident.lng } }); re("file"); });
+  if ($("#photoIn")) $("#photoIn").onchange = async (ev) => { const fs = [...ev.target.files]; const items = []; for (const f of fs) items.push({ type: "photo", name: f.name, data: await shrinkImage(f) }); addAtt(id, items); re("file"); };
+  // المرفقات
+  document.querySelectorAll(".docIn").forEach((inp) => inp.onchange = () => { const f = inp.files && inp.files[0]; if (!f) return; const docs = { ...(c.docs || {}) }; docs[inp.dataset.i] = { name: f.name, date: today(), point: r.evidence[inp.dataset.i] }; caseUpdate(id, { docs, objection: null, appeal: null }); re("docs"); });
+  on("#attRec", () => { const t = c.track === "health" ? "medical" : "accident"; addAtt(id, [{ type: t, name: c.track === "health" ? "ملخص السجل الطبي (الحالات والأدوية والتحاليل والزيارات)" : "سجل الحوادث وتقارير نجم والتقديرات", fromRecord: true }]); caseUpdate(id, { objection: null, appeal: null }); re("docs"); });
+  if ($("#attIn")) $("#attIn").onchange = async (ev) => { const t = $("#attType").value; const items = []; for (const f of [...ev.target.files]) items.push({ type: t, name: f.name, data: t === "photo" && /^image\//.test(f.type) ? await shrinkImage(f) : undefined }); addAtt(id, items); caseUpdate(id, { objection: null, appeal: null }); re("docs"); };
+  document.querySelectorAll("[data-rm]").forEach((b) => b.onclick = () => { caseUpdate(id, { att: (c.att || []).filter((x) => x.id !== b.dataset.rm), objection: null, appeal: null }); re("docs"); });
+  // خطاب الاعتراض
+  const refreshO = () => { const t = $("#oDraft").value; $("#oGate").innerHTML = gateHtml(engine.verify(t)); $("#refBox").innerHTML = refsUsed(t); };
+  on("#oVerify", refreshO);
+  on("#oRegen", () => { caseUpdate(id, { objection: null }); re("objection"); });
+  on("#oSave", () => { const g = engine.verify($("#oDraft").value); refreshO(); if (!g.ok) return; caseUpdate(id, { objection: $("#oDraft").value, status: c.status === "بانتظار رد الشركة" ? "أُرسل الاعتراض" : c.status }); re("objection"); });
+  on("#oPrint", () => printLetter("اعتراض على قرار المطالبة " + c.claimNo, $("#oDraft").value));
+  // الاستئناف
+  const refreshA = () => { const t = $("#cAppeal").value; $("#aGate").innerHTML = gateHtml(engine.verify(t)); $("#aRefs").innerHTML = refsUsed(t); };
+  on("#aVerify", refreshA);
+  on("#aRegen", () => { caseUpdate(id, { appeal: null }); re("appeal"); });
+  on("#aSave", () => { const g = engine.verify($("#cAppeal").value); refreshA(); if (!g.ok) return; caseUpdate(id, { appeal: $("#cAppeal").value, status: "طلب استئناف جاهز" }); re("appeal"); });
+  on("#aPrint", () => printLetter("طلب استئناف في الدعوى " + c.id, $("#cAppeal").value));
+  // الأتعاب
+  on("#paySave", () => { const a = parseFloat(String($("#payAmt").value).replace(/[^\d.]/g, "")); if (!(a > 0)) { $("#payAmt").focus(); return; } caseUpdate(id, { paid: { amount: Math.round(a), date: $("#payDate").value || today() }, status: "صُرف التعويض" }); re("fee"); });
+  on("#feePay", () => { caseUpdate(id, { feePaid: true }); re("fee"); });
+}
+
+// ================= عن سَنَد =================
+(function about() {
+  const rM = KB.reasons.filter((r) => (r.track || "motor") === "motor").length, rH = KB.reasons.filter((r) => r.track === "health").length;
+  $("#kpis").innerHTML = [["93", "مبدأً في المدونة"], ["231", "سابقة في المدونة"], [rH + " + " + rM, "سبب رفض: طبي + مركبات"], [String(KB.reasons.reduce((s, r) => s + r.precedents.length, 0)), "ربطاً بين سبب وسابقة بأثرها"]].map((k) => `<div class="kpi"><div class="big">${k[0]}</div><span>${k[1]}</span></div>`).join("");
+  if (EVAL) {
+    const h = EVAL.holdout, g = EVAL.health && EVAL.health.holdout;
+    $("#evalTbl").innerHTML = `<table class="tbl"><tr><th>المقياس</th><th>سَنَد</th><th>خط الأساس</th></tr>
+      <tr><td>المركبات (${h.n} حالة): السبب الصحيح ضمن أعلى 3</td><td><b>${h.reason_top3}/${h.n}</b></td><td>${h.baseline_prior_reason_top3}/${h.n}</td></tr>
+      <tr><td>المركبات: السبب الصحيح أولاً</td><td><b>${h.reason_top1}/${h.n}</b></td><td>${h.baseline_prior_reason_top1}/${h.n}</td></tr>
+      ${g ? `<tr><td>الطبية (${g.n} حالات، مؤشر أولي): السبب ضمن أعلى 3</td><td><b>${g.reason_top3}/${g.n}</b></td><td>${g.baseline_prior_reason_top3}/${g.n}</td></tr>` : ""}
+      ${EVAL.gate ? (() => { const q = EVAL.gate, f = (k) => `<b>${q[k][0]}/${q[k][1]}</b>`; return `<tr><th colspan="3">التحقق من الاستشهادات: اختبار آلي على قاعدة المعرفة كاملة</th></tr>
+      <tr><td>أرقام قرارات محرّفة حُجبت</td><td colspan="2">${f("decisions_fake_blocked")}</td></tr>
+      <tr><td>اقتباسات غُيّرت فيها كلمة واحدة حُجبت</td><td colspan="2">${f("quotes_altered_blocked")}</td></tr>
+      <tr><td>رموز سوابق مختلقة حُجبت</td><td colspan="2">${f("codes_fake_blocked")}</td></tr>
+      <tr><td>مراجع صحيحة قُبلت دون حجب خاطئ</td><td colspan="2"><b>${q.decisions_real_accepted[0] + q.codes_real_accepted[0] + q.quotes_exact_accepted[0]}/${q.decisions_real_accepted[1] + q.codes_real_accepted[1] + q.quotes_exact_accepted[1]}</b></td></tr>`; })() : ""}</table>`;
+    $("#evalNote").textContent = "اختبار على حالات من المدونة لم تُستخدم في بناء قاعدة المعرفة، والمدخل ملخص الحالة قبل قرار اللجنة. خط الأساس: أكثر أسباب الرفض تكراراً في المسار. نتيجة الطبية على عيّنة صغيرة، وتصنيفها بانتظار اعتماد خبير التأمين. تاريخ القياس: " + EVAL.date + ".";
+  }
+  const cnt = { S: 0, W: 0, C: 0 }; KB.reasons.forEach((r) => r.precedents.forEach((p) => cnt[p.effect]++));
+  $("#kbTbl").innerHTML = `<table class="tbl"><tr><th>السبب</th><th>النوع</th><th>سوابق</th><th>قائمة الأدلة</th></tr>${KB.reasons.slice().sort((a, b) => (a.track === "health" ? 0 : 1) - (b.track === "health" ? 0 : 1)).map((r) => `<tr><td>${esc(r.code)} ${esc(r.name)}</td><td>${r.track === "health" ? "طبية" : "مركبات"}</td><td>${r.precedents.length}</td><td>${r.mvp ? '<span class="chip ok">معتمد</span>' : '<span class="chip">بانتظار الخبير</span>'}</td></tr>`).join("")}</table>
+    <p class="disc">أثر السوابق: ${cnt.W} لصالح المطالِب · ${cnt.S} لصالح الشركة · ${cnt.C} بحسب المستندات. الربط بشري، يراجعه خبير التأمين.</p>`;
+})();
+renderBen();
+</script>
+</body>
+</html>

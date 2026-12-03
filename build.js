@@ -1,0 +1,26 @@
+// يبني ملفاً واحداً dist/index.html يعمل دون إنترنت: المحرك + قاعدة المعرفة + الخط + نتيجة القياس
+const fs = require("fs");
+const path = require("path");
+const r = (p) => fs.readFileSync(path.join(__dirname, p), "utf8");
+const fontDir = process.env.CAIRO_DIR || path.join(__dirname, "assets/fonts");
+let fonts = "";
+for (const w of [400, 600, 700, 800]) for (const sub of ["arabic", "latin"]) {
+  const f = path.join(fontDir, `cairo-${sub}-${w}-normal.woff2`);
+  if (!fs.existsSync(f)) continue;
+  fonts += `@font-face{font-family:Cairo;font-weight:${w};font-display:swap;src:url(data:font/woff2;base64,${fs.readFileSync(f).toString("base64")}) format("woff2");${sub === "arabic" ? "unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;" : ""}}\n`;
+}
+const kb = JSON.parse(r("data/kb.json"));
+const evalPath = path.join(__dirname, "eval/results.json");
+const ev = fs.existsSync(evalPath) ? JSON.parse(fs.readFileSync(evalPath, "utf8")) : null;
+if (ev) delete ev.holdout_rows;
+const gatePath = path.join(__dirname, "eval/gate_results.json");
+if (ev && fs.existsSync(gatePath)) ev.gate = JSON.parse(fs.readFileSync(gatePath, "utf8"));
+const html = r("src/app.html")
+  .replace("/*__FONTS__*/", () => fonts)
+  .replace("/*__ENGINE__*/", () => r("src/engine.js").replace(/<\/script/gi, "<\\/script"))
+  .replace("/*__KB__*/null", () => JSON.stringify(kb).replace(/<\//g, "<\\/"))
+  .replace("/*__EVAL__*/null", () => JSON.stringify(ev))
+  .replace("/*__DEMO__*/null", () => r("data/demo.json").replace(/<\//g, "<\\/"));
+fs.mkdirSync(path.join(__dirname, "dist"), { recursive: true });
+fs.writeFileSync(path.join(__dirname, "dist/index.html"), html);
+console.log("dist/index.html", (html.length / 1e6).toFixed(2), "MB (chars)");

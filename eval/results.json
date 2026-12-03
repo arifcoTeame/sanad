@@ -1,0 +1,300 @@
+{
+ "date": "2026-12-02",
+ "design": "audit holdout seed11042026; KB excludes all holdout cases; input = summary before committee decision; weights fixed before holdout run; health labels not yet expert-reviewed",
+ "development_loo": {
+  "n": 47,
+  "reason_top1": 21,
+  "reason_top3": 27,
+  "topic_top3": 21
+ },
+ "holdout": {
+  "n": 24,
+  "reason_top1": 9,
+  "reason_top3": 16,
+  "topic_top3": 13,
+  "baseline_prior_reason_top1": 3,
+  "baseline_prior_reason_top3": 6,
+  "prior_order": [
+   "R12",
+   "R14",
+   "R09"
+  ],
+  "audit_bm25_topic_top3": 9,
+  "audit_product_prior_topic_top3": 15
+ },
+ "holdout_rows": [
+  {
+   "code": "85/س.ت",
+   "gold": "R02",
+   "pred": "R05,R01,R11",
+   "top1": false,
+   "top3": false,
+   "topic_hit": false
+  },
+  {
+   "code": "98/س.ت",
+   "gold": "R02",
+   "pred": "R02,R05,R09",
+   "top1": true,
+   "top3": true,
+   "topic_hit": true
+  },
+  {
+   "code": "101/س.ت",
+   "gold": "R03",
+   "pred": "R01,R08,R03",
+   "top1": false,
+   "top3": true,
+   "topic_hit": false
+  },
+  {
+   "code": "90/س.ت",
+   "gold": "R05",
+   "pred": "R04,R14,R11",
+   "top1": false,
+   "top3": false,
+   "topic_hit": false
+  },
+  {
+   "code": "104/س.ت",
+   "gold": "R05",
+   "pred": "R05,R12,R13",
+   "top1": true,
+   "top3": true,
+   "topic_hit": true
+  },
+  {
+   "code": "109/س.ت",
+   "gold": "R05",
+   "pred": "R09,R02,R11",
+   "top1": false,
+   "top3": false,
+   "topic_hit": false
+  },
+  {
+   "code": "144/س.ت",
+   "gold": "R06",
+   "pred": "R09,R12,R06",
+   "top1": false,
+   "top3": true,
+   "topic_hit": false
+  },
+  {
+   "code": "155/س.ت",
+   "gold": "R06",
+   "pred": "R08,R12,R11",
+   "top1": false,
+   "top3": false,
+   "topic_hit": true
+  },
+  {
+   "code": "156/س.ت",
+   "gold": "R06",
+   "pred": "R06,R13,R08",
+   "top1": true,
+   "top3": true,
+   "topic_hit": true
+  },
+  {
+   "code": "115/س.ت",
+   "gold": "R07",
+   "pred": "R09,R11,R08",
+   "top1": false,
+   "top3": false,
+   "topic_hit": false
+  },
+  {
+   "code": "130/س.ت",
+   "gold": "R07",
+   "pred": "R13,R09,R01",
+   "top1": false,
+   "top3": false,
+   "topic_hit": false
+  },
+  {
+   "code": "100/س.ت",
+   "gold": "R10",
+   "pred": "R09,R02,R10",
+   "top1": false,
+   "top3": true,
+   "topic_hit": false
+  },
+  {
+   "code": "112/س.ت",
+   "gold": "R10",
+   "pred": "R11,R04,R09",
+   "top1": false,
+   "top3": false,
+   "topic_hit": true
+  },
+  {
+   "code": "116/س.ت",
+   "gold": "R10",
+   "pred": "R13,R12,R10",
+   "top1": false,
+   "top3": true,
+   "topic_hit": false
+  },
+  {
+   "code": "143/س.ت",
+   "gold": "R10",
+   "pred": "R12,R09,R11",
+   "top1": false,
+   "top3": false,
+   "topic_hit": false
+  },
+  {
+   "code": "152/س.ت",
+   "gold": "R10",
+   "pred": "R09,R01,R10",
+   "top1": false,
+   "top3": true,
+   "topic_hit": true
+  },
+  {
+   "code": "114/س.ت",
+   "gold": "R11",
+   "pred": "R11,R09,R04",
+   "top1": true,
+   "top3": true,
+   "topic_hit": true
+  },
+  {
+   "code": "136/س.ت",
+   "gold": "R12",
+   "pred": "R12,R09,R10",
+   "top1": true,
+   "top3": true,
+   "topic_hit": true
+  },
+  {
+   "code": "149/س.ت",
+   "gold": "R12",
+   "pred": "R12,R11,R09",
+   "top1": true,
+   "top3": true,
+   "topic_hit": false
+  },
+  {
+   "code": "157/س.ت",
+   "gold": "R12",
+   "pred": "R09,R10,R12",
+   "top1": false,
+   "top3": true,
+   "topic_hit": true
+  },
+  {
+   "code": "103/س.ت",
+   "gold": "R13",
+   "pred": "R13,R11,R05",
+   "top1": true,
+   "top3": true,
+   "topic_hit": true
+  },
+  {
+   "code": "108/س.ت",
+   "gold": "R14",
+   "pred": "R05,R14,R04",
+   "top1": false,
+   "top3": true,
+   "topic_hit": true
+  },
+  {
+   "code": "121/س.ت",
+   "gold": "R14",
+   "pred": "R14,R09,R12",
+   "top1": true,
+   "top3": true,
+   "topic_hit": true
+  },
+  {
+   "code": "123/س.ت",
+   "gold": "R14",
+   "pred": "R14,R06,R09",
+   "top1": true,
+   "top3": true,
+   "topic_hit": true
+  }
+ ],
+ "health": {
+  "development_loo": {
+   "n": 12,
+   "reason_top1": 3,
+   "reason_top3": 8,
+   "topic_top3": 7
+  },
+  "holdout": {
+   "n": 7,
+   "reason_top1": 2,
+   "reason_top3": 4,
+   "topic_top3": 6,
+   "baseline_prior_reason_top1": 1,
+   "baseline_prior_reason_top3": 2,
+   "prior_order": [
+    "H02",
+    "H03",
+    "H07"
+   ],
+   "audit_bm25_topic_top3": 7,
+   "audit_product_prior_topic_top3": 7
+  },
+  "holdout_rows": [
+   {
+    "code": "168/س.ت",
+    "gold": "H01",
+    "pred": "H06,H03,H02",
+    "top1": false,
+    "top3": false,
+    "topic_hit": false
+   },
+   {
+    "code": "175/س.ت",
+    "gold": "H01",
+    "pred": "H01,H03,H02",
+    "top1": true,
+    "top3": true,
+    "topic_hit": true
+   },
+   {
+    "code": "172/س.ت",
+    "gold": "H02",
+    "pred": "H02,H03,H07",
+    "top1": true,
+    "top3": true,
+    "topic_hit": true
+   },
+   {
+    "code": "173/س.ت",
+    "gold": "H03",
+    "pred": "H02,H03,H07",
+    "top1": false,
+    "top3": true,
+    "topic_hit": true
+   },
+   {
+    "code": "170/س.ت",
+    "gold": "H04",
+    "pred": "H02,H03,H07",
+    "top1": false,
+    "top3": false,
+    "topic_hit": true
+   },
+   {
+    "code": "163/س.ت",
+    "gold": "H04",
+    "pred": "H03,H02,H07",
+    "top1": false,
+    "top3": false,
+    "topic_hit": true
+   },
+   {
+    "code": "169/س.ت",
+    "gold": "H05",
+    "pred": "H02,H07,H05",
+    "top1": false,
+    "top3": true,
+    "topic_hit": true
+   }
+  ]
+ }
+}

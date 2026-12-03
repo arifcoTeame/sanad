@@ -1,0 +1,35 @@
+{
+  "decisions_real_accepted": [
+    141,
+    141
+  ],
+  "decisions_fake_blocked": [
+    550,
+    550
+  ],
+  "codes_real_accepted": [
+    95,
+    95
+  ],
+  "codes_fake_blocked": [
+    95,
+    95
+  ],
+  "quotes_exact_accepted": [
+    163,
+    163
+  ],
+  "quotes_altered_blocked": [
+    163,
+    163
+  ],
+  "avg_check_ms": 1.15,
+  "batch_10000_seconds": 12.4,
+  "linked_precedents_effect": {
+    "weakens_rejection": 45,
+    "supports_rejection": 24,
+    "conditional": 21,
+    "total": 90
+  },
+  "date": "2026-12-03"
+}

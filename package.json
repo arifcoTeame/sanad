@@ -1,0 +1,16 @@
+{
+  "name": "sanad",
+  "version": "1.0.0",
+  "private": true,
+  "description": "سَنَد: مساعد قرار يفحص رفض مطالبات المركبات والصحي مقابل قضاء لجان الفصل التأمينية قبل صدوره",
+  "scripts": {
+    "build": "node build.js",
+    "test": "node --test",
+    "gate": "node eval/gate_test.js",
+    "eval": "node eval/evaluate.js",
+    "check": "node build.js && node --test && node eval/gate_test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
