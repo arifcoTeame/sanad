@@ -315,34 +315,34 @@ code.dn{font-family:ui-monospace,monospace;background:#151515;color:var(--lime);
 .hx-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hx-fields.one{grid-template-columns:1fr}
 /* قبل الإرسال وتدقيق التسديد */
 /* خانة الحالة: عرض ثابت ونقطة لون (أحمر يحتاج عملاً · برتقالي قيد المتابعة · أخضر منتهٍ) */
-.sp{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:140px;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700;white-space:nowrap}
-.sp i{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}.pay-d .sp,.chk .sp{min-width:0;padding:1px 9px;font-size:11.5px}
+.stp{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:140px;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.stp i{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}.pay-d .stp,.chk .stp{min-width:0;padding:1px 9px;font-size:11.5px}
 .s-bad{background:#FCE9EF;color:#B4234A}.s-req{background:#FBEDE2;color:#A35A16}.s-ok{background:#EAF7C9;color:#2F6B00}.s-rec{background:#E4F873;color:#151515}.s-gray{background:#ECECEC;color:#444}.s-lav{background:#EEEBFB;color:#4B3FB0}
 .hx-row.open{background:#FAFAF7}
 .setl{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}.setl h3{font-size:16px;margin:0 0 8px}
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 12px}.steps button{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font:inherit;text-align:right;cursor:pointer;color:inherit}
-.steps button b{display:block;font-size:13px}.steps button small{color:var(--faint);font-size:11.5px}.steps button.done{background:#EAF7C9;border-color:#CFE59A}.steps button.on{background:#151515;color:#fff;border-color:#151515}.steps button.on small{color:#E4F873}.steps button:disabled{opacity:.45;cursor:default}
+.setl-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 12px}.setl-steps button{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font:inherit;text-align:right;cursor:pointer;color:inherit}
+.setl-steps button b{display:block;font-size:13px}.setl-steps button small{color:var(--faint);font-size:11.5px}.setl-steps button.done{background:#EAF7C9;border-color:#CFE59A}.setl-steps button.on{background:#151515;color:#fff;border-color:#151515}.setl-steps button.on small{color:#E4F873}.setl-steps button:disabled{opacity:.45;cursor:default}
 .setl-b{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .setl .chk{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}.setl .chk:first-of-type{border-top:0}.setl .chk input{margin-top:5px;width:18px;height:18px}
 .letter{background:#FAFAF7;border:1px dashed #CFCFC4;border-radius:12px;padding:14px;white-space:pre-line;font-size:14px;max-height:340px;overflow:auto}
 .actbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}.actbar .btn,.resp .btn{width:auto;margin-top:0;padding:9px 16px;font-size:14px}.btn.lime{background:#E4F873;border-color:#E4F873;color:#151515}
-.resp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kv3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.kv3 div,.kv div{background:#FAFAF7;border-radius:10px;padding:8px 10px}.kv3 small,.kv small{display:block;color:var(--faint);font-size:12px}
-@media(max-width:700px){.steps{grid-template-columns:1fr 1fr}.resp,.kv3{grid-template-columns:1fr}}
+.resp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kv3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.kv3 div,.pt-kv div{background:#FAFAF7;border-radius:10px;padding:8px 10px}.kv3 small,.pt-kv small{display:block;color:var(--faint);font-size:12px}
+@media(max-width:700px){.setl-steps{grid-template-columns:1fr 1fr}.resp,.kv3{grid-template-columns:1fr}}
 /* المرضى */
 .pt-tools{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}.pt-tools input{flex:1;min-width:220px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:inherit;background:#fff}.pt-tools .hx-filters{margin:0}
 .hx-row.pt{grid-template-columns:44px 1.6fr 1fr .6fr .8fr .8fr 180px;cursor:pointer}.hx-row.pt .av,.avatar{width:40px;height:40px;border-radius:12px;background:#EEEBFB;color:#4B3FB0;display:flex;align-items:center;justify-content:center;font-weight:800}
 .pt-rows .hx-row.pt:not(.h){background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:8px}
 .pt-head{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.avatar{width:56px;height:56px;border-radius:16px;font-size:24px}.pt-new{width:auto;margin-top:0}
-.kv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.kv b{font-size:14px}
+.pt-kv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.pt-kv b{font-size:14px}
 .ledger.pt5{grid-template-columns:repeat(5,1fr)}
-.tl{position:relative;padding-inline-start:22px}.tl:before{content:"";position:absolute;inset-inline-start:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
-.tl .ev{position:relative;margin-bottom:10px}.tl .ev:before{content:"";position:absolute;inset-inline-start:-20px;top:16px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid #B7ACEF}
-.tl .ev.bad:before{border-color:#B4234A}.tl .ev.ok:before{border-color:#7FB800}.tl .ev.req:before{border-color:#A35A16}
+.pt-tl{position:relative;padding-inline-start:22px}.pt-tl:before{content:"";position:absolute;inset-inline-start:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.pt-tl .ev{position:relative;margin-bottom:10px}.pt-tl .ev:before{content:"";position:absolute;inset-inline-start:-20px;top:16px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid #B7ACEF}
+.pt-tl .ev.bad:before{border-color:#B4234A}.pt-tl .ev.ok:before{border-color:#7FB800}.pt-tl .ev.req:before{border-color:#A35A16}
 .clm{display:grid;grid-template-columns:1.5fr 1fr .6fr 180px;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;cursor:pointer}.clm:hover{border-color:#151515}.clm small{display:block;color:var(--faint);font-size:12px}
 .pt-files{display:flex;flex-wrap:wrap;gap:6px}.pt-files span{background:#FAFAF7;border:1px solid var(--line);border-radius:10px;padding:5px 10px;font-size:13px}
 .pf-pick{display:flex;gap:8px;margin-bottom:10px}.pf-pick label{flex:1;display:block;background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--lime,#E4F873);border-radius:12px;padding:6px 12px}.pf-pick label small{display:block;color:var(--faint);font-size:12px}
 .pf-pick select{width:100%;border:0;font:inherit;font-weight:700;background:transparent;outline:0;padding:2px 0}.pf-pick .btn{width:auto;margin-top:0;white-space:nowrap;padding:0 16px}
-@media(max-width:760px){.hx-row.pt{grid-template-columns:40px 1fr auto}.hx-row.pt>:nth-child(3),.hx-row.pt>:nth-child(4),.hx-row.pt>:nth-child(5),.hx-row.pt>:nth-child(6){display:none}.kv,.ledger.pt5{grid-template-columns:1fr 1fr}.clm{grid-template-columns:1fr auto}.clm>.hide{display:none}}
+@media(max-width:760px){.hx-row.pt{grid-template-columns:40px 1fr auto}.hx-row.pt>:nth-child(3),.hx-row.pt>:nth-child(4),.hx-row.pt>:nth-child(5),.hx-row.pt>:nth-child(6){display:none}.pt-kv,.ledger.pt5{grid-template-columns:1fr 1fr}.clm{grid-template-columns:1fr auto}.clm>.hide{display:none}}
 /* ④ التشخيص: القائمة النهائية واقتراحات NIH */
 .dxg h3{font-size:14.5px;margin:0 0 8px}.dxg h3 small{font-weight:400;font-size:12px}.dxsg{margin-top:14px}
 .dxf-it{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:6px;background:#fff}
@@ -359,6 +359,17 @@ code.dn{font-family:ui-monospace,monospace;background:#151515;color:var(--lime);
 .sg .add{width:32px;height:32px;border-radius:9px;border:1px solid #CFE59A;background:#fff;color:#2F6B00;font-size:18px;cursor:pointer;padding:0}.sg .add.on{background:#151515;color:#E4F873;border-color:#151515}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:6px}
 @media(max-width:600px){.sg{grid-template-columns:70px 1fr 34px}.sg .conf{display:none}}
+/* المرفوضة: التفاصيل وطريقة الرد */
+.rj-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;align-items:start;margin-bottom:14px}.rj-grid .card{margin-bottom:12px}
+.pt-kv.rj3{grid-template-columns:repeat(3,1fr);margin-top:0}.pt-kv b.bad{color:var(--red)}
+.rj-t tr.rej td{background:#FCE9EF}
+.rj-opts{display:grid;gap:8px}.rj-opt{border:2px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:10px;background:#fff}.rj-opt:hover{border-color:#B9B9B0}.rj-opt.on{border-color:#151515;background:#F3FADB}
+.rj-opt .n{width:30px;height:30px;border-radius:9px;background:#151515;color:#E4F873;display:flex;align-items:center;justify-content:center;font-weight:800}.rj-opt small{display:block;color:var(--muted);font-size:13px}
+.rj-opt .rec{font-size:11px;background:#E4F873;border-radius:6px;padding:1px 7px;margin-inline-start:6px;font-weight:700}.rj-opt .rec.cur{background:#151515;color:#E4F873}
+.rj-close{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.rj-close label{display:block;border:1px solid var(--line);border-radius:12px;padding:6px 12px}.rj-close small{display:block;color:var(--faint);font-size:12px}.rj-close select,.rj-close input{width:100%;border:0;font:inherit;font-weight:700;background:transparent;outline:0}
+.rj-sec{border-top:2px solid #151515;padding-top:12px;margin-top:4px}.rj-sec>h2{font-size:18px;margin:0 0 10px}
+.hx-ben summary .stp{min-width:0;padding:1px 9px;font-size:11.5px;margin:0 6px}
+@media(max-width:860px){.rj-grid,.rj-close{grid-template-columns:1fr}.pt-kv.rj3{grid-template-columns:1fr 1fr}}
 .hx-row.pre{grid-template-columns:1.3fr 1.3fr .6fr 1fr .9fr}.hx-row.pay{grid-template-columns:1.4fr .8fr .8fr .8fr .8fr 1fr}.hx-row .bad,.pf-k b.bad{color:var(--red)}
 .chk5{display:inline-flex;gap:3px;vertical-align:middle}.chk5 i{width:14px;height:14px;border-radius:4px;display:block}.chk5 i.pass{background:#C9E86A}.chk5 i.warn{background:#F5C27A}.chk5 i.fail{background:#E0577D}
 .ledger.l3{grid-template-columns:repeat(3,1fr)}.ledger.l4{grid-template-columns:repeat(4,1fr)}.ledger .lc.go{cursor:pointer}.ledger .lc.go:hover{outline:2px solid #151515}.ledger .lc b.bad{color:var(--red)}
@@ -1491,7 +1502,7 @@ function bindCommon(id, c, r, re, o) {
 // القراءة: خادم سَنَد (Claude) إن توفر، وإلا قراءة نص المرفقات في المتصفح دون اتصال (intake-ui.js).
 // --------------------------------------------------------------
 const PL = window.SanadPipeline;
-const HS = { new: ["جديد", "new"], run: ["سَنَد يجهّز الرد…", "run"], ready: ["جاهز للمراجعة", "ready"], doc: ["بانتظار اعتماد الطبيب", "ready"], sent: ["أُرسل", "sent"], esc: ["مُصعَّد للجان", "esc"], paid: ["صُرف", "paid"] };
+const HS = { new: ["جديد", "new"], run: ["سَنَد يجهّز الرد…", "run"], ready: ["جاهز للمراجعة", "ready"], doc: ["بانتظار اعتماد الطبيب", "ready"], sent: ["أُرسل", "sent"], esc: ["مُصعَّد للجان", "esc"], paid: ["صُرف", "paid"], closed: ["أُغلقت: قُبل الرفض", "sent"], fixed: ["صُححت وأُعيد إرسالها", "sent"] };
 const RUNNING = new Map();
 const SRV = { checked: null, mode: "local", model: null, auth: false, maxFiles: 10 };
 const HSET_KEY = "sanad_hos_settings";
@@ -1499,7 +1510,8 @@ function hset() { const d = { signer: ME.name, title: ME.title, doctorRequired: 
 function hsetSave(p) { try { localStorage.setItem(HSET_KEY, JSON.stringify({ ...hset(), ...p })); } catch (e) { /* يبقى الافتراضي */ } }
 const signerLine = () => { const s = hset(); return s.signer + (s.title ? " · " + s.title : ""); };
 function hosStage(c) {
-  if (c.paid) return "paid"; if (c.escalated) return "esc"; if (c.sentAt || c.resubmitted) return "sent"; if (RUNNING.has(c.id)) return "run";
+  if (c.paid) return "paid"; if (c.closedAt) return "closed";
+  if (c.fixPre) { const f = typeof preGet === "function" && preGet(c.fixPre); if (f && f.status !== "draft") return "fixed"; } if (c.escalated) return "esc"; if (c.sentAt || c.resubmitted) return "sent"; if (RUNNING.has(c.id)) return "run";
   if (c.prep) return c.approved && hset().doctorRequired && !c.doctorOk ? "doc" : "ready"; return "new";
 }
 const hGroup = (s) => (s === "run" ? "new" : s === "doc" ? "ready" : s);
@@ -1678,6 +1690,7 @@ function openHosCase(id) {
   const evCard = pr ? `<div class="card" style="margin-top:12px"><h2>ما تطلبه اللجان لهذا الرفض</h2><ul class="hx-chk">
       ${pr.evidence.map((e) => `<li><span class="m ${e.found ? "y" : "n"}">${e.found ? "✓" : "!"}</span><div style="flex:1">${esc(e.text)}<small>${e.found ? `وُجد في: ${esc(e.file)}${e.page ? " · ص " + e.page : ""}` : "ناقص: يقوّي الرد ولا يمنع إرساله"}</small></div>${!e.found && !(c.sentAt || c.resubmitted) ? '<button class="btn ghost hx-add">+ أضف</button>' : ""}</li>`).join("")}</ul></div>` : "";
   const g = engine.verify(letter);
+  const showAppeal = (c.reply || (c.prep || c.sentAt || c.resubmitted || c.escalated || c.paid ? "appeal" : "")) === "appeal" && !c.closedAt;
   const letterCard = !pr && !letter ? `<div class="card hx-emptyl"><b>أضف المرفقات ليجهّز سَنَد الرد</b><p>إشعار الرفض والتقرير الطبي ونتائج التحاليل وملخص الخروج. سَنَد يقرأها ويكتب الرد بالأحكام المطابقة للمدونة.</p><button class="btn hx-b dark" id="cPick">أضف المرفقات</button></div>`
     : `<div class="card"><h2>الرد الجاهز</h2>
       <div class="hx-badges">${pr ? `<span class="hx-pill ${pr.verdict === "W" ? "p-paid" : pr.verdict === "S" ? "p-bad" : "p-new"}">الموقف: ${CL[pr.verdict]}</span>` : ""}
@@ -1700,13 +1713,14 @@ function openHosCase(id) {
   box.innerHTML = `<div class="fade hx"><button class="back" id="cBack">→ المطالبات</button>
     <div class="hx-top"><div style="flex:1"><h1><span class="ltr">${esc(c.claimNo)}</span> · ${esc(c.patient)} · ${esc(pol.insurer)}</h1>
       <div class="hx-sub">رُفضت ${fmt(c.amount)} ريال: «${esc(qt(String(c.reason || ""), 16))}»</div></div>${stPill(s)}</div>
-    <div class="hx-steps">${steps.map(([k, t], i) => `<span class="${i < cur ? "done" : i === cur ? "on" : ""}">${i < cur ? "✓ " : ""}${t}</span>`).join("")}</div>
+    ${rjTop(c, id)}
+    ${showAppeal ? `<div class="rj-sec"><h2>الاعتراض</h2><div class="hx-steps">${steps.map(([k, t], i) => `<span class="${i < cur ? "done" : i === cur ? "on" : ""}">${i < cur ? "✓ " : ""}${t}</span>`).join("")}</div>
     <div class="hx-grid"><div>${attCard}${evCard}</div><div>${letterCard}${escCard}</div></div>
-    <details class="card hx-ben" style="margin-top:12px"><summary><b>فحص الرفض</b> <small class="hx-m">ما حكمت به لجان الفصل في حالات مشابهة، والمستندات التي تطلبها</small></summary>${benBody(checkCase(c), true)}</details>
-    ${act ? `<div class="hx-act">${act}</div>` : ""}
+    ${act ? `<div class="hx-act">${act}</div>` : ""}</div>` : ""}
     <div id="cPay"></div></div>`;
   const on = (sel, f) => { const el = box.querySelector(sel); if (el) el.onclick = f; };
   on("#cBack", () => { openCaseId = null; hxEdit = false; go("pre"); renderPre(); });
+  rjBind(box, c, id);
   const drop = box.querySelector("#cDrop");
   if (drop) { drop.onclick = () => pickFiles((fs) => addFiles(id, fs)); drop.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pickFiles((fs) => addFiles(id, fs)); } };
     drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("on"); }; drop.ondragleave = () => drop.classList.remove("on");

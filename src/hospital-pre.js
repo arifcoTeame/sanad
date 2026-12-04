@@ -40,13 +40,13 @@ function renderPre() {
   const pres = all.filter(({ c }) => !(c.status === "rejected" && c.caseId && caseIds.has(c.caseId)));
   const drafts = all.filter(({ c }) => c.status === "draft"), ready = drafts.filter((x) => x.a.ready);
   const risk = drafts.reduce((s, x) => s + x.a.atRisk, 0);
-  const openRej = cases.filter((c) => !c.paid);
+  const openRej = cases.filter((c) => !c.paid && !c.closedAt);
   const under = payRows().filter((x) => payStage(x) === "under" || payStage(x) === "req");
   const rows = [
     ...pres.map(({ c, a }) => ({ k: c.status === "rejected" ? "rejected" : c.status, o: { draft: 0, submitted: 2, rejected: 1, accepted: 3 }[c.status] ?? 9, html: `<div class="hx-row pre" data-pre="${esc(c.id)}"><div><b class="ltr">${esc(c.id)}</b> · ${esc(c.beneficiary.name || "مريض")}<small>${esc(c.insurer || "—")} · ${esc(c.date || "")}${c.careTeam.name ? " · " + esc(c.careTeam.name) : ""}</small></div>
         <div>${esc((c.items || []).map((it) => PS.svcOf(it).name).join("، ") || "—")}</div><b>${fmt(Math.round(a.totals.payer))}</b>
         <div>${c.status === "draft" ? chk5(a) : '<small class="hx-m">—</small>'}</div><div>${prePill(c.status)}</div></div>` })),
-    ...cases.map((c) => ({ k: "rejected", o: c.paid ? 4 : 1, html: `<div class="hx-row pre" data-case="${esc(c.id)}"><div><b class="ltr">${esc(c.claimNo)}</b> · ${esc(c.patient)}<small>${esc(policyOf(c).insurer)}</small></div>
+    ...cases.map((c) => ({ k: "rejected", o: c.paid || c.closedAt ? 4 : 1, html: `<div class="hx-row pre" data-case="${esc(c.id)}"><div><b class="ltr">${esc(c.claimNo)}</b> · ${esc(c.patient)}<small>${esc(policyOf(c).insurer)}</small></div>
         <div>${esc(shortReason(c))}</div><b>${fmt(c.amount)}</b><div>${stPill(hosStage(c))}</div><div><span class="hx-pill p-bad">رُفضت</span></div></div>` })),
   ].sort((x, y) => x.o - y.o);
   const cnt = (k) => rows.filter((r) => r.k === k).length;
@@ -250,7 +250,7 @@ function drawAct(c, a) {
 // ================= تدقيق التسديد =================
 const PAY_KEY = "__pay";
 // خانة الحالة: عرض ثابت ونقطة لون. الأحمر يحتاج عملاً، والبرتقالي قيد المتابعة، والأخضر منتهٍ
-const spill = (cls, t) => `<span class="sp s-${cls}"><i></i>${t}</span>`;
+const spill = (cls, t) => `<span class="stp s-${cls}"><i></i>${t}</span>`;
 function payRows() {
   const fromPre = preList().filter((c) => c.status === "accepted").map((c) => ({ id: c.id, claimNo: c.id, patient: c.beneficiary.name || "مريض", patientId: c.beneficiary.patientId, insurer: c.insurer, date: c.paidAt, items: c.items, approved: c.approvedAmt, paid: c.paid, deductions: [] }));
   const st = stGet()[PAY_KEY] || {};
@@ -369,7 +369,7 @@ function setlFlow(x) {
       : `<h3>رفضت الشركة التسوية</h3><p>صعّد بشكوى إلى هيئة التأمين بنفس الوقائع والمبالغ، أو أغلق الطلب دون استرداد.</p>
         <div class="actbar">${s.escalated ? `<span class="hx-m">صُعّد في ${esc(s.escalated)}</span>${A("escprint", "طباعة الشكوى مجدداً")}${A("full", "✓ استُرد بعد التصعيد", "lime")}` : A("esc", "صعّد: جهّز الشكوى", "lime")}${A("close", "أغلق دون استرداد")}</div>`;
   }
-  return `<div class="setl"><div class="steps">${SETL_STEPS.map(([t, sm], i) => { const n = i + 1; return `<button data-step="${n}" data-id="${esc(x.r.id)}" class="${n === cur ? "on" : n < reach || (n === reach && n === 5) ? "done" : ""}" ${n > reach ? "disabled" : ""}><b>${"١٢٣٤٥"[i]} ${t}</b><small>${sm}</small></button>`; }).join("")}</div>
+  return `<div class="setl"><div class="setl-steps">${SETL_STEPS.map(([t, sm], i) => { const n = i + 1; return `<button data-step="${n}" data-id="${esc(x.r.id)}" class="${n === cur ? "on" : n < reach || (n === reach && n === 5) ? "done" : ""}" ${n > reach ? "disabled" : ""}><b>${"١٢٣٤٥"[i]} ${t}</b><small>${sm}</small></button>`; }).join("")}</div>
     <div class="setl-b">${body}</div></div>`;
 }
 function setlAct(x, k) {
@@ -533,7 +533,7 @@ function patients() {
     const src = c.preId && pre.find((x) => x.id === c.preId); const b = (src && src.beneficiary) || {};
     const paid = hosStage(c) === "paid";
     const p = add({ pid: b.patientId, mrn: c.mrn, name: c.patient }, { patientId: b.patientId, memberId: b.memberId, policyNo: (c.policy && c.policy.no !== "—" && c.policy.no) || b.policyNo, insurer: policyOf(c).insurer },
-      { kind: "case", id: c.id, no: c.claimNo, date: c.opened, st: paid ? "won" : "rejected", claimed: c.amount, approved: paid ? c.amount : 0, paid: paid ? c.amount : 0, rejected: paid ? 0 : c.amount, pending: 0, what: shortReason(c), dx: "" });
+      { kind: "case", id: c.id, no: c.claimNo, date: c.opened, st: paid ? "won" : c.closedAt ? "closed" : "rejected", claimed: c.amount, approved: paid ? c.amount : 0, paid: paid ? c.amount : 0, rejected: paid ? 0 : c.amount, pending: 0, what: shortReason(c), dx: "" });
     attList(c).forEach((a) => p.files.push({ name: a.name || a, from: c.claimNo }));
   });
   payRows().forEach((x) => {
@@ -553,7 +553,7 @@ function patients() {
 }
 function clPill(cl) {
   if (cl.pay) return payPill(cl.pay);
-  return { draft: spill("lav", "لم تُرسل"), submitted: spill("req", "أُرسلت · بانتظار الرد"), accepted: spill("ok", "✓ مقبولة"), rejected: spill("bad", "مرفوضة"), won: spill("rec", "✓ صُرفت بعد الاعتراض") }[cl.st] || "";
+  return { draft: spill("lav", "لم تُرسل"), submitted: spill("req", "أُرسلت · بانتظار الرد"), accepted: spill("ok", "✓ مقبولة"), rejected: spill("bad", "مرفوضة"), won: spill("rec", "✓ صُرفت بعد الاعتراض"), closed: spill("gray", "أُغلقت: قُبل الرفض") }[cl.st] || "";
 }
 // آخر حالة في القائمة: ما يحتاج عملاً أولاً
 function ptPill(p) {
@@ -589,10 +589,10 @@ function ptPage(p) {
     <div class="card"><div class="pt-head"><div class="avatar">${ptInitial(p.name)}</div><div style="flex:1"><h1 style="margin:0">${esc(p.name)}</h1>
       <span class="hx-m">${[{ male: "ذكر", female: "أنثى" }[I.gender] || "", ageOf(I.dob), p.mrns.map(mrnTxt).join("، ")].filter(Boolean).join(" · ")}</span></div>
       <button class="btn lime pt-new" id="ptNewClaim">+ مطالبة جديدة لهذا المريض</button></div>
-      <div class="kv"><div><small>رقم الهوية</small><b class="ltr">${esc(p.pid || "—")}</b></div><div><small>شركة التأمين</small><b>${shortIns(I.insurer)}</b></div><div><small>رقم العضوية</small><b class="ltr">${esc(I.memberId || "—")}</b></div><div><small>الوثيقة</small><b class="ltr">${esc(I.policyNo || "—")}</b></div></div></div>
+      <div class="pt-kv"><div><small>رقم الهوية</small><b class="ltr">${esc(p.pid || "—")}</b></div><div><small>شركة التأمين</small><b>${shortIns(I.insurer)}</b></div><div><small>رقم العضوية</small><b class="ltr">${esc(I.memberId || "—")}</b></div><div><small>الوثيقة</small><b class="ltr">${esc(I.policyNo || "—")}</b></div></div></div>
     <div class="ledger pt5"><div class="lc"><span>المطالب به</span><b>${fmt(Math.round(S.claimed))}</b><small>ريال</small></div><div class="lc"><span>الموافق عليه</span><b>${fmt(Math.round(S.approved))}</b><small>ريال</small></div>
       <div class="lc"><span>المدفوع</span><b>${fmt(Math.round(S.paid))}</b><small>ريال</small></div><div class="lc"><span>المرفوض</span><b class="${S.rejected ? "bad" : ""}">${fmt(Math.round(S.rejected))}</b><small>ريال</small></div><div class="lc"><span>معلّق</span><b>${fmt(Math.round(S.pending))}</b><small>لم تُرسل أو بانتظار الرد</small></div></div>
-    <div class="card"><h2>المطالبات <small class="hx-m">الأحدث أولاً</small></h2><div class="tl">
+    <div class="card"><h2>المطالبات <small class="hx-m">الأحدث أولاً</small></h2><div class="pt-tl">
       ${p.claims.map((cl) => `<div class="ev ${evc(cl)}"><div class="clm" data-cl="${cl.kind}:${esc(cl.id)}"><div><b class="ltr">${esc(cl.no)}</b><small>${dayTxt(cl.date)}${cl.what ? " · " + esc(cl.what) : ""}</small></div>
         <div class="hide">${cl.pay ? `موافق عليه ${fmt(Math.round(cl.pay.au.approved))} · مدفوع ${fmt(Math.round(cl.pay.au.paid))}` : cl.dx ? `<span class="ltr">${esc(cl.dx)}</span>` : ""}</div><b class="hide">${fmt(Math.round(cl.claimed))}</b><div>${clPill(cl)}</div></div></div>`).join("")}</div></div>
     <div class="card"><h2>مرفقات المريض <small class="hx-m">من كل المطالبات</small></h2>${files.length ? `<div class="pt-files">${files.map((f) => `<span><b>${esc(f.name)}</b> <small class="hx-m ltr">${esc(f.from)}</small></span>`).join("")}</div>` : '<p class="hx-m">لا مرفقات بعد.</p>'}</div></div>`;
@@ -738,4 +738,70 @@ function dxPrep(c) {
   // مصدر كل تشخيص استخرجه سَنَد من المرفقات يُحفظ معه (لأن الترتيب يتغير)
   if (c.auto && !c.dxSrc) { c.diagnoses.forEach((d, i) => { const a = c.auto["dx." + i]; if (a && !d.src) d.src = { file: a.file, page: a.page, q: a.q }; if (!d.code && !d.src && c.intake) d.src = "من المرفقات"; }); c.dxSrc = 1; }
   const before = JSON.stringify(c.diagnoses); dxNorm(c); return before !== JSON.stringify(c.diagnoses) || c.dxSrc === 1;
+}
+
+// ================= المطالبة المرفوضة: التفاصيل أولاً، ثم فحص الرفض، ثم طريقة الرد =================
+// ثلاث طرق للرد: اعتراض بخطاب، أو تصحيح وإعادة إرسال، أو قبول الرفض وإغلاق المطالبة.
+const RJ_CLOSE = ["الخدمة غير مغطاة فعلاً حسب الوثيقة", "خطأ من المستشفى لا يمكن تصحيحه", "انتهت مهلة الاعتراض", "المبلغ لا يستحق المتابعة", "سبب آخر"];
+function rjLines(c) {
+  const pre = c.preId && preGet(c.preId);
+  if (pre) { const T = PS.totals(pre, contractOf(pre)); return pre.items.map((it, i) => ({ name: PS.svcOf(it).name, code: it.code || it.svc, amt: T.lines[i] ? T.lines[i].net : 0, rej: true })); }
+  return (c.lines || []).map((l) => ({ name: String(l.s || l.name || "—").replace(/\s*\(قُ?بلت\)$/, ""), code: l.code || "", amt: Number(l.amt) || 0, rej: !l.ok && l.rej !== false }));
+}
+function rjTop(c, id) {
+  const r = checkCase(c); const pol = policyOf(c); const L = rjLines(c);
+  const rec = r.verdict === "S" ? "fix" : "appeal";
+  const done = c.sentAt || c.resubmitted || c.escalated || c.paid;
+  const reply = c.reply || (c.prep || done ? "appeal" : "");
+  const sel = rjSel || reply || rec;
+  const code = (c.denial && c.denial.code && c.denial.code !== "—" ? c.denial.code : "") || c.reasonCode || "—";
+  const vp = r.verdict === "W" ? spill("ok", "لصالح المستشفى") : r.verdict === "S" ? spill("bad", "لصالح الشركة") : spill("req", esc(CL[r.verdict] || "متباين"));
+  const fix = c.fixPre && preGet(c.fixPre);
+  const OPTS = [["appeal", "اعتراض بخطاب", "يكتب سَنَد خطاب الاعتراض من المرفقات الطبية بالوقائع وأحكام اللجان المطابقة، فتراجعه وتعتمده."],
+    ["fix", "تصحيح وإعادة إرسال", "إن كان الرفض بسبب خطأ في البيانات (رمز، أو حقل ناقص، أو موافقة مسبقة موجودة ولم تُذكر): يفتح نموذج مطالبة مصححة لتُرسل عبر الوسيط."],
+    ["accept", "قبول الرفض وإغلاق المطالبة", "يُسجَّل السبب ويُحتسب في تقرير أسباب الرفض. يمكن إعادة فتحها لاحقاً."]];
+  let reply_ = "";
+  if (c.closedAt) reply_ = `<div class="banner warn" style="margin:0">أُغلقت في ${esc(c.closedAt)}: قُبل الرفض. السبب: ${esc(c.closeReason || "—")}${c.closeNote ? ` · ${esc(c.closeNote)}` : ""}</div><div class="actbar"><button class="btn ghost" id="rjReopen">↺ أعد فتحها</button></div>`;
+  else if (done) reply_ = `<p class="hx-m" style="margin:0">اخترت <b>الاعتراض بخطاب</b>. تابعه في قسم «الاعتراض» أدناه: بانتظار رد الشركة ← قبلت: سجّل المصروف · رفضت مجدداً: صعّد إلى لجان الفصل بملف جاهز.</p>`;
+  else {
+    reply_ = `<div class="rj-opts">${OPTS.map(([k, t, d], i) => `<div class="rj-opt${sel === k ? " on" : ""}" data-rj="${k}" role="button" tabindex="0"><div class="n">${"١٢٣"[i]}</div><div><b>${t}${k === rec ? ' <span class="rec">مقترح</span>' : ""}${k === reply ? ' <span class="rec cur">المختار</span>' : ""}</b><small>${d}</small></div></div>`).join("")}</div>`;
+    if (sel === "appeal") reply_ += reply === "appeal" ? '<p class="hx-m">الاعتراض مفتوح أدناه ↓</p>' : '<div class="actbar"><button class="btn lime" id="rjAppeal">ابدأ الاعتراض ←</button></div>';
+    else if (sel === "fix") reply_ += fix ? `<div class="actbar"><span class="hx-m">المطالبة المصححة <b class="ltr">${esc(fix.id)}</b> · ${esc(PRE_ST[fix.status][0])}</span><button class="btn lime" id="rjFixOpen">افتح المطالبة المصححة ←</button></div>`
+      : '<div class="actbar"><button class="btn lime" id="rjFix">افتح نموذج مطالبة مصححة ←</button></div><p class="hx-m">تُنسخ بيانات المطالبة إلى نموذج جديد بنفس الفحوص الخمسة، ويُذكر فيها رقم المطالبة الأصلية.</p>';
+    else reply_ += `<div class="rj-close"><label><small>سبب قبول الرفض</small><select id="rjWhy">${RJ_CLOSE.map((x) => `<option>${x}</option>`).join("")}</select></label><label><small>ملاحظة (اختياري)</small><input id="rjNote"></label></div>
+      <div class="actbar"><button class="btn" id="rjClose">أغلق المطالبة</button></div>`;
+  }
+  return `<div class="rj-grid"><div>
+      <div class="card"><h2>تفاصيل الرفض</h2><div class="pt-kv rj3"><div><small>المريض</small><b>${esc(c.patient || "—")}</b></div><div><small>شركة التأمين</small><b>${shortIns(pol.insurer)}</b></div><div><small>تاريخ الرفض</small><b>${dayTxt(c.rejectedAt || c.opened)}</b></div>
+        <div><small>المطالب به</small><b>${fmt(c.claimed || c.amount)}</b></div><div><small>المرفوض</small><b class="bad">${fmt(c.amount)}</b></div><div><small>رمز الرفض</small><b class="ltr">${esc(code)}</b></div></div>
+        <p style="margin:10px 0 0"><b>نص الشركة:</b> «${esc(String((c.denial && c.denial.text && c.denial.text !== c.reason ? c.denial.text + ". " : "") + (c.reason || "")).trim())}»</p></div>
+      <div class="card"><h2>بنود المطالبة <small class="hx-m">المرفوض مظلل</small></h2>${L.length ? `<table class="tbl rj-t"><tr><th>الخدمة</th>${L.some((l) => l.code) ? "<th>الرمز</th>" : ""}<th>المبلغ</th><th>القرار</th></tr>
+        ${L.map((l) => `<tr class="${l.rej ? "rej" : ""}"><td>${esc(l.name)}</td>${L.some((x) => x.code) ? `<td><span class="ltr">${esc(l.code || "—")}</span></td>` : ""}<td>${fmt(Math.round(l.amt))}</td><td>${l.rej ? "مرفوض" : "مقبول"}</td></tr>`).join("")}</table>` : '<p class="hx-m">لم تُذكر البنود في إشعار الرفض: الرفض على المطالبة كاملة.</p>'}</div>
+    </div><div>
+      <details class="card hx-ben"><summary><b>فحص الرفض</b> ${vp} <small class="hx-m">ما حكمت به لجان الفصل في حالات مشابهة، والمستندات التي تطلبها</small></summary>${benBody(r, true)}</details>
+      <div class="card"><h2>كيف تريد الرد؟</h2>${reply_}</div>
+    </div></div>`;
+}
+let rjSel = ""; let rjFor = "";
+function rjBind(box, c, id) {
+  if (rjFor !== id) { rjFor = id; rjSel = ""; }
+  const on = (s, f) => { const el = box.querySelector(s); if (el) el.onclick = f; };
+  box.querySelectorAll("[data-rj]").forEach((el) => { el.onclick = () => { rjSel = el.dataset.rj; openHosCase(id); }; el.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }; });
+  on("#rjAppeal", () => { caseUpdate(id, { reply: "appeal" }); rjSel = ""; openHosCase(id); const s = box.querySelector(".rj-sec"); if (s) s.scrollIntoView({ block: "start", behavior: "smooth" }); });
+  on("#rjFixOpen", () => { go("pre"); openPre(c.fixPre); });
+  on("#rjFix", () => {
+    const src = c.preId && preGet(c.preId); let n;
+    if (src) { n = clone(src); Object.assign(n, { id: "PRE-" + Date.now().toString(36).toUpperCase(), status: "draft", date: src.date || isoDay() }); ["submittedAt", "submittedBy", "rejectedAt", "caseId", "approvedAmt", "paid", "paidAt"].forEach((k) => delete n[k]); }
+    else { n = blankPre(); const P = patients().find((p) => p.claims.some((x) => x.kind === "case" && x.id === id)); const pol = policyOf(c);
+      n.beneficiary.name = c.patient || ""; n.episodeNo = c.mrn || ""; if (INSURERS.includes(pol.insurer)) n.insurer = pol.insurer; if (pol.no && pol.no !== "—") n.beneficiary.policyNo = pol.no;
+      if (P) { n.beneficiary.patientId = P.pid || ""; Object.assign(n.beneficiary, { memberId: P.info.memberId || "", dob: P.info.dob || "", gender: P.info.gender || "" }); }
+      n.supporting.justification = (c.recordFacts || []).join(" "); n.supporting.chiefComplaint = ""; }
+    n.resubmitOf = c.claimNo; n.fromCase = id;
+    prePut(n); caseUpdate(id, { reply: "fix", fixPre: n.id }); rjSel = "";
+    go("pre"); openPre(n.id); toast(`نموذج مصحح للمطالبة ${c.claimNo}: صحّح ما سبّب الرفض، ثم أرسلها عبر الوسيط.`);
+  });
+  on("#rjClose", () => { const why = box.querySelector("#rjWhy").value, note = box.querySelector("#rjNote").value.trim();
+    if (!confirm(`إغلاق المطالبة ${c.claimNo} وقبول الرفض؟`)) return;
+    caseUpdate(id, { reply: "accept", closedAt: today(), closeReason: why, closeNote: note, status: "أُغلقت: قُبل الرفض" }); rjSel = ""; toast("أُغلقت المطالبة. تُحتسب في تقرير أسباب الرفض."); openHosCase(id); });
+  on("#rjReopen", () => { caseUpdate(id, { reply: "", closedAt: "", closeReason: "", closeNote: "", status: "" }); rjSel = ""; openHosCase(id); });
 }
