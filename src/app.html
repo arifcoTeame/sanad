@@ -314,7 +314,7 @@ code.dn{font-family:ui-monospace,monospace;background:#151515;color:var(--lime);
 .hx-dlg .hx-drop{padding:26px;margin-top:12px}.hx-h2{font-size:15px;font-weight:800;margin:14px 0 8px}.hx-h2 small{font-weight:400;color:var(--faint)}
 .hx-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hx-fields.one{grid-template-columns:1fr}
 /* قبل الإرسال وتدقيق التسديد */
-.hx-row.pre,.hx-row.pay{grid-template-columns:1.3fr 1.3fr .6fr 1fr .9fr}.hx-row .bad,.pf-k b.bad{color:var(--red)}
+.hx-row.pre{grid-template-columns:1.3fr 1.3fr .6fr 1fr .9fr}.hx-row.pay{grid-template-columns:1.4fr .8fr .8fr .8fr .8fr 1fr}.hx-row .bad,.pf-k b.bad{color:var(--red)}
 .chk5{display:inline-flex;gap:3px;vertical-align:middle}.chk5 i{width:14px;height:14px;border-radius:4px;display:block}.chk5 i.pass{background:#C9E86A}.chk5 i.warn{background:#F5C27A}.chk5 i.fail{background:#E0577D}
 .ledger.l3{grid-template-columns:repeat(3,1fr)}.ledger.l4{grid-template-columns:repeat(4,1fr)}.ledger .lc.go{cursor:pointer}.ledger .lc.go:hover{outline:2px solid #151515}.ledger .lc b.bad{color:var(--red)}
 .pf-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;align-items:start}.pf-side{position:sticky;top:12px;display:flex;flex-direction:column;gap:10px}
@@ -604,6 +604,8 @@ img,svg,video,canvas,table{max-width:100%}
 .pf-icd{grid-column:1/-1;font-size:12.5px;color:var(--muted);margin:-2px 0 2px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.pf-icd.ok{color:#2F4A00}.pf-icd.bad{color:var(--red)}.pf-icd.warn{color:var(--amber)}
 .pf-icd button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:2px 8px;font:inherit;font-size:12px;cursor:pointer;direction:ltr}.pf-icd button b{color:#2747B8}.pf-icd button:hover{border-color:#151515;background:#F7FBE4}.pf-desc{grid-column:1/-1;font-size:12px;color:var(--muted);margin:-2px 0 4px}
 .pf-banner{background:#F3FBD0;border-radius:14px;padding:10px 14px;margin-bottom:10px;font-size:13.5px}.pf-miss{margin-top:6px}
+.hx-ben summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.hx-ben summary::before{content:"▸";font-size:13px}.hx-ben[open] summary::before{content:"▾"}.hx-ben[open] summary{margin-bottom:10px}
+.pf-rebuild{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#F7FBE4;border-radius:12px;padding:8px 12px;margin-bottom:8px;font-size:13px}.pf-rebuild.on{background:#FFF3D6}.pf-rebuild button{border:1px solid #151515;background:#fff;border-radius:10px;padding:5px 12px;font:inherit;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
@@ -951,9 +953,10 @@ $("#retBtn").onclick = () => {
 };
 
 // ================= التنقل =================
-const NAVS = { patient: [["cases", "مطالباتي"], ["ben", "ما موقفي؟"], ["records", "سجلي الطبي"], ["about", "عن سَنَد"]], hospital: [["pre", "قبل الإرسال"], ["cases", "المرفوضة"], ["pay", "التسديد"], ["ben", "فحص رفض"], ["lib", "الأحكام"], ["link", "الإعدادات"], ["about", "عن سَنَد"]] };
+const NAVS = { patient: [["cases", "مطالباتي"], ["ben", "ما موقفي؟"], ["records", "سجلي الطبي"], ["about", "عن سَنَد"]], hospital: [["pre", "المطالبات"], ["pay", "التسديد"], ["lib", "الأحكام"], ["link", "الإعدادات"], ["about", "عن سَنَد"]] };
 function go(v) {
-  document.querySelectorAll("#nav button").forEach((x) => x.classList.toggle("on", x.dataset.v === v));
+  const nv = isHos() && v === "cases" ? "pre" : v; // المرفوضة جزء من صفحة المطالبات في حساب المستشفى
+  document.querySelectorAll("#nav button").forEach((x) => x.classList.toggle("on", x.dataset.v === nv));
   document.querySelectorAll(".view").forEach((s) => s.classList.toggle("on", s.id === "v-" + v));
   if (v !== "lib") $("#retbar").classList.remove("on");
   window.scrollTo({ top: 0 });
@@ -1079,16 +1082,19 @@ function runBen() {
   const txt = $("#benText").value.trim();
   const input = { facts: txt, reason: (benSel && benSel.q) || txt, forceReason: txt ? null : benSel && benSel.r, track: benTrack };
   if (!input.reason) return;
-  const r = engine.check(input); const v = BV[r.verdict]();
-  $("#benOut").innerHTML = `<div class="fade">
+  $("#benOut").innerHTML = benBody(engine.check(input));
+}
+function benBody(r, inCase) {
+  const v = BV[r.verdict]();
+  return `<div class="fade">
     <div class="verdict ${v.cls}"><div class="ic">${v.ic}</div><div><h3>${v.h}</h3><p>${v.p}</p></div></div>
     <div class="cols">
       <div class="card"><h2>${isHos() ? "المستندات التي تطلبها اللجان" : "الأوراق التي تقوّي موقفك"}</h2><ul class="ev">${r.evidence.map((e) => `<li>${esc(e)}</li>`).join("")}</ul></div>
-      <div class="card"><h2>خطواتك التالية</h2><ol class="steps">
+      ${inCase ? "" : `<div class="card"><h2>خطواتك التالية</h2><ol class="steps">
         <li>اطلب من الشركة سبب الرفض مكتوباً.</li>
-        <li>أضف المطالبة في «${isHos() ? "لوحة المطالبات" : "مطالباتي"}» وأرفق ${isHos() ? "الملف الطبي" : "سجلك الطبي والتقارير"}، فيكتب سَنَد الرد.</li>
+        <li>أضف المطالبة في «${isHos() ? "المطالبات" : "مطالباتي"}» وأرفق ${isHos() ? "الملف الطبي" : "سجلك الطبي والتقارير"}، فيكتب سَنَد الرد.</li>
         <li>إن رفضت الشركة الرد، نكمل بالشكوى إلى هيئة التأمين ثم الدعوى أمام لجان الفصل.</li>
-      </ol></div>
+      </ol></div>`}
     </div>
     ${isHos() ? `<div class="sec-title">الأحكام الأقرب · ${esc(r.reason.code)} ${esc(r.reason.name)}</div>${r.precedents.map(precCard).join("")}` : `<details class="more"><summary>التفاصيل: الأحكام المشابهة وأرقامها</summary>${r.precedents.map(precCard).join("")}</details>`}
     <p class="disc">معلومات من أحكام اللجان المنشورة، وليست استشارة قانونية.</p>
@@ -1645,15 +1651,16 @@ function openHosCase(id) {
   else if (s === "esc") act = `<div class="t"><b>مُصعَّد للجان منذ ${esc(c.escalated)}</b><br>المرافعة عبر محامٍ شريك مرخّص. الرسوم نفسها: ${pct()}% من المسترد فقط.</div><button class="btn hx-b lime big" id="cPaid">✓ صُرف المبلغ</button>`;
   else if (s === "paid") act = `<div class="t"><b>صُرف ${fmt(c.paid.amount)} ريال في ${esc(c.paid.date)}</b><br>رسوم سَنَد ${pct()}%: ${fmt(feeOf(c.paid.amount))} ريال · صافي المستشفى ${fmt(c.paid.amount - feeOf(c.paid.amount))} ريال</div>`;
   const escCard = c.escalated ? (() => { const r = checkCase(c); const t = c.appeal || appealDraft(c, r); return `<div class="card" style="margin-top:12px"><h2>ملف التصعيد إلى لجان الفصل</h2><div class="hx-letter">${linkify(esc(t))}</div><div class="attrow"><button class="btn ghost" id="cAppPrint">طباعة / PDF</button></div></div>`; })() : "";
-  box.innerHTML = `<div class="fade hx"><button class="back" id="cBack">→ المطالبات المرفوضة</button>
+  box.innerHTML = `<div class="fade hx"><button class="back" id="cBack">→ المطالبات</button>
     <div class="hx-top"><div style="flex:1"><h1><span class="ltr">${esc(c.claimNo)}</span> · ${esc(c.patient)} · ${esc(pol.insurer)}</h1>
       <div class="hx-sub">رُفضت ${fmt(c.amount)} ريال: «${esc(qt(String(c.reason || ""), 16))}»</div></div>${stPill(s)}</div>
     <div class="hx-steps">${steps.map(([k, t], i) => `<span class="${i < cur ? "done" : i === cur ? "on" : ""}">${i < cur ? "✓ " : ""}${t}</span>`).join("")}</div>
     <div class="hx-grid"><div>${attCard}${evCard}</div><div>${letterCard}${escCard}</div></div>
+    <details class="card hx-ben" style="margin-top:12px"><summary><b>فحص الرفض</b> <small class="hx-m">ما حكمت به لجان الفصل في حالات مشابهة، والمستندات التي تطلبها</small></summary>${benBody(checkCase(c), true)}</details>
     ${act ? `<div class="hx-act">${act}</div>` : ""}
     <div id="cPay"></div></div>`;
   const on = (sel, f) => { const el = box.querySelector(sel); if (el) el.onclick = f; };
-  on("#cBack", () => { openCaseId = null; hxEdit = false; renderCases(); });
+  on("#cBack", () => { openCaseId = null; hxEdit = false; go("pre"); renderPre(); });
   const drop = box.querySelector("#cDrop");
   if (drop) { drop.onclick = () => pickFiles((fs) => addFiles(id, fs)); drop.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pickFiles((fs) => addFiles(id, fs)); } };
     drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("on"); }; drop.ondragleave = () => drop.classList.remove("on");
