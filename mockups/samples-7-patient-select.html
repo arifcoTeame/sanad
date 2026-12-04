@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>سَنَد · اختيار المريض</title>
+<style>
+:root{--ink:#151515;--muted:#55555A;--faint:#8E8E95;--line:#E7E5EE;--bg:#F4F3EE;--lime:#E4F873}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Alexandria","Cairo",system-ui,Tahoma,sans-serif;padding:24px}
+.card{max-width:980px;margin:0 auto 14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+h2{font-size:20px;margin:0 0 12px}h2 small{font-weight:400;color:var(--faint);font-size:12px;margin-inline-start:6px}
+.pick{display:flex;gap:8px;margin-bottom:10px}
+.hx-fields{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+label{display:block;background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--lime);border-radius:12px;padding:6px 12px}
+label small{display:block;color:var(--faint);font-size:12px}
+input,select{width:100%;border:0;font:inherit;font-weight:700;font-size:14.5px;background:transparent;padding:2px 0;outline:0;color:var(--ink)}
+.pick label{flex:1}.btn{border:1px solid #151515;background:#fff;border-radius:12px;padding:0 16px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.cap{max-width:980px;margin:0 auto 8px;color:var(--muted);font-size:13.5px}
+@media(max-width:760px){.hx-fields{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<p class="cap">عينة مبسطة: قائمة منسدلة بالمرضى، وبجانبها زر «+ مريض جديد». اختر مريضاً لترى التعبئة.</p>
+<div class="card"><h2>② المريض <small>Beneficiary</small></h2>
+  <div class="pick">
+    <label><small>المريض</small><select id="sel">
+      <option value="">— اختر مريضاً —</option>
+      <option value="a">Test Patient Alpha · MRN 4455667</option>
+      <option value="m">محمد العتيبي · MRN 5521840</option>
+      <option value="n">نورة القحطاني · MRN 5530217</option>
+    </select></label>
+    <button class="btn" id="new">+ مريض جديد</button>
+  </div>
+  <div class="hx-fields">
+    <label><small>الاسم</small><input id="f0"></label><label><small>رقم الهوية أو الإقامة *</small><input id="f1" class="ltr"></label>
+    <label><small>رقم العضوية (Member ID) *</small><input id="f2"></label><label><small>رقم الوثيقة</small><input id="f3"></label>
+    <label><small>تاريخ الميلاد *</small><input id="f4" type="date"></label><label><small>الجنس *</small><select id="f5"><option value="">—</option><option>ذكر</option><option>أنثى</option></select></label>
+  </div>
+</div>
+<script>
+const P = { a: ["Test Patient Alpha", "1012345678", "MBR-88120456", "POL-2026-7781", "1968-02-10", "ذكر"], m: ["محمد العتيبي", "1098765432", "MBR-77201934", "POL-2026-1180", "1979-04-12", "ذكر"], n: ["نورة القحطاني", "1076543210", "MBR-66310522", "POL-2026-0942", "1990-09-03", "أنثى"] };
+const fill = (v) => (v || ["", "", "", "", "", ""]).forEach((x, i) => (document.getElementById("f" + i).value = x));
+document.getElementById("sel").onchange = (e) => fill(P[e.target.value]);
+document.getElementById("new").onclick = () => { document.getElementById("sel").value = ""; fill(); document.getElementById("f0").focus(); };
+</script></body></html>
