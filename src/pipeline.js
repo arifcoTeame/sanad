@@ -67,6 +67,8 @@
       const pr = r.principles[0]; if (pr) L.push(`ويؤيد ذلك المبدأ (${pr.code}) من مدونة المبادئ، ص ${pr.page}.`);
       L.push("");
     }
+    const g = (r.regulations || [])[0];
+    if (g) { L.push(`${ord[n++]}: ما تنص عليه الأنظمة:`, `النص (${g.code}) من ${g.doc}، ${g.article}، ص ${g.page}: «${qt(g.text, 30)}»`, ""); }
     L.push(`الطلب: إعادة النظر في القرار وصرف كامل المبلغ${claim.amount ? " (" + fmt(claim.amount) + " ريال)" : ""} خلال المدة النظامية، وفي حال عدم الاستجابة سنتقدم بدعوى أمام لجان الفصل في المنازعات التأمينية.`);
     if (files && files.length) { L.push("", "المرفقات:"); files.forEach((f) => L.push("- " + f)); }
     if (signer) L.push("", `مقدّمه: ${signer}${org ? " · " + org : ""}`);

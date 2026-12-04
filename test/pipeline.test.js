@@ -3,7 +3,7 @@ const test = require("node:test");
 const assert = require("node:assert");
 const Sanad = require("../src/engine");
 const P = require("../src/pipeline");
-const kb = require("../data/kb.json");
+const kb = require("../data/load.js")();
 const engine = Sanad.createEngine(kb);
 const files = ["اشعار_رفض.pdf", "تقرير_الطوارئ.pdf", "نتائج_التحاليل.pdf"].map((name) => ({ name }));
 const claim = { claimNo: "PR-T-1", insurer: "شركة (ب)", amount: 64300, reason: "الحالة ليست طارئة ولم تُطلب موافقة مسبقة" };

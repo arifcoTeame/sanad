@@ -931,6 +931,7 @@ function precCard(p) {
   <div class="quote">${esc(p.statement)}</div><div class="note">باختصار: ${esc(p.note)}</div></div>`;
 }
 function princCard(p) { return `<div class="prec"><div class="hd"><b>المبدأ ${ref(p.code)}</b><span class="meta">ص ${p.page}</span></div><div class="quote">${esc(p.text)}</div></div>`; }
+function regCard(g) { return `<div class="prec"><div class="hd"><b>النص <span class="code">${esc(g.code)}</span></b><span class="chip">${esc(g.doc)}</span><span class="meta">${esc(g.article)} · ص ${g.page}</span></div><div class="quote">${esc(g.text)}</div><div class="note">باختصار: ${esc(g.note)}</div></div>`; }
 function gateHtml(g) {
   return `<div class="gate">${g.findings.map((f) => `<div class="f"><span class="chip ${f.ok ? "ok" : "bad"}">${f.ok ? "✓ مطابق" : "✕ غير مطابق"}</span><b>${esc(f.type)}</b><span class="v">${f.type === "اقتباس" ? "«" + esc(f.value) + "»" : f.ok ? (f.type === "رمز" ? ref(f.value) : ref(f.source, f.value)) : esc(f.value)}</span>${f.source ? `<span class="meta">${f.ok && f.type === "اقتباس" ? esc(f.source.split(" ")[0]) + " " + ref(f.source.split(" ").slice(1).join(" ")) : ""}</span>` : ""}</div>`).join("")}</div>
   <div class="banner ${g.ok ? "ok" : "bad"}">${g.ok ? "فحص المراجع: كل نص ورقم في الخطاب مطابق للمصدر الرسمي. اضغط أي رقم لقراءة الحكم." : `أوقفنا ${g.blocked.length === 1 ? "مرجعاً واحداً" : g.blocked.length + " مراجع"} لا ${g.blocked.length === 1 ? "يطابق" : "تطابق"} المصدر الرسمي. صحّحه قبل الإرسال.`}</div>`;
@@ -1173,6 +1174,8 @@ function objectionDraft(c, r) {
     const pr = r.principles[0]; if (pr) L.push(`ويؤيد ذلك المبدأ (${pr.code}) من مدونة المبادئ، ص ${pr.page}.`);
     L.push("");
   }
+  const g = (r.regulations || [])[0];
+  if (g) L.push(`${["أولاً", "ثانياً", "ثالثاً"][(F.length ? 1 : 0) + (use.length ? 1 : 0)]}: ما تنص عليه الأنظمة:`, `النص (${g.code}) من ${g.doc}، ${g.article}، ص ${g.page}: «${qt(g.text, 30)}»`, "");
   L.push("الطلب: إعادة النظر في القرار وصرف " + (c.offered ? `كامل التقدير المعتمد (${fmt(c.amount)} ريال)` : `كامل المبلغ (${fmt(c.amount)} ريال)`) + (isHos() ? " خلال المدة النظامية، وفي حال عدم الاستجابة سنتقدم بدعوى أمام لجان الفصل في المنازعات التأمينية." : " خلال المدة النظامية، وفي حال عدم الاستجابة سأتقدم بشكوى إلى هيئة التأمين ثم بدعوى أمام لجان الفصل في المنازعات التأمينية."));
   const A = attNames(c); if (A.length) { L.push("", "المرفقات:"); A.forEach((a) => L.push("- " + a)); }
   L.push("", `مقدّمه: ${ME.name}${isHos() ? " · " + ME.title + "، " + ME.org : ""} · ${today()}`);
@@ -1190,6 +1193,7 @@ function appealDraft(c, r) {
   L.push("أسباب الاستئناف:");
   forMe.forEach((p, i) => L.push(`${i + 1}. استقر قضاء اللجان في السابقة (${p.code})، القرار الاستئنافي رقم ${p.appeal_no}، ص ${p.page}، على أن: «${qt(p.statement, 26)}»`));
   const pr = r.principles[0]; if (pr) L.push(`ويؤيد ذلك المبدأ (${pr.code}) من مدونة المبادئ، ص ${pr.page}.`);
+  const g = (r.regulations || [])[0]; if (g) L.push(`وينص (${g.code}) من ${g.doc}، ${g.article}، ص ${g.page}، على أن: «${qt(g.text, 30)}»`);
   const A = attNames(c); L.push("المرفقات:"); (A.length ? A : r.evidence).forEach((a) => L.push("- " + a));
   L.push("يُقدَّم هذا الطلب عبر القنوات الرسمية للأمانة العامة للجان الفصل.");
   return L.join("\n");
@@ -1197,7 +1201,7 @@ function appealDraft(c, r) {
 function refsUsed(text) {
   const g = engine.verify(text); const seen = new Set(); const out = [];
   g.findings.filter((f) => f.ok && f.type !== "اقتباس").forEach((f) => { const c = f.type === "رمز" ? f.value : f.source; if (c && !seen.has(c)) { seen.add(c); out.push(c); } });
-  return out.length ? `<div class="sec-title">المراجع في هذا الخطاب <span style="font-weight:600;color:var(--faint);font-size:12.5px">(اضغط لقراءة الحكم أو المبدأ)</span></div><div class="attrow">${out.map((c) => `<span class="chip">${PREC.has(c) ? "الحكم" : "المبدأ"} ${ref(c)}</span>`).join("")}</div>` : "";
+  return out.length ? `<div class="sec-title">المراجع في هذا الخطاب <span style="font-weight:600;color:var(--faint);font-size:12.5px">(اضغط لقراءة الحكم أو المبدأ)</span></div><div class="attrow">${out.map((c) => `<span class="chip">${PREC.has(c) ? "الحكم" : PRINC.has(c) ? "المبدأ" : "النص"} ${ref(c)}</span>`).join("")}</div>` : "";
 }
 
 // ================= المستندات والمرفقات =================
@@ -1311,7 +1315,8 @@ function openPatCase(id, tab) {
     <details class="more"><summary>التفاصيل للمختصين: الأحكام المشابهة وأرقامها</summary>
       <div class="reason" style="margin-top:10px"><span class="chip">تصنيف سبب الرفض</span><b>${esc(r.reason.code)} · ${esc(r.reason.name)}</b></div>
       <div class="cols"><div><div class="sec-title">الأحكام الأقرب <span style="font-weight:600;color:var(--faint);font-size:12.5px">(اضغط الرقم لقراءة الحكم)</span></div>${r.precedents.map(precCard).join("")}</div>
-      <div><div class="sec-title">القواعد الثابتة عند اللجان (المبادئ)</div>${r.principles.map(princCard).join("") || '<p class="disc">لا يوجد مبدأ مرتبط مباشرة.</p>'}</div></div></details>`;
+      <div><div class="sec-title">القواعد الثابتة عند اللجان (المبادئ)</div>${r.principles.map(princCard).join("") || '<p class="disc">لا يوجد مبدأ مرتبط مباشرة.</p>'}</div></div>
+      ${(r.regulations || []).length ? `<div class="sec-title">ما تنص عليه الأنظمة <span style="font-weight:600;color:var(--faint);font-size:12.5px">(مجلس الضمان الصحي)</span></div>${r.regulations.map(regCard).join("")}` : ""}</details>`;
   if (caseTab === "docs") body = docsHtml(c, r);
   if (caseTab === "objection") {
     const t0 = performance.now(); const r2 = checkCase(c); const txt = c.objection || objectionDraft(c, r2); const secs = Math.max(0.01, (performance.now() - t0) / 1000);

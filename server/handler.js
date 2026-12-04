@@ -2,7 +2,7 @@
 const Sanad = require("../src/engine");
 const P = require("../src/pipeline");
 const C = require("./claude");
-const kb = require("../data/kb.json");
+const kb = require("../data/load.js")();
 const engine = Sanad.createEngine(kb);
 
 const MAX_FILES = 10;

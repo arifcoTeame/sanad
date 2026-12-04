@@ -8,7 +8,7 @@
 const fs = require("fs");
 const path = require("path");
 const { createEngine, caseText } = require("../src/engine.js");
-const kb = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/kb.json"), "utf8"));
+const kb = require("../data/load.js")();
 const audit = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/audit_rows.json"), "utf8"));
 const auditBy = new Map(audit.map((r) => [r.code, r]));
 const prec = new Map(kb.precedents.map((p) => [p.code, p]));

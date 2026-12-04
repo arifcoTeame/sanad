@@ -6,7 +6,7 @@
 const fs = require("fs");
 const path = require("path");
 const { createEngine } = require("../src/engine.js");
-const kb = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/kb.json"), "utf8"));
+const kb = require("../data/load.js")();
 const e = createEngine(kb);
 const RE = /(\d{1,5})\s*\/\s*(أع|أ|ر)\s*\/?\s*(\d{4})/;
 const norm = (s) => String(s).replace(/\s/g, "");

@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const fs = require("fs");
 const path = require("path");
 const { createEngine } = require("../src/engine.js");
-const kb = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/kb.json"), "utf8"));
+const kb = require("../data/load.js")();
 const demo = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/demo.json"), "utf8"));
 const e = createEngine(kb);
 const byId = Object.fromEntries(demo.cases.map((c) => [c.id, c]));
@@ -110,4 +110,19 @@ test("دفعة الرفض التجريبية للمستشفى: كل رفض يُ�
 test("الرسوم نسبة من المسترد فقط: لا رسوم ثابتة للرد", () => {
   assert.equal(demo.fee.rate, 0.15);
   assert.equal(demo.fee.draft, undefined);
+});
+
+test("النصوص النظامية: تُربط بسبب الرفض وتجتاز بوابة التحقق حرفياً", () => {
+  const r = e.check({ track: "health", reason: "رفض لتأخر الموافقة المسبقة", facts: "لم ترد الشركة على طلب الموافقة إلا بعد ثلاث ساعات", forceReason: "H06" });
+  assert.equal(r.regulations[0].code, "6/ل.ح");
+  assert.ok(r.draft.includes("(6/ل.ح)"));
+  assert.equal(r.gate.ok, true);
+  assert.ok(r.gate.findings.some((f) => f.type === "اقتباس" && f.ok && f.source === "نص نظامي 6/ل.ح"));
+  for (const g of kb.regulations.items) assert.equal(e.verify(`النص (${g.code}): «${g.text.split(" ").slice(0, 20).join(" ")}»`).ok, true, g.code);
+  // كلمة واحدة محرّفة، ورمز نص غير موجود، يُحجبان
+  assert.equal(e.verify("«في حال عدم استلام مقدم الخدمة الرد على طلب الموافقة العلاجية خلال تسعين (90) دقيقة من إرسالها»").ok, false);
+  assert.equal(e.verify("النص (99/ل.ح)").ok, false);
+  // كل رمز في الربط موجود في النصوص
+  const codes = new Set(kb.regulations.items.map((g) => g.code));
+  for (const [k, list] of Object.entries(kb.regulations.by_reason)) for (const c of list) assert.ok(codes.has(c), k + " " + c);
 });
