@@ -108,6 +108,6 @@ test("دفعة الرفض التجريبية للمستشفى: كل رفض يُ�
 });
 
 test("الرسوم نسبة من المسترد فقط: لا رسوم ثابتة للرد", () => {
-  assert.equal(demo.fee.rate, 0.15);
+  assert.equal(demo.fee.rate, 0.1);
   assert.equal(demo.fee.draft, undefined);
 });

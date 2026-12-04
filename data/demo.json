@@ -1,9 +1,9 @@
 {
  "note": "بيانات تجريبية مصطنعة بالكامل لأغراض العرض. لا تمثل أشخاصاً أو وثائق أو قضايا أو منشآت حقيقية.",
  "fee": {
-  "rate": 0.15,
+  "rate": 0.1,
   "manualMinutes": 35,
-  "label": "رسوم سَنَد: 15% من المبلغ المسترد فقط، ولا شيء مقدّماً",
+  "label": "رسوم سَنَد: 10% من المبلغ المسترد فقط، ولا شيء مقدّماً",
   "manualNote": "افتراض من الفريق نقيسه في التجربة"
  },
  "users": {
@@ -18,6 +18,14 @@
    "title": "إدارة المطالبات",
    "org": "مستشفى الشفاء (تجريبي)",
    "id": "1000000001"
+  },
+  "doctor": {
+   "name": "د. طبيب تجريبي",
+   "title": "طبيب باطنة · ترخيص 99-R-0000001",
+   "org": "مستشفى الشفاء (تجريبي)",
+   "id": "1000000003",
+   "license": "99-R-0000001",
+   "specialty": "الباطنة"
   }
  },
  "claimants": {
@@ -622,6 +630,250 @@
     "recordFacts": [
      "المريض قدّم بطاقة تأمين سارية عند الدخول، وتحقق المستشفى من الأهلية في يوم العلاج."
     ]
+   }
+  ]
+ },
+ "contracts": {
+  "note": "عقود تجريبية بين المستشفى وشركات التأمين: أسعار الخدمات والخصم المتفق عليه ونسبة تحمّل المريض ومهلة التقديم. تُستبدل بعقود المستشفى الفعلية.",
+  "شركة التأمين (أ) · تجريبية": {
+   "discount": 0.15,
+   "copay": 0.2,
+   "copayCap": 100,
+   "submitDays": 30,
+   "prices": {
+    "CONS-SP": 280,
+    "RAD-MRI": 1700,
+    "LAB-HBA1C": 85
+   }
+  },
+  "شركة التأمين (ب) · تجريبية": {
+   "discount": 0.1,
+   "copay": 0.1,
+   "copayCap": 75,
+   "submitDays": 45,
+   "prices": {
+    "ADM-DAY": 1400,
+    "RAD-CT": 1100
+   }
+  }
+ },
+ "preClaims": [
+  {
+   "id": "PRE-1001",
+   "status": "draft",
+   "date": "2026-12-02",
+   "type": "professional",
+   "subType": "op",
+   "episodeNo": "EP-2026-55120",
+   "insurer": "شركة التأمين (أ) · تجريبية",
+   "eligibilityRef": "ELG-77120",
+   "preauthRef": "",
+   "preexisting": "no",
+   "beneficiary": {
+    "name": "مريض · 46 سنة (تجريبي)",
+    "patientId": "1000000046",
+    "memberId": "A-4471209",
+    "policyNo": "HLT-GRP-0207731",
+    "dob": "1980-03-14",
+    "gender": "male"
+   },
+   "careTeam": {
+    "name": "د. طبيب تجريبي",
+    "license": "99-R-0000001",
+    "specialty": "الباطنة",
+    "role": "primary"
+   },
+   "diagnoses": [
+    {
+     "code": "M54.5",
+     "type": "principal",
+     "desc": "ألم أسفل الظهر"
+    }
+   ],
+   "supporting": {
+    "chiefComplaint": "ألم أسفل الظهر",
+    "onset": "",
+    "justification": "ألم في الظهر",
+    "vitals": {
+     "temp": "36.8",
+     "pulse": "78",
+     "sys": "128",
+     "dia": "82"
+    }
+   },
+   "items": [
+    {
+     "svc": "CONS-SP",
+     "code": "SBS-DEMO-0101",
+     "qty": 1,
+     "price": 280
+    },
+    {
+     "svc": "RAD-MRI",
+     "code": "SBS-DEMO-5512",
+     "qty": 1,
+     "price": 1800
+    }
+   ],
+   "attachments": [],
+   "note": "مثال: رنين مغناطيسي دون موافقة مسبقة ومبرر طبي قصير"
+  },
+  {
+   "id": "PRE-1002",
+   "status": "sent_to_rcm",
+   "date": "2026-11-30",
+   "type": "professional",
+   "subType": "op",
+   "episodeNo": "EP-2026-55031",
+   "insurer": "شركة التأمين (أ) · تجريبية",
+   "eligibilityRef": "ELG-76988",
+   "preauthRef": "",
+   "preexisting": "yes",
+   "beneficiary": {
+    "name": "مريضة · 52 سنة (تجريبي)",
+    "patientId": "1000000052",
+    "memberId": "A-4470551",
+    "policyNo": "HLT-GRP-0207731",
+    "dob": "1974-08-02",
+    "gender": "female"
+   },
+   "careTeam": {
+    "name": "د. طبيب تجريبي",
+    "license": "99-R-0000001",
+    "specialty": "الباطنة",
+    "role": "primary"
+   },
+   "diagnoses": [
+    {
+     "code": "E11.65",
+     "type": "principal",
+     "desc": "سكري النوع الثاني مع ارتفاع السكر"
+    },
+    {
+     "code": "E78.5",
+     "type": "secondary",
+     "desc": "ارتفاع دهون الدم"
+    }
+   ],
+   "supporting": {
+    "chiefComplaint": "متابعة السكري وعطش متكرر",
+    "onset": "منذ 3 أسابيع",
+    "justification": "مريضة سكري منذ 2019، قراءات السكر الصائم 190 إلى 240 خلال ثلاثة أسابيع رغم الالتزام بالعلاج، ونحتاج التراكمي ودهون الدم لتعديل الجرعة",
+    "vitals": {
+     "temp": "36.6",
+     "pulse": "84",
+     "sys": "138",
+     "dia": "86"
+    }
+   },
+   "items": [
+    {
+     "svc": "CONS-SP",
+     "code": "SBS-DEMO-0101",
+     "qty": 1,
+     "price": 280
+    },
+    {
+     "svc": "LAB-HBA1C",
+     "code": "SBS-DEMO-3021",
+     "qty": 1,
+     "price": 85
+    },
+    {
+     "svc": "LAB-LIPID",
+     "code": "SBS-DEMO-3030",
+     "qty": 1,
+     "price": 120
+    }
+   ],
+   "attachments": [
+    {
+     "name": "lab-request.pdf",
+     "kind": "lab",
+     "size": 180000
+    }
+   ],
+   "sentBy": "د. طبيب تجريبي",
+   "sentToRcm": "2026/11/30"
+  }
+ ],
+ "remittances": {
+  "note": "إشعارات تسوية تجريبية لمطالبات مقبولة: المتوقع حسب العقد مقابل المصروف فعلاً.",
+  "rows": [
+   {
+    "id": "RM-501",
+    "claimNo": "PR-2026-3120",
+    "patient": "مريض · 61 سنة (تجريبي)",
+    "insurer": "شركة التأمين (ب) · تجريبية",
+    "date": "2026/11/20",
+    "items": [
+     {
+      "svc": "ADM-DAY",
+      "qty": 3,
+      "price": 1400
+     },
+     {
+      "svc": "RAD-CT",
+      "qty": 1,
+      "price": 1100
+     }
+    ],
+    "paid": 4425,
+    "deductions": [
+     {
+      "reason": "خفض سعر يوم السرير من 1,400 إلى 1,300 ريال",
+      "amount": 270,
+      "valid": false
+     }
+    ]
+   },
+   {
+    "id": "RM-502",
+    "claimNo": "PR-2026-3141",
+    "patient": "مريضة · 37 سنة (تجريبي)",
+    "insurer": "شركة التأمين (أ) · تجريبية",
+    "date": "2026/11/22",
+    "items": [
+     {
+      "svc": "CONS-SP",
+      "qty": 1,
+      "price": 280
+     },
+     {
+      "svc": "RAD-MRI",
+      "qty": 1,
+      "price": 1700
+     }
+    ],
+    "paid": 1439,
+    "deductions": [
+     {
+      "reason": "خصم إضافي دون سبب مذكور في إشعار التسوية",
+      "amount": 144,
+      "valid": false
+     }
+    ]
+   },
+   {
+    "id": "RM-503",
+    "claimNo": "PR-2026-3177",
+    "patient": "مريض · 25 سنة (تجريبي)",
+    "insurer": "شركة التأمين (أ) · تجريبية",
+    "date": "2026/11/25",
+    "items": [
+     {
+      "svc": "ER-VISIT",
+      "qty": 1,
+      "price": 450
+     },
+     {
+      "svc": "LAB-CBC",
+      "qty": 1,
+      "price": 60
+     }
+    ],
+    "paid": 346.8,
+    "deductions": []
    }
   ]
  }
