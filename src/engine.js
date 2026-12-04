@@ -121,6 +121,7 @@
     for (const p of kb.precedents) for (const k of ["appeal_no", "primary_no"]) if (p[k]) decisionNos.set(dn(p[k]), p.code);
     for (const p of kb.principles) for (const d of p.decisions || []) if (!decisionNos.has(dn(d))) decisionNos.set(dn(d), p.code);
     const codes = new Set([...kb.precedents.map((p) => p.code), ...kb.principles.map((p) => p.code), ...regBy.keys()]);
+    const sbs = sbsIndex(kb);
     const regOut = (x) => { const d = regs.docs[x.code.split("/")[1]] || {}; return { code: x.code, doc: d.name || "", article: x.article, page: x.page, text: x.text, note: x.note }; };
 
     function classify(text, track) {
@@ -152,7 +153,7 @@
       const principles = reason.principles_linked.map((c) => princBy.get(c)).filter(Boolean).map((p) => ({ code: p.code, text: clean(p.text), page: p.page, linked: true }))
         .concat(reason.principles_thematic.map((c) => princBy.get(c)).filter(Boolean).map((p) => ({ code: p.code, text: clean(p.text), page: p.page, linked: false })));
       const regulations = (regs.by_reason[reason.code] || []).map((c) => regBy.get(c)).filter(Boolean).map(regOut);
-      const result = { track: reason.track || "motor", reason: { code: reason.code, name: reason.name, confidence: top.share, alternatives: ranked.slice(1, 3) }, verdict, verdictLabel: EFFECT[verdict], precedents: precs, principles: principles.slice(0, 3), regulations, evidence: evidenceFor(reason.code, text, precs), inScope: !!reason.mvp, expertReviewed: !!reason.mvp };
+      const result = { track: reason.track || "motor", reason: { code: reason.code, name: reason.name, confidence: top.share, alternatives: ranked.slice(1, 3) }, verdict, verdictLabel: EFFECT[verdict], precedents: precs, principles: principles.slice(0, 3), regulations, services: servicesFor(sbs, input.services), evidence: evidenceFor(reason.code, text, precs), inScope: !!reason.mvp, expertReviewed: !!reason.mvp };
       result.draft = draft(input, result);
       result.gate = verify(result.draft);
       return result;
@@ -174,6 +175,11 @@
       if (p0) lines.push(`وفي واقعة مماثلة: السابقة (${p0.code})، القرار الاستئنافي رقم ${p0.appeal_no}، ص ${p0.page}: «${shortQuote(p0.statement)}»`);
       const g0 = r.regulations[0];
       if (g0) lines.push(`والنص النظامي (${g0.code}) من ${g0.doc}، ${g0.article}، ص ${g0.page}: «${shortQuote(g0.text)}»`);
+      const fl = (r.services || []).filter((x) => x.flags.length);
+      if (fl.length) {
+        lines.push("ملاحظات على الخدمات محل المطالبة (دليل SBS):");
+        for (const x of fl) for (const f of x.flags) lines.push(`- ${x.code} ${x.short}: ${f.note} ${f.regs.map((c) => "(" + c + ")").join(" ")}`);
+      }
       lines.push("المطلوب لاستكمال المطالبة:");
       r.evidence.forEach((e) => lines.push("- " + e));
       return lines.join("\n");
@@ -208,6 +214,38 @@
     return { classify, check, verify, batch, reasons: kb.reasons, size: ex.length, version: "1.0" };
   }
 
+  // ---------- دليل الخدمات SBS V3: بحث بالرمز وربط بالنصوص النظامية ----------
+  const sbsCache = new WeakMap();
+  function sbsIndex(kb) {
+    if (!kb.sbs) return null;
+    if (sbsCache.has(kb.sbs)) return sbsCache.get(kb.sbs);
+    const rules = ((kb.sbs_rules && kb.sbs_rules.rules) || []).map((r) => ({ ...r, re: r.pattern ? new RegExp(r.pattern, "i") : null, codeSet: new Set(r.codes || []) }));
+    const by = new Map(kb.sbs.rows.map((x) => [x[0], x]));
+    const flagsFor = (row) => rules.filter((r) => r.codeSet.has(row[0]) || (r.blocks && (r.blocks[row[2]] || []).includes(row[3])) || (r.re && r.re.test(row[1]) && (!r.chapters || r.chapters.includes(row[2]))))
+      .map((r) => ({ id: r.id, kind: r.kind, label: r.label, note: r.note, regs: r.regs }));
+    const norm = (c) => { const d = String(c || "").replace(/[٠-٩]/g, (x) => "٠١٢٣٤٥٦٧٨٩".indexOf(x)).replace(/\D/g, ""); return d.length === 9 ? `${d.slice(0, 5)}-${d.slice(5, 7)}-${d.slice(7)}` : null; };
+    function lookup(code) {
+      const k = norm(code); const row = k && by.get(k);
+      if (!row) return null;
+      return { code: row[0], short: row[1], chapter: row[2], chapterName: kb.sbs.chapters[row[2]] || "", block: row[3], flags: flagsFor(row) };
+    }
+    function search(q, limit = 20) {
+      q = String(q || "").trim(); if (!q) return [];
+      const k = norm(q); if (k) { const r = lookup(k); return r ? [r] : []; }
+      const lq = q.toLowerCase(), out = [];
+      for (const row of kb.sbs.rows) { if (row[0].startsWith(q) || row[1].toLowerCase().includes(lq) || row[3].toLowerCase().includes(lq)) { out.push(lookup(row[0])); if (out.length >= limit) break; } }
+      return out;
+    }
+    const api = { lookup, search, norm, size: kb.sbs.rows.length };
+    sbsCache.set(kb.sbs, api);
+    return api;
+  }
+  // يحوّل قائمة رموز إلى خدمات معروفة/مجهولة؛ المجهول لا يُستشهد به ولا يُبنى عليه
+  function servicesFor(sbs, list) {
+    if (!sbs || !list || !list.length) return [];
+    return [...new Set(list.map(String))].map((c) => sbs.lookup(c) || { code: String(c), unknown: true, flags: [] });
+  }
+
   // محرك لكل مسار (المركبات، الصحي) بفهرس مستقل، حتى لا تؤثر سوابق مسار على تصنيف الآخر
   function createEngine(kb, opts = {}) {
     const tracks = [...new Set(kb.reasons.map((r) => r.track || "motor"))];
@@ -220,6 +258,7 @@
       verify: (text) => eng.motor.verify(text),
       batch: (rows) => rows.map((row) => pick(row.track).batch([row])[0]),
       evidenceList: (code) => (EVIDENCE[code] || []).map((e) => e[0]),
+      sbs: sbsIndex(kb),
       reasons: kb.reasons, regulations: kb.regulations || null, tracks, version: "1.0",
     };
   }
