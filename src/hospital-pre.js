@@ -1,4 +1,5 @@
-// ================= قبل الإرسال: نموذج الطبيب ← فحص سَنَد ← مختص التأمين يرسل عبر الوسيط =================
+// ================= قبل الإرسال: حساب المستشفى (الأطباء ومختصو التأمين معاً) =================
+// الطبيب يعبّئ النموذج ← سَنَد يفحصه ← يُرسل عبر الوسيط ← قُبلت (تدقيق التسديد) أو رُفضت (الاعتراض)
 // ================= بعد الصرف: تدقيق التسديد مقابل العقد =================
 // يعمل داخل الواجهة (يستخدم دوال app.html العامة: $، esc، fmt، stGet، stSet، toast، download، printLetter، go…).
 const PS = window.SanadPre;
@@ -6,11 +7,9 @@ const CONTRACTS = DEMO.contracts || {};
 const contractOf = (c) => CONTRACTS[c.insurer] || {};
 const INSURERS = Object.keys(CONTRACTS).filter((k) => k !== "note");
 const PRE_ST = {
-  draft: ["مسودة", "p-new"], returned: ["أعاده المختص", "p-esc"], sent_to_rcm: ["عند مختص التأمين", "p-ready"],
-  submitted: ["أُرسلت لنفيس", "p-sent"], accepted: ["قُبلت", "p-paid"], rejected: ["رُفضت", "p-bad"],
+  draft: ["لم تُرسل بعد", "p-new"], submitted: ["أُرسلت لنفيس", "p-sent"], accepted: ["قُبلت", "p-paid"], rejected: ["رُفضت", "p-bad"],
 };
 const prePill = (s) => `<span class="hx-pill ${PRE_ST[s][1]}">${PRE_ST[s][0]}</span>`;
-const isDoc = () => STAFF === "doctor";
 const clone = (o) => JSON.parse(JSON.stringify(o));
 function preList() { const st = stGet(); return st.__pre || clone(DEMO.preClaims || []); }
 function preSave(list) { const st = stGet(); st.__pre = list; stSet(st); }
@@ -19,13 +18,13 @@ function prePut(c) { const L = preList(); const i = L.findIndex((x) => x.id === 
 const preAudit = (c) => PS.audit(c, { contract: contractOf(c), today: new Date().toISOString().slice(0, 10) });
 const isoDay = () => new Date().toISOString().slice(0, 10);
 const ST_IC = { pass: ["✓", "y"], warn: ["!", "w"], fail: ["✕", "n"] };
-let preOpen = null;
+let preOpen = null; let preF = "";
 
 function blankPre() {
   return { id: "PRE-" + Date.now().toString(36).toUpperCase(), status: "draft", date: isoDay(), type: "professional", subType: "op", episodeNo: "", insurer: INSURERS[0] || "",
     eligibilityRef: "", preauthRef: "", preexisting: "no",
     beneficiary: { name: "", patientId: "", memberId: "", policyNo: "", dob: "", gender: "" },
-    careTeam: { name: ME.name, license: ME.license || "", specialty: ME.specialty || "", role: "primary" },
+    careTeam: { name: "", license: "", specialty: "", role: "primary" },
     diagnoses: [{ code: "", type: "principal", desc: "" }],
     supporting: { chiefComplaint: "", onset: "", justification: "", vitals: { temp: "", pulse: "", sys: "", dia: "", resp: "", spo2: "" } },
     items: [{ svc: "CONS-GP", code: "", qty: 1, price: "" }], attachments: [] };
@@ -35,38 +34,49 @@ function blankPre() {
 function renderPre() {
   preOpen = null;
   const all = preList().map((c) => ({ c, a: preAudit(c) }));
-  const mine = isDoc() ? all : all.filter(({ c }) => c.status !== "draft");
-  const order = isDoc() ? { returned: 0, draft: 1, sent_to_rcm: 2, submitted: 3, rejected: 4, accepted: 5 } : { sent_to_rcm: 0, submitted: 1, returned: 2, rejected: 3, accepted: 4 };
-  mine.sort((x, y) => (order[x.c.status] ?? 9) - (order[y.c.status] ?? 9));
-  const waiting = all.filter(({ c }) => c.status === "sent_to_rcm");
-  const risk = waiting.reduce((s, x) => s + x.a.atRisk, 0);
+  const order = { draft: 0, submitted: 1, rejected: 2, accepted: 3 };
+  all.sort((x, y) => (order[x.c.status] ?? 9) - (order[y.c.status] ?? 9));
+  const drafts = all.filter(({ c }) => c.status === "draft"), ready = drafts.filter((x) => x.a.ready);
+  const risk = drafts.reduce((s, x) => s + x.a.atRisk, 0);
+  const rej = myCases().map((c) => caseState(c.id)).filter((c) => !c.paid).length;
+  const under = payRows().filter((x) => payStage(x) === "under" || payStage(x) === "req");
+  const F = [["", "الكل", all.length], ["draft", "لم تُرسل", drafts.length], ["submitted", "أُرسلت", all.filter((x) => x.c.status === "submitted").length], ["rejected", "رُفضت", all.filter((x) => x.c.status === "rejected").length], ["accepted", "قُبلت", all.filter((x) => x.c.status === "accepted").length]].filter((f) => f[0] === "" || f[2]);
+  const list = all.filter((x) => !preF || x.c.status === preF);
   $("#preBox").innerHTML = `<div class="fade hx">
-    <div class="hx-top"><div style="flex:1"><h1>${isDoc() ? "مطالباتي قبل الإرسال" : "قبل الإرسال لنفيس"}</h1>
-      <div class="hx-sub">${isDoc() ? "عبّئ النموذج، فيفحصه سَنَد بخمسة فحوص قبل أن يصل إلى مختص التأمين. الأحمر يُرفض غالباً، فأصلحه قبل الإرسال." : "مطالبات وصلت من الأطباء بعد فحص سَنَد. راجع الملاحظات، ثم أرسلها عبر الوسيط (مثل وصيل) أو أعدها للطبيب."}</div></div>
-      ${isDoc() ? '<button class="btn hx-new" id="pNew">+ نموذج مطالبة جديد</button>' : `<button class="btn ghost hx-imp" id="pCsv" ${waiting.length ? "" : "disabled"}>⇩ ملف الرفع للوسيط (${waiting.length})</button>`}</div>
-    ${isDoc() ? "" : `<div class="ledger l3"><div class="lc"><span>بانتظار الإرسال</span><b>${waiting.length}</b><small>مطالبة</small></div><div class="lc"><span>قيمتها</span><b>${fmt(Math.round(waiting.reduce((s, x) => s + x.a.totals.payer, 0)))}</b><small>ريال</small></div><div class="lc lcfee"><span>معرّض للرفض</span><b>${fmt(Math.round(risk))}</b><small>ريال حسب الفحص</small></div></div>`}
+    <div class="hx-top"><div style="flex:1"><h1>مطالبات المستشفى</h1>
+      <div class="hx-sub">حساب واحد للأطباء ومختصي التأمين. الطبيب يعبّئ النموذج ويفحصه سَنَد بخمسة فحوص، وأي مختص يرسلها عبر الوسيط (مثل وصيل) ويتابع الرفض والتسديد.</div></div>
+      <button class="btn ghost hx-imp" id="pCsv" ${ready.length ? "" : "disabled"}>⇩ ملف الرفع للوسيط (${ready.length})</button><button class="btn hx-new" id="pNew">+ مطالبة جديدة</button></div>
+    <div class="ledger l4">
+      <div class="lc"><span>لم تُرسل بعد</span><b>${drafts.length}</b><small>${ready.length} جاهزة للإرسال</small></div>
+      <div class="lc"><span>معرّض للرفض فيها</span><b class="${risk ? "bad" : ""}">${fmt(Math.round(risk))}</b><small>ريال حسب الفحص</small></div>
+      <div class="lc go" data-go="cases"><span>مرفوضة تحتاج متابعة</span><b>${rej}</b><small>افتح المرفوضة ←</small></div>
+      <div class="lc go lcfee" data-go="pay"><span>نقص في التسديد</span><b>${fmt(Math.round(under.reduce((s, x) => s + x.au.diff, 0)))}</b><small>ريال في ${under.length} مطالبات ←</small></div></div>
+    <div class="hx-filters">${F.map(([k, t, n]) => `<button data-pf="${k}" class="${preF === k ? "on" : ""}">${t} <b>${n || 0}</b></button>`).join("")}</div>
     <div class="card hx-list"><div class="tblwrap"><div class="hx-rows">
       <div class="hx-row h pre"><span>المطالبة</span><span>الخدمات</span><span>المبلغ</span><span>الفحوص</span><span>الحالة</span></div>
-      ${mine.map(({ c, a }) => `<div class="hx-row pre" data-pre="${esc(c.id)}"><div><b class="ltr">${esc(c.id)}</b> · ${esc(c.beneficiary.name || "مريض")}<small>${esc(c.insurer)} · ${esc(c.date)}</small></div>
+      ${list.map(({ c, a }) => `<div class="hx-row pre" data-pre="${esc(c.id)}"><div><b class="ltr">${esc(c.id)}</b> · ${esc(c.beneficiary.name || "مريض")}<small>${esc(c.insurer)} · ${esc(c.date)}${c.careTeam.name ? " · " + esc(c.careTeam.name) : ""}</small></div>
         <div>${esc((c.items || []).map((it) => PS.svcOf(it).name).join("، ") || "—")}</div><b>${fmt(Math.round(a.totals.payer))}</b>
-        <div>${chk5(a)}</div><div>${prePill(c.status)}${c.status === "returned" && c.returnNote ? `<small>${esc(qt(c.returnNote, 7))}</small>` : ""}</div></div>`).join("") || `<div class="hx-empty">${isDoc() ? "لا نماذج بعد. ابدأ بـ«+ نموذج مطالبة جديد»." : "لا مطالبات من الأطباء بعد."}</div>`}
+        <div>${chk5(a)}</div><div>${prePill(c.status)}</div></div>`).join("") || '<div class="hx-empty">لا مطالبات في هذه الحالة. ابدأ بـ«+ مطالبة جديدة».</div>'}
     </div></div></div>
     <p class="disc">قائمة الخدمات والأسعار والعقود تجريبية للعرض، وتُستبدل بعقود المستشفى ورموز SBS الرسمية. الفحوص قواعد واضحة يراجعها خبير الترميز، لا قرار نهائي بالقبول.</p></div>`;
   const B = $("#preBox");
-  B.onclick = (ev) => { const r = ev.target.closest("[data-pre]"); if (r) openPre(r.dataset.pre); };
-  if ($("#pNew")) $("#pNew").onclick = () => { const c = blankPre(); prePut(c); openPre(c.id); };
-  if ($("#pCsv")) $("#pCsv").onclick = () => download(`sanad-claims-${isoDay()}.csv`, PS.toCsv(waiting.map((x) => x.c), contractOf), "text/csv;charset=utf-8");
+  B.onclick = (ev) => {
+    const f = ev.target.closest("[data-pf]"); if (f) { preF = f.dataset.pf; renderPre(); return; }
+    const g = ev.target.closest("[data-go]"); if (g) { const v = g.dataset.go; go(v); if (v === "cases") renderCases(); else renderPay(); return; }
+    const r = ev.target.closest("[data-pre]"); if (r) openPre(r.dataset.pre);
+  };
+  $("#pNew").onclick = () => { const c = blankPre(); prePut(c); openPre(c.id); };
+  $("#pCsv").onclick = () => download(`sanad-claims-${isoDay()}.csv`, PS.toCsv(ready.map((x) => x.c), contractOf), "text/csv;charset=utf-8");
 }
 function chk5(a) { return `<span class="chk5">${a.checks.map((k) => `<i class="${k.status}" title="${esc(k.name)}"></i>`).join("")}</span> <small class="hx-m">${a.passed}/5${a.atRisk ? " · " + fmt(Math.round(a.atRisk)) + " معرّض" : ""}</small>`; }
 
 // ---------- فتح مطالبة: الطبيب يعبّئ، والمختص يراجع ----------
 function openPre(id) {
   preOpen = id; const c = preGet(id); if (!c) return renderPre();
-  const editable = isDoc() && ["draft", "returned"].includes(c.status);
-  $("#preBox").innerHTML = `<div class="fade hx"><button class="back" id="pBack">→ ${isDoc() ? "مطالباتي قبل الإرسال" : "قبل الإرسال لنفيس"}</button>
+  const editable = c.status === "draft";
+  $("#preBox").innerHTML = `<div class="fade hx"><button class="back" id="pBack">→ مطالبات المستشفى</button>
     <div class="hx-top"><div style="flex:1"><h1><span class="ltr">${esc(c.id)}</span> · ${esc(c.beneficiary.name || "مطالبة جديدة")}</h1>
-      <div class="hx-sub">${editable ? "الحقول بنفس ترتيب نموذج نفيس في منصة الوسيط، والفحص يتحدث مع كل حرف." : "عرض للقراءة. الطبيب وحده يعدّل النموذج."}</div></div>${prePill(c.status)}</div>
-    ${c.status === "returned" && c.returnNote ? `<div class="banner warn" style="margin:0 0 12px">ملاحظة المختص: ${esc(c.returnNote)}</div>` : ""}
+      <div class="hx-sub">${editable ? "الحقول بنفس ترتيب نموذج نفيس في منصة الوسيط، والفحص يتحدث مع كل حرف." : "أُرسلت، فالنموذج للقراءة فقط. المتابعة من الأزرار أسفل الصفحة."}</div></div>${prePill(c.status)}</div>
     <div class="pf-grid"><div id="pfForm">${preForm(c, editable)}</div><div class="pf-side" id="pfSide"></div></div>
     <div class="hx-act" id="pfAct"></div></div>`;
   $("#pBack").onclick = () => { renderPre(); window.scrollTo({ top: 0 }); };
@@ -160,12 +170,9 @@ function drawSide(id) {
 }
 function drawAct(c, a) {
   const A = $("#pfAct"); let h = "";
-  if (isDoc() && ["draft", "returned"].includes(c.status)) h = `<div class="t"><b>${a.ready ? "جاهزة: لا توجد ملاحظة تمنع القبول" : `${a.fails} ملاحظة حمراء ستؤدي غالباً إلى الرفض`}</b><br>تصل المطالبة إلى مختص التأمين ليرسلها عبر الوسيط. لا يعدّل المختص البيانات الطبية.</div>
-    <button class="btn hx-b ghostd" id="pfSave">حفظ مسودة</button><button class="btn hx-b lime big" id="pfSend">أرسل لمختص التأمين ←</button>`;
-  else if (isDoc()) h = `<div class="t"><b>${PRE_ST[c.status][0]}</b>${c.sentToRcm ? `<br>أُرسلت للمختص في ${esc(c.sentToRcm)}` : ""}${c.submittedAt ? ` · لنفيس في ${esc(c.submittedAt)}` : ""}</div>`;
-  else if (c.status === "sent_to_rcm") h = `<div class="t"><b>من ${esc(c.sentBy || c.careTeam.name)} · ${esc(c.sentToRcm || "")}</b><br>${a.ready ? "الفحوص الخمسة بلا موانع. أرسلها كما هي." : `فيها ${a.fails} ملاحظة تمنع القبول غالباً. الأفضل إعادتها للطبيب.`}</div>
-    <button class="btn hx-b ghostd" id="pfRet">أعدها للطبيب</button><button class="btn hx-b ghostd" id="pfJson">⇩ JSON</button><button class="btn hx-b lime big" id="pfSub">✓ أُرسلت عبر الوسيط</button>`;
-  else if (c.status === "submitted") h = `<div class="t"><b>أُرسلت لنفيس في ${esc(c.submittedAt)}</b><br>سجّل نتيجة شركة التأمين عند وصولها.</div>
+  if (c.status === "draft") h = `<div class="t"><b>${a.ready ? "جاهزة: لا توجد ملاحظة تمنع القبول" : `${a.fails} ملاحظة حمراء ستؤدي غالباً إلى الرفض`}</b><br>${a.ready ? "أرسلها عبر الوسيط، ثم سجّل الإرسال هنا." : "أصلحها أولاً، أو أرسلها على مسؤوليتك."} النموذج يُحفظ تلقائياً.</div>
+    <button class="btn hx-b ghostd" id="pfJson">⇩ JSON</button><button class="btn hx-b ghostd" id="pfDel">حذف</button><button class="btn hx-b lime big" id="pfSub">✓ أُرسلت عبر الوسيط</button>`;
+  else if (c.status === "submitted") h = `<div class="t"><b>أُرسلت لنفيس في ${esc(c.submittedAt)}${c.submittedBy ? " · " + esc(c.submittedBy) : ""}</b><br>سجّل نتيجة شركة التأمين عند وصولها.</div>
     <button class="btn hx-b ghostd" id="pfRej">رُفضت: افتح الاعتراض</button><button class="btn hx-b lime big" id="pfAcc">✓ قُبلت وصُرفت</button>`;
   else if (c.status === "accepted") h = `<div class="t"><b>قُبلت وصُرف ${sar(c.paid)} ريال</b><br>تجدها في «تدقيق التسديد» مقارنةً بالعقد.</div><button class="btn hx-b lime" id="pfGoPay">تدقيق التسديد ←</button>`;
   else if (c.status === "rejected") h = `<div class="t"><b>رُفضت</b><br>نُقلت إلى «المطالبات المرفوضة» ليجهّز سَنَد الاعتراض.</div><button class="btn hx-b lime" id="pfGoRej">افتح الاعتراض ←</button>`;
@@ -175,14 +182,12 @@ function drawAct(c, a) {
   const cur = () => preAudit(preGet(c.id)); // الفحص لحظة الضغط لا لحظة الرسم
   const on = (s, f) => { const el = A.querySelector(s); if (el) el.onclick = f; };
   const upd = (p, msg) => { const x = preGet(c.id); Object.assign(x, p); prePut(x); if (msg) toast(msg); openPre(c.id); };
-  on("#pfSave", () => toast("حُفظت المسودة."));
-  on("#pfSend", () => {
-    if (!cur().ready && !confirm(`في المطالبة ${cur().fails} ملاحظة حمراء ستؤدي غالباً إلى الرفض. أرسلها للمختص رغم ذلك؟`)) return;
-    upd({ status: "sent_to_rcm", sentBy: ME.name, sentToRcm: today(), returnNote: "" }, "وصلت لمختص التأمين.");
-  });
-  on("#pfRet", () => { const n = prompt("ما الذي يحتاج تعديلاً؟", cur().checks.flatMap((k) => k.findings.filter((f) => f.sev === "fail").map((f) => f.text)).join(" ")); if (n === null) return; upd({ status: "returned", returnNote: n.trim() || "راجع ملاحظات الفحص." }, "أُعيدت للطبيب."); });
+  on("#pfDel", () => { if (!confirm("حذف هذه المطالبة؟")) return; preSave(preList().filter((x) => x.id !== c.id)); toast("حُذفت."); renderPre(); });
   on("#pfJson", () => download(`sanad-claim-${c.id}.json`, JSON.stringify({ note: "ملخص المطالبة من سَنَد لنقلها إلى منصة الوسيط. ليس FHIR Bundle معتمداً.", claim: PS.toRow(c, contractOf(c)), audit: cur().checks.map((k) => ({ check: k.name, status: k.status, findings: k.findings })) }, null, 2), "application/json"));
-  on("#pfSub", () => upd({ status: "submitted", submittedAt: today() }, "سُجّل الإرسال. ارفع الملف من منصة الوسيط (الربط المباشر قريباً)."));
+  on("#pfSub", () => {
+    if (!cur().ready && !confirm(`في المطالبة ${cur().fails} ملاحظة حمراء ستؤدي غالباً إلى الرفض. سجّل الإرسال رغم ذلك؟`)) return;
+    upd({ status: "submitted", submittedAt: today(), submittedBy: signerLine() }, "سُجّل الإرسال. تابع نتيجتها هنا (الربط المباشر بالوسيط قريباً).");
+  });
   on("#pfAcc", () => { const v = prompt("كم صُرف؟ (ريال)", String(cur().totals.payer)); if (v === null) return; const n = Number(String(v).replace(/[^\d.]/g, "")); if (!(n >= 0)) return; upd({ status: "accepted", paid: n, paidAt: today() }, "سُجّل الصرف. قارنّاه بالعقد في «تدقيق التسديد»."); });
   on("#pfRej", () => {
     const reasons = KB.reasons.filter((r) => r.track === "health");

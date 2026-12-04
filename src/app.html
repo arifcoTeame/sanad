@@ -316,7 +316,7 @@ code.dn{font-family:ui-monospace,monospace;background:#151515;color:var(--lime);
 /* قبل الإرسال وتدقيق التسديد */
 .hx-row.pre,.hx-row.pay{grid-template-columns:1.3fr 1.3fr .6fr 1fr .9fr}.hx-row .bad,.pf-k b.bad{color:var(--red)}
 .chk5{display:inline-flex;gap:3px;vertical-align:middle}.chk5 i{width:14px;height:14px;border-radius:4px;display:block}.chk5 i.pass{background:#C9E86A}.chk5 i.warn{background:#F5C27A}.chk5 i.fail{background:#E0577D}
-.ledger.l3{grid-template-columns:repeat(3,1fr)}
+.ledger.l3{grid-template-columns:repeat(3,1fr)}.ledger.l4{grid-template-columns:repeat(4,1fr)}.ledger .lc.go{cursor:pointer}.ledger .lc.go:hover{outline:2px solid #151515}.ledger .lc b.bad{color:var(--red)}
 .pf-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;align-items:start}.pf-side{position:sticky;top:12px;display:flex;flex-direction:column;gap:10px}
 .pf-sec{margin-bottom:12px}.pf-sec h2 small{font-weight:400;color:var(--faint);font-size:12px;margin-inline-start:6px}
 .hx-fields.f4{grid-template-columns:repeat(4,1fr)}.hx-fields.f6{grid-template-columns:repeat(6,1fr);margin-top:8px}
@@ -332,8 +332,8 @@ code.dn{font-family:ui-monospace,monospace;background:#151515;color:var(--lime);
 .pf-chk ul{list-style:none;margin:8px 0 0;padding:0}.pf-chk li{font-size:13px;padding:6px 0;border-top:1px solid var(--line)}.pf-chk li b{font-weight:700;display:block}.pf-chk li.fail b{color:var(--red)}.pf-chk li.warn b{color:var(--amber)}.pf-chk li small{color:var(--muted)}
 .pf-chk p.ok{margin:6px 0 0;font-size:12.5px;color:#2F4A00}
 .pay-d{padding:12px 18px 16px;background:#FAFAF6;border-bottom:1px solid var(--line)}.pay-d .tbl{font-size:13px;margin-bottom:8px}
-@media(max-width:980px){.pf-grid{grid-template-columns:1fr}.pf-side{position:static}.hx-fields.f4{grid-template-columns:1fr 1fr}.hx-fields.f6{grid-template-columns:repeat(3,1fr)}.ledger.l3{grid-template-columns:1fr}}
-@media(max-width:600px){.pf-row.dx{grid-template-columns:1fr 1fr}.pf-row.it{grid-template-columns:1fr 1fr}.pf-row.it.h{display:none}.hx-fields.f4{grid-template-columns:1fr}.pay-d{padding:10px}.pay-d .tbl{font-size:12px}}
+@media(max-width:980px){.pf-grid{grid-template-columns:1fr}.pf-side{position:static}.hx-fields.f4{grid-template-columns:1fr 1fr}.hx-fields.f6{grid-template-columns:repeat(3,1fr)}.ledger.l3{grid-template-columns:1fr}.ledger.l4{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.hx-top>div:first-child{flex:1 1 100%!important}.hx-row.pre,.hx-row.pay{grid-template-columns:1fr auto}.hx-row.pay>span{display:none}.pf-row.dx{grid-template-columns:1fr 1fr}.pf-row.it{grid-template-columns:1fr 1fr}.pf-row.it.h{display:none}.hx-fields.f4{grid-template-columns:1fr}.pay-d{padding:10px}.pay-d .tbl{font-size:12px}}
 .hx-fields label{display:block;background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--lime);border-radius:12px;padding:6px 12px}
 .hx-fields small{display:block;color:var(--faint);font-size:12px}.hx-fields input,.hx-fields select{width:100%;border:0;font:inherit;font-weight:700;font-size:14.5px;background:transparent;padding:2px 0;outline:0;color:var(--ink)}
 .hx-foot{display:flex;gap:10px;margin-top:16px;align-items:center;flex-wrap:wrap}
@@ -607,7 +607,7 @@ img,svg,video,canvas,table{max-width:100%}
         <div class="cm"><b>✕ موافقة مسبقة ناقصة</b><span>اطلبها وسجّل رقمها قبل الإرسال</span></div>
         <div class="cm"><b>✕ المبرر الطبي غير كافٍ</b><span>اذكر مدة الألم وما جُرّب قبل الرنين</span><div class="stp"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
         <div class="cm"><b>✓ السعر مطابق للعقد</b><span>خصم 15% · حصة المريض 100 ريال</span></div>
-        <div class="lm">أعدها للطبيب ←</div>
+        <div class="lm">أكملها قبل الإرسال ←</div>
       </div></div>
       <div class="ln-fl f1"><span class="c">✓</span>5 فحوص لكل مطالبة</div>
       <div class="ln-fl f2"><span class="c">§</span>كل استشهاد مطابق للمدونة</div>
@@ -698,7 +698,7 @@ img,svg,video,canvas,table{max-width:100%}
     <div class="ln-pin-in">
       <div class="ln-wrap">
         <h2 class="ln-h2">من نموذج الطبيب إلى الصرف، في ملف واحد</h2>
-        <p class="ln-lead">يفحص سَنَد المطالبة قبل إرسالها، فإن رُفضت رغم ذلك جهّز الاعتراض، وإن صُرفت طابق المبلغ بالعقد.</p>
+        <p class="ln-lead">في حساب المستشفى نفسه: يفحص سَنَد المطالبة قبل إرسالها، فإن رُفضت رغم ذلك جهّز الاعتراض، وإن صُرفت طابق المبلغ بالعقد.</p>
         <div class="ln-dg">
           <div class="dh"><span>أين يعمل سَنَد</span><span class="st"><i></i><em id="flSt">يفحص نموذج الطبيب قبل نفيس</em></span></div>
           <div class="ln-band"><div class="fill" id="flFill"><b>سَنَد</b></div></div>
@@ -723,7 +723,7 @@ img,svg,video,canvas,table{max-width:100%}
       <div class="ln-who-l rv">
         <h2 class="ln-h2">لمن سَنَد</h2>
         <button class="wt" data-t="p"><span class="ic">ع</span><span><b>المريض صاحب التأمين</b><small>مطالبته رُفضت ويريد حقه دون أن يقرأ 1,255 صفحة</small></span></button>
-        <button class="wt on" data-t="h"><span class="ic h">م</span><span><b>المستشفى</b><small>الطبيب يعبّئ والمختص يرسل، وسَنَد يفحص ويعترض ويطابق التسديد</small></span></button>
+        <button class="wt on" data-t="h"><span class="ic h">م</span><span><b>المستشفى</b><small>حساب واحد للأطباء ومختصي التأمين: يرفعون المطالبة، ويتابعون الرفض والتسديد</small></span></button>
         <div class="ln-cov" id="ln-cover"><b>ما نغطيه: أسباب الرفض الطبية الثمانية</b><div id="lnReasons"></div></div>
       </div>
       <div class="ln-who-r rv">
@@ -744,7 +744,7 @@ img,svg,video,canvas,table{max-width:100%}
       <div class="rv">
         <details><summary>هل سَنَد مكتب محاماة؟</summary><p>لا. سَنَد يحلل ويصوغ ويجهّز الملف. والترافع أمام اللجان يتولاه محامٍ شريك مرخّص، لأن نظام المحاماة (المادة 18) يقصر الترافع عن الغير على المحامين المرخّصين.</p></details>
         <details><summary>هل يستبدل سَنَد وصيل أو نظام المستشفى؟</summary><p>لا. يعمل بجانبهما: يفحص المطالبة قبل رفعها، ويصدّر ملفاً يرفعه مختص التأمين عبر الوسيط، ثم يتابع الرفض والتسديد. الربط المباشر إضافة قادمة.</p></details>
-        <details><summary>من يعبّئ نموذج المطالبة؟</summary><p>الطبيب، بنفس حقول نفيس: التشخيص، والمبرر الطبي، والعلامات الحيوية، والخدمات، والمرفقات. وسَنَد يُظهر له ما سيُرفض قبل أن يرسلها لمختص التأمين.</p></details>
+        <details><summary>من يستخدم حساب المستشفى؟</summary><p>الأطباء ومختصو التأمين معاً في حساب واحد. الطبيب يعبّئ النموذج بنفس حقول نفيس: التشخيص، والمبرر الطبي، والعلامات الحيوية، والخدمات، والمرفقات. وسَنَد يُظهر ما سيُرفض قبل الإرسال. وأي مختص تأمين يرى كل المطالبات المرسلة والمرفوضة ويتابعها حتى الصرف.</p></details>
         <details><summary>كم التكلفة؟</summary><p>لا شيء مقدّماً. رسوم سَنَد 10% من المبلغ الذي يُسترد فعلاً، بعد صرفه. وإن لم يُصرف شيء فلا تدفع شيئاً.</p></details>
         <details><summary>هل تضمنون قبول المطالبة؟</summary><p>لا نعلن نسبة قبول قبل قياسها في تجربة فعلية. ما نعرضه هو ما حكمت به اللجان في حالات مثل حالتك، بنص الحكم ورقمه.</p></details>
         <details><summary>من أين تأتي الأحكام السابقة؟</summary><p>من مدونة السوابق القضائية ومدونة المبادئ التي نشرتها الأمانة العامة للجان الفصل في أبريل 2026. نقارن كل نص ورقم قرار معهما حرفاً بحرف قبل عرضه، وما لا يطابق لا يظهر.</p></details>
@@ -785,7 +785,6 @@ img,svg,video,canvas,table{max-width:100%}
     <div class="step" id="lg4">
       <p style="font-weight:800">اختر الحساب</p>
       <button class="acct" data-role="patient"><span class="av" style="background:#B7ACEF;color:#151515">ع</span><span><b id="accPat"></b><br><small id="accPatT" style="color:var(--muted)"></small></span></button>
-      <button class="acct" data-role="doctor"><span class="av" style="background:#BFE7D4;color:#151515">ط</span><span><b id="accDoc"></b><br><small id="accDocT" style="color:var(--muted)"></small></span></button>
       <button class="acct" data-role="hospital"><span class="av" style="background:#E4F873;color:#151515">م</span><span><b id="accHos"></b><br><small id="accHosT" style="color:var(--muted)"></small></span></button>
     </div>
     <div class="sim">نسخة العرض: خطوة نفاذ هنا محاكاة ولا تتصل بالخدمة الفعلية، والحسابات والبيانات والمنشآت تجريبية.</div>
@@ -886,7 +885,7 @@ const fmt = (n) => Number(n || 0).toLocaleString("en-US");
 const RATE = (DEMO.fee && DEMO.fee.rate) || 0.10;
 const MANUAL = (DEMO.fee && DEMO.fee.manualMinutes) || 35;
 const sar = (n) => Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-let ROLE = "patient"; let STAFF = ""; let ME = DEMO.users.client;
+let ROLE = "patient"; let ME = DEMO.users.client;
 const PROF = DEMO.claimants[ME.claimant];
 const trackName = () => "طبية";
 const today = () => { const d = new Date(); return d.getFullYear() + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + String(d.getDate()).padStart(2, "0"); };
@@ -933,8 +932,7 @@ $("#retBtn").onclick = () => {
 };
 
 // ================= التنقل =================
-const NAVS = { patient: [["cases", "مطالباتي"], ["ben", "ما موقفي؟"], ["records", "سجلي الطبي"], ["about", "عن سَنَد"]], hospital: [["pre", "قبل الإرسال"], ["cases", "المرفوضة"], ["pay", "التسديد"], ["ben", "فحص رفض"], ["lib", "الأحكام"], ["link", "الإعدادات"], ["about", "عن سَنَد"]],
-  doctor: [["pre", "مطالباتي قبل الإرسال"], ["lib", "مكتبة الأحكام"], ["about", "عن سَنَد"]] };
+const NAVS = { patient: [["cases", "مطالباتي"], ["ben", "ما موقفي؟"], ["records", "سجلي الطبي"], ["about", "عن سَنَد"]], hospital: [["pre", "قبل الإرسال"], ["cases", "المرفوضة"], ["pay", "التسديد"], ["ben", "فحص رفض"], ["lib", "الأحكام"], ["link", "الإعدادات"], ["about", "عن سَنَد"]] };
 function go(v) {
   document.querySelectorAll("#nav button").forEach((x) => x.classList.toggle("on", x.dataset.v === v));
   document.querySelectorAll(".view").forEach((s) => s.classList.toggle("on", s.id === "v-" + v));
@@ -942,7 +940,7 @@ function go(v) {
   window.scrollTo({ top: 0 });
 }
 function setNav() {
-  $("#nav").innerHTML = NAVS[STAFF === "doctor" ? "doctor" : ROLE].map(([v, t]) => `<button data-v="${v}">${t}</button>`).join("");
+  $("#nav").innerHTML = NAVS[ROLE].map(([v, t]) => `<button data-v="${v}">${t}</button>`).join("");
   $("#nav").onclick = (ev) => { const v = ev.target.dataset.v; if (!v) return; RETURN = null; go(v); if (v === "cases") renderCases(); if (v === "lib") renderLib(); if (v === "records") renderRecords(); if (v === "link") renderLink(); if (v === "pre") renderPre(); if (v === "pay") renderPay(); };
 }
 
@@ -1184,17 +1182,15 @@ $("#lgClose").onclick = () => lgStep(1);
 $("#lgNext").onclick = () => { $("#lgCode").textContent = String(10 + Math.floor(Math.random() * 89)); lgStep(3); };
 $("#lgOk").onclick = () => lgStep(4);
 $("#accPat").textContent = "عميل"; $("#accPatT").textContent = "مريض · صاحب تأمين";
-$("#accHos").textContent = "مختص التأمين"; $("#accHosT").textContent = "إدارة المطالبات · " + DEMO.users.hospital.org;
-$("#accDoc").textContent = "طبيب"; $("#accDocT").textContent = "يعبّئ نموذج المطالبة · " + DEMO.users.hospital.org;
+$("#accHos").textContent = "مستشفى"; $("#accHosT").textContent = "الأطباء ومختصو التأمين · " + DEMO.users.hospital.org;
 document.querySelectorAll(".acct").forEach((b) => b.onclick = () => login(b.dataset.role));
 function login(role) {
-  STAFF = role === "doctor" ? "doctor" : role === "hospital" ? "rcm" : "";
-  ROLE = role === "doctor" ? "hospital" : role || "patient"; ME = STAFF === "doctor" ? DEMO.users.doctor : isHos() ? DEMO.users.hospital : DEMO.users.client; caseTab = isHos() ? "rej" : "file";
+  ROLE = role || "patient"; ME = isHos() ? DEMO.users.hospital : DEMO.users.client; caseTab = isHos() ? "rej" : "file";
   document.body.classList.toggle("hos", isHos()); document.body.classList.toggle("pat", !isHos());
   $("#brandSub").textContent = isHos() ? "بوابة المنشآت الصحية" : "سندك في المطالبات الطبية";
   $("#benH").textContent = isHos() ? "فحص سبب رفض قبل الاعتراض" : "رُفضت مطالبتي الطبية: ما موقفي؟";
   $("#benOut").innerHTML = `<div class="card empty"><b>اختر سبب الرفض</b>${isHos() ? "نعرض ما حكمت به لجان الفصل في حالات مشابهة، والأحكام الأقرب، والمستندات المطلوبة." : "نشرح لك بكلام بسيط ما حكمت به لجان الفصل في حالات مشابهة، وما الأوراق التي تقوّي موقفك."}</div>`;
-  $("#user").innerHTML = `<span><b>${STAFF === "doctor" ? "طبيب" : isHos() ? "مختص التأمين" : "عميل"}</b><small class="u-t"> · ${esc(isHos() ? ME.org : "صاحب تأمين")}</small></span><button id="logout">خروج</button>`;
+  $("#user").innerHTML = `<span><b>${isHos() ? "مستشفى" : "عميل"}</b><small class="u-t"> · ${esc(isHos() ? ME.org : "صاحب تأمين")}</small></span><button id="logout">خروج</button>`;
   $("#logout").onclick = () => { $("#login").classList.remove("hide"); lgStep(1); };
   setNav(); $("#login").classList.add("hide");
   if (isHos()) { go("pre"); renderPre(); } else { go("cases"); renderCases(); }
@@ -1535,7 +1531,7 @@ function renderHosDash() {
   $("#casesList").innerHTML = `<div class="fade hx">
     <div class="hx-top"><div style="flex:1"><h1>المطالبات المرفوضة</h1><div class="hx-sub">كل مطالبة لها زر واحد: الخطوة التالية. <span id="hxMode" class="hx-pill p-new">${modeLabel()}</span></div></div>
       <label class="btn ghost hx-imp">⇪ استيراد دفعة<input type="file" id="impFile" accept=".json,.csv,application/json,text/csv" hidden></label>
-      <button class="btn hx-new" id="hxNew">+ مطالبة جديدة</button></div>
+      <button class="btn hx-new" id="hxNew">+ رفض جديد</button></div>
     ${imported().some((c) => DEMO.nphiesBatch.cases.some((d) => d.claimNo === c.claimNo)) ? "" : '<p class="disc" style="margin:-4px 0 10px">للتجربة: <a href="#" id="impDemo">استورد دفعة رفض تجريبية</a></p>'}
     ${ledgerHtml(hosLedger(all.map((x) => x.c)))}
     <div class="hx-filters">${F.map(([k, t, n]) => `<button data-f="${k}" class="${hosF === k ? "on" : ""}">${t} <b>${n || 0}</b></button>`).join("")}</div>
@@ -1569,8 +1565,8 @@ function newClaimModal() {
   const draw = () => {
     const den = ex && ex.denial; const manual = mode === "manual" || (mode === "confirm" && !den);
     const auto = den && den.reasonText ? engine.classify(den.reasonText, "health")[0] : null;
-    m.innerHTML = `<div class="hx-dlg card" role="dialog" aria-label="مطالبة جديدة"><button class="hx-x" aria-label="إغلاق">✕</button>
-      <h1>مطالبة جديدة</h1><div class="hx-sub">ضع إشعار الرفض والمرفقات الطبية معاً. سَنَد يعبّي البيانات بنفسه.</div>
+    m.innerHTML = `<div class="hx-dlg card" role="dialog" aria-label="رفض جديد"><button class="hx-x" aria-label="إغلاق">✕</button>
+      <h1>رفض جديد</h1><div class="hx-sub">ضع إشعار الرفض والمرفقات الطبية معاً. سَنَد يعبّي البيانات بنفسه.</div>
       <div class="hx-drop" id="nDrop" tabindex="0"><b>⇩ اسحب الملفات هنا</b> أو <u>اختر من جهازك</u><br><small>إشعار الرفض + التقارير والتحاليل · PDF أو صور</small></div>
       ${fileRows()}
       ${mode === "reading" ? '<div class="hx-bar big"><i></i></div><p class="hx-m" style="text-align:center">نقرأ إشعار الرفض ونستخرج البيانات الطبية…</p>' : ""}
