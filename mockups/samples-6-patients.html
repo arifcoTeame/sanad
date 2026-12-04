@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>سَنَد · عينة المرضى</title>
+<style>
+:root{--ink:#151515;--muted:#55555A;--faint:#8E8E95;--line:#E7E5EE;--bg:#F4F3EE;--card:#fff;--lav:#B7ACEF;--lavbg:#EEEBFB;--lime:#E4F873;--mintbg:#F3FADB;--red:#B4234A;--redbg:#FCE9EF;--amber:#A35A16;--amberbg:#FBEDE2;--ok:#2F6B00;--okbg:#EAF7C9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Alexandria","Cairo",system-ui,Tahoma,sans-serif}
+.top{background:#151515;color:#fff;padding:12px 22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}.top b{font-size:20px}.top small{color:var(--lime)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-inline-start:auto}.tabs button{background:#2A2A2A;color:#ddd;border:0;border-radius:99px;padding:7px 14px;font:inherit;font-size:13.5px;cursor:pointer}.tabs button.on{background:var(--lime);color:#151515;font-weight:700}
+main{max-width:1180px;margin:0 auto;padding:20px}
+.view{display:none}.view.on{display:block}
+h1{font-size:24px;margin:0 0 4px}.sub{color:var(--muted);font-size:14px;margin-bottom:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px}.card h2{font-size:16px;margin:0 0 10px}.card h2 small{font-weight:400;color:var(--faint);font-size:12px}
+.note{background:var(--lavbg);border-radius:12px;padding:10px 14px;font-size:13.5px;margin-bottom:14px}.note b{color:#4B3FB0}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700;white-space:nowrap;min-width:128px;justify-content:center}
+.pill i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.p-bad{background:var(--redbg);color:var(--red)}.p-req{background:var(--amberbg);color:var(--amber)}.p-ok{background:var(--okbg);color:var(--ok)}.p-rec{background:var(--lime);color:#151515}.p-gray{background:#ECECEC;color:#444}.p-lav{background:var(--lavbg);color:#4B3FB0}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ba .card>small{display:block;color:var(--faint);margin-bottom:8px}
+.row{display:grid;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}
+.r-old{grid-template-columns:1fr auto}.r-new{grid-template-columns:1fr 150px}
+.ltr{direction:ltr;unicode-bidi:isolate}.muted{color:var(--muted)}.faint{color:var(--faint);font-size:12.5px}
+.btn{border:1px solid #151515;background:#fff;border-radius:12px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}.btn.lime{background:var(--lime);border-color:var(--lime)}.btn.dark{background:#151515;color:#fff}.btn.sm{padding:4px 10px;font-size:13px;border-radius:9px}
+/* التشخيص */
+.dx-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;align-items:start}
+.term{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}.term-h{background:#FAFAF7;padding:8px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:baseline;border-bottom:1px solid var(--line)}
+.term-h b{direction:ltr}.term-h small{color:var(--faint)}
+.sg{display:grid;grid-template-columns:78px 1fr 92px 34px;gap:8px;align-items:center;padding:8px 12px;border-top:1px solid #F2F1EC;direction:ltr}.sg:first-of-type{border-top:0}
+.sg code{font:700 13.5px ui-monospace,Menlo,monospace;color:#2747B8}.sg span{font-size:13.5px}
+.conf{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700}.conf .bar{flex:1;height:6px;background:#EEE;border-radius:4px;overflow:hidden}.conf .bar i{display:block;height:100%}
+.add{width:32px;height:32px;border-radius:9px;border:1px solid #CFE59A;background:#fff;color:#2F6B00;font-size:18px;cursor:pointer;padding:0}.add.on{background:#151515;color:var(--lime);border-color:#151515}
+.final .it{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:12px;margin-bottom:6px;direction:ltr}
+.final .it.p{border-color:#151515;background:var(--mintbg)}.final .it small{display:block;color:var(--faint);font-size:11.5px;direction:rtl;text-align:left}
+.tag{font-size:11px;border-radius:6px;padding:1px 7px;margin-inline-start:6px;background:#151515;color:var(--lime)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:6px}
+/* المريض */
+.pt-head{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.avatar{width:56px;height:56px;border-radius:16px;background:var(--lavbg);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#4B3FB0}
+.kv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.kv div{background:#FAFAF7;border-radius:10px;padding:8px 10px}.kv small{display:block;color:var(--faint);font-size:12px}.kv b{font-size:14px}
+.ledger{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}.lc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}.lc span{display:block;font-size:12px;color:var(--muted)}.lc b{font-size:20px}.lc b.bad{color:var(--red)}
+.tl{position:relative;padding-inline-start:22px}.tl:before{content:"";position:absolute;inset-inline-start:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl .ev{position:relative;margin-bottom:10px}.tl .ev:before{content:"";position:absolute;inset-inline-start:-20px;top:16px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--lav)}
+.tl .ev.bad:before{border-color:var(--red)}.tl .ev.ok:before{border-color:#7FB800}.tl .ev.req:before{border-color:var(--amber)}
+.clm{display:grid;grid-template-columns:1.4fr 1fr .7fr .7fr .7fr auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.clm small{display:block;color:var(--faint);font-size:12px}
+/* المرفوضة */
+.rj-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;align-items:start}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}th{color:var(--muted);font-weight:600;font-size:12.5px}tr.rej td{background:var(--redbg)}
+.opts{display:grid;gap:8px}.opt{border:2px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:10px}.opt.on{border-color:#151515;background:var(--mintbg)}
+.opt .n{width:30px;height:30px;border-radius:9px;background:#151515;color:var(--lime);display:flex;align-items:center;justify-content:center;font-weight:800}.opt small{display:block;color:var(--muted)}
+.opt .rec{font-size:11px;background:var(--lime);border-radius:6px;padding:1px 7px;margin-inline-start:6px}
+/* التسوية */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0 16px}.steps button{border:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit;text-align:right;cursor:pointer}
+.steps button b{display:block;font-size:13.5px}.steps button small{color:var(--faint);font-size:12px}.steps button.done{background:var(--okbg);border-color:#CFE59A}.steps button.on{background:#151515;color:#fff;border-color:#151515}.steps button.on small{color:var(--lime)}
+.st{display:none}.st.on{display:block}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.chk:first-child{border-top:0}.chk input{margin-top:5px;width:18px;height:18px}
+.letter{background:#FAFAF7;border:1px dashed #CFCFC4;border-radius:12px;padding:14px;white-space:pre-line;font-size:14px}
+.actbar{display:flex;gap:8px;justify-content:flex-start;flex-wrap:wrap;margin-top:12px}
+.resp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ocr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:860px){.ba,.dx-grid,.rj-grid,.ocr{grid-template-columns:1fr}.kv{grid-template-columns:1fr 1fr}.ledger{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.clm{grid-template-columns:1fr auto}.clm>.hide{display:none}.resp{grid-template-columns:1fr}}
+
+.appnav{background:#151515;padding:10px 22px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;border-top:1px solid #2a2a2a}
+.appnav span{color:#ddd;padding:6px 14px;border-radius:99px;font-size:14px}.appnav span.on{background:var(--lime);color:#151515;font-weight:700}.appnav span.new{position:relative}
+.appnav span.new:after{content:"جديد";position:absolute;top:-8px;left:-6px;background:var(--lav);color:#151515;font-size:10px;border-radius:6px;padding:0 5px}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.toolbar input{flex:1;min-width:220px;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font:inherit;background:#fff}
+.seg{display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:3px}.seg b{font-weight:600;font-size:13px;padding:5px 10px;border-radius:9px;color:var(--muted)}.seg b.on{background:#151515;color:#fff}
+.plist .pr{display:grid;grid-template-columns:44px 1.5fr 1fr .6fr .8fr .8fr 140px;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:8px;cursor:pointer}
+.plist .pr:hover{border-color:#151515}.plist .h{background:none;border:0;color:var(--faint);font-size:12px;cursor:default;padding-block:0}.plist .h:hover{border:0}
+.av{width:40px;height:40px;border-radius:12px;background:var(--lavbg);color:#4B3FB0;font-weight:800;display:flex;align-items:center;justify-content:center}
+.plist small{display:block;color:var(--faint);font-size:12px}
+.fsec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px}.fsec h2{font-size:18px;margin:0 0 10px}.fsec h2 small{font-size:12px;color:var(--faint);font-weight:400}
+.fields{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.fields label{display:block;background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--lime);border-radius:12px;padding:6px 12px}
+.fields small{display:block;color:var(--faint);font-size:12px}.fields b{display:block;min-height:22px;font-size:14.5px}.fields label.from{border-inline-start-color:#B7ACEF}.fields label.from small:after{content:" · من ملف المريض";color:#4B3FB0;font-weight:700}
+.picker{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.pk{border:2px solid var(--line);border-radius:14px;padding:10px 14px;cursor:pointer}.pk.on{border-color:#151515;background:var(--mintbg)}.pk b{display:block}.pk small{color:var(--muted)}
+.combo{position:relative;margin-bottom:12px}.combo input{width:100%;border:2px solid #151515;border-radius:12px;padding:10px 12px;font:inherit}
+.dd{border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:4px;box-shadow:0 8px 24px rgba(0,0,0,.08);overflow:hidden}.dd>div{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;padding:8px 12px;border-top:1px solid #F2F1EC}.dd>div:first-child{border-top:0}
+.dd>div.hl{background:var(--mintbg)}.dd .av{width:32px;height:32px;border-radius:9px;font-size:14px}.dd small{display:block;color:var(--faint);font-size:12px}.dd .newp{grid-template-columns:36px 1fr;color:#4B3FB0;font-weight:700}
+.chosen{display:flex;gap:12px;align-items:center;background:var(--lavbg);border-radius:12px;padding:10px 14px;margin-bottom:12px}.chosen .av{background:#fff}
+.match{background:var(--amberbg);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}.flow div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px}.flow b{display:block;font-size:14px}
+@media(max-width:860px){.plist .pr{grid-template-columns:40px 1fr auto}.plist .pr>.hide{display:none}.fields,.picker,.flow{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<div class="top"><b>سَنَد</b><small>عينة «المرضى» قبل التنفيذ · بيانات وهمية</small>
+  <div class="tabs" id="tabs"><button data-v="list" class="on">١ قائمة المرضى</button><button data-v="form" >٢ اختيار المريض في المطالبة</button><button data-v="match">٣ من المرفقات: مريض موجود</button><button data-v="page">٤ ملف المريض</button></div></div>
+<div class="appnav"><span>المطالبات</span><span class="new on" id="navP">المرضى</span><span>التسديد</span><span>الأحكام</span><span>الإعدادات</span><span>عن سَنَد</span></div>
+<main>
+<div class="flow"><div><b>١ «+ مطالبة جديدة»</b>ترفع المرفقات</div><div><b>٢ قسم المريض</b>تختار مريضاً موجوداً أو تفتح ملفاً جديداً</div><div><b>٣ الحفظ</b>تُربط المطالبة بملف المريض</div><div><b>٤ «المرضى»</b>يظهر فيها كل مريض له مطالبة</div></div>
+
+<section class="view on" id="v-list">
+  <h1>المرضى</h1><div class="sub">كل مريض له مطالبة واحدة على الأقل. لا يُضاف مريض من هنا: يُضاف تلقائياً عند فتح مطالبة جديدة له.</div>
+  <div class="toolbar"><input placeholder="ابحث بالاسم أو رقم الملف (MRN) أو رقم الهوية…"><div class="seg"><b class="on">الكل 4</b><b>عليهم رفض 2</b><b>نقص تسديد 1</b><b>مطالبة لم تُرسل 1</b></div></div>
+  <div class="plist">
+    <div class="pr h"><span></span><span>المريض</span><span>شركة التأمين</span><span>المطالبات</span><span>المطالب به</span><span>المرفوض</span><span>آخر حالة</span></div>
+    <div class="pr" data-open><div class="av">ت</div><div><b>Test Patient Alpha</b><small>MRN 4455667 · هوية 1012345678</small></div><div class="hide">شركة التأمين (ب)</div><b class="hide">3</b><b class="hide">26,140</b><b class="hide" style="color:var(--red)">18,450</b><span class="pill p-bad"><i></i>مرفوضة</span></div>
+    <div class="pr" data-open><div class="av">م</div><div><b>محمد العتيبي</b><small>MRN 5521840 · هوية 1098765432</small></div><div class="hide">شركة التأمين (أ)</div><b class="hide">2</b><b class="hide">3,560</b><b class="hide">0</b><span class="pill p-req"><i></i>نقص 144 ريال</span></div>
+    <div class="pr" data-open><div class="av">ن</div><div><b>نورة القحطاني</b><small>MRN 5530217 · هوية 1076543210</small></div><div class="hide">شركة التأمين (أ)</div><b class="hide">1</b><b class="hide">2,075</b><b class="hide">0</b><span class="pill p-lav"><i></i>لم تُرسل</span></div>
+    <div class="pr" data-open><div class="av">ع</div><div><b>عبدالله الشهري</b><small>MRN 5498003 · هوية 1054321098</small></div><div class="hide">شركة التأمين (ب)</div><b class="hide">1</b><b class="hide">9,200</b><b class="hide" style="color:var(--red)">9,200</b><span class="pill p-bad"><i></i>مرفوضة</span></div>
+  </div>
+</section>
+
+<section class="view" id="v-form">
+  <h1>② المريض: داخل «مطالبة جديدة»</h1><div class="sub">أول ما في القسم: هل المريض له ملف؟ اختر موجوداً فتُعبّأ بياناته من ملفه، أو افتح ملفاً جديداً فتُعبّئها (أو من المرفقات).</div>
+  <div class="fsec"><h2>② المريض <small>Beneficiary</small></h2>
+    <div class="picker"><div class="pk on" data-pk="old"><b>مريض موجود</b><small>ابحث بالاسم أو MRN أو الهوية</small></div><div class="pk" data-pk="new"><b>+ ملف مريض جديد</b><small>يُنشأ الملف عند حفظ المطالبة</small></div></div>
+    <div id="pkOld">
+      <div class="combo"><input value="محمد" ><div class="dd">
+        <div class="hl"><span class="av">م</span><div><b>محمد العتيبي</b><small>MRN 5521840 · هوية 1098765432 · شركة التأمين (أ) · مطالبتان</small></div><button class="btn sm" id="pick">اختر</button></div>
+        <div><span class="av">م</span><div><b>محمد الزهراني</b><small>MRN 5602119 · هوية 1033344455 · شركة التأمين (ب) · مطالبة واحدة</small></div><button class="btn sm">اختر</button></div>
+        <div class="newp"><span class="av">+</span><div>لم تجده؟ افتح ملفاً جديداً باسم «محمد»</div></div></div></div>
+      <div class="chosen" id="chosen" style="display:none"><span class="av">م</span><div style="flex:1"><b>محمد العتيبي</b> · MRN 5521840<br><small class="faint">بياناته معبأة من ملفه. أي تعديل هنا يُحدّث الملف.</small></div><button class="btn sm">تغيير</button></div>
+      <div class="fields"><label class="from"><small>الاسم</small><b>محمد العتيبي</b></label><label class="from"><small>رقم الهوية *</small><b class="ltr">1098765432</b></label><label class="from"><small>رقم العضوية *</small><b class="ltr">MBR-77201934</b></label><label class="from"><small>رقم الوثيقة</small><b class="ltr">POL-2026-1180</b></label>
+        <label class="from"><small>تاريخ الميلاد *</small><b>1979-04-12</b></label><label class="from"><small>الجنس *</small><b>ذكر</b></label><label><small>رقم الملف (MRN) *</small><b class="ltr">5521840</b></label></div>
+    </div>
+    <div id="pkNew" style="display:none"><div class="fields"><label><small>الاسم</small><b></b></label><label><small>رقم الهوية *</small><b></b></label><label><small>رقم العضوية *</small><b></b></label><label><small>رقم الوثيقة</small><b></b></label><label><small>تاريخ الميلاد *</small><b></b></label><label><small>الجنس *</small><b></b></label><label><small>رقم الملف (MRN) *</small><b></b></label></div>
+      <p class="faint">قبل الحفظ يتأكد سَنَد أن رقم الهوية أو MRN غير مكرر، حتى لا يتكرر المريض نفسه بملفين.</p></div>
+  </div>
+</section>
+
+<section class="view" id="v-match">
+  <h1>من المرفقات: سَنَد يتعرّف على مريض موجود</h1><div class="sub">إذا وجد سَنَد في المرفقات رقم ملف أو هوية لمريض له ملف، يقترح ربطه بدل فتح ملف جديد.</div>
+  <div class="fsec"><h2>② المريض <small>Beneficiary</small></h2>
+    <div class="match"><span>🔗</span><div style="flex:1"><b>وجدنا في er_report.pdf رقم الملف 4455667، وهو لمريض موجود: Test Patient Alpha</b><br><small class="faint">له 3 مطالبات · شركة التأمين (ب)</small></div><button class="btn sm lime">اربط بملفه</button><button class="btn sm">لا، ملف جديد</button></div>
+    <div class="fields"><label><small>الاسم · ✓ er_report.pdf ص1</small><b>Test Patient Alpha</b></label><label><small>رقم الهوية *</small><b></b></label><label><small>رقم العضوية *</small><b></b></label><label><small>رقم الوثيقة</small><b></b></label></div>
+    <p class="faint">بعد الربط تُعبّأ الهوية والعضوية والوثيقة وتاريخ الميلاد والجنس من ملفه، فلا يبقى «ناقص» في هذا القسم.</p></div>
+</section>
+
+<section class="view" id="v-page">
+  <h1>ملف المريض</h1><div class="sub">يُفتح بالضغط على أي مريض في «المرضى» أو على اسمه في أي مطالبة. (كما في العينة السابقة: بياناته، ومجاميع مطالباته، وخط زمني لكل مطالبة بحالتها، ومرفقاته.)</div>
+  <div class="card"><div class="pt-head"><div class="avatar">م</div><div style="flex:1"><h1 style="margin:0">محمد العتيبي</h1><span class="muted">ذكر · 47 سنة · MRN <span class="ltr">5521840</span></span></div><button class="btn">تعديل البيانات</button><button class="btn lime">+ مطالبة جديدة له</button></div>
+    <div class="kv"><div><small>رقم الهوية</small><b class="ltr">1098765432</b></div><div><small>شركة التأمين</small><b>شركة التأمين (أ)</b></div><div><small>رقم العضوية</small><b class="ltr">MBR-77201934</b></div><div><small>الوثيقة</small><b class="ltr">POL-2026-1180</b></div></div></div>
+  <div class="ledger"><div class="lc"><span>المطالب به</span><b>3,560</b></div><div class="lc"><span>الموافق عليه</span><b>3,560</b></div><div class="lc"><span>المدفوع</span><b>3,416</b></div><div class="lc"><span>مرفوض</span><b>0</b></div><div class="lc"><span>نقص التسديد</span><b class="bad">144</b></div></div>
+  <div class="card"><h2>المطالبات</h2><div class="tl">
+    <div class="ev req"><div class="clm"><div><b class="ltr">PR-2026-3141</b><small>22 نوفمبر 2026 · استشارة أخصائي + MRI</small></div><div class="hide">موافق 1,583 · مدفوع 1,439</div><b class="hide">1,583</b><span class="hide"></span><span class="hide"></span><span class="pill p-req"><i></i>نقص 144 ريال</span></div></div>
+    <div class="ev ok"><div class="clm"><div><b class="ltr">PR-2026-2870</b><small>8 أغسطس 2026 · تحاليل</small></div><div class="hide">E11.9</div><b class="hide">1,977</b><span class="hide"></span><span class="hide"></span><span class="pill p-ok"><i></i>✓ مدفوعة</span></div></div></div></div>
+</section>
+</main>
+<script>
+const show = (v) => { document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.v === v)); document.querySelectorAll(".view").forEach((s) => s.classList.toggle("on", s.id === "v-" + v)); scrollTo(0, 0); };
+document.getElementById("tabs").onclick = (e) => { const b = e.target.closest("[data-v]"); if (b) show(b.dataset.v); };
+document.querySelectorAll("[data-open]").forEach((r) => (r.onclick = () => show("page")));
+document.querySelectorAll("[data-pk]").forEach((p) => (p.onclick = () => { document.querySelectorAll("[data-pk]").forEach((x) => x.classList.toggle("on", x === p)); document.getElementById("pkOld").style.display = p.dataset.pk === "old" ? "" : "none"; document.getElementById("pkNew").style.display = p.dataset.pk === "new" ? "" : "none"; }));
+document.getElementById("pick").onclick = () => { document.querySelector(".combo").style.display = "none"; document.getElementById("chosen").style.display = "flex"; };
+document.querySelector(".newp").onclick = () => document.querySelector('[data-pk="new"]').click();
+</script></body></html>
