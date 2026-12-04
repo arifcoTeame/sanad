@@ -746,8 +746,8 @@ img,svg,video,canvas,table{max-width:100%}
     </div>
     <div class="step" id="lg4">
       <p style="font-weight:800">اختر الحساب</p>
-      <button class="acct" data-role="patient"><span class="av" style="background:#B7ACEF;color:#151515">ف</span><span><b id="accPat"></b><br><small id="accPatT" style="color:var(--muted)"></small></span></button>
-      <button class="acct" data-role="hospital"><span class="av" style="background:#E4F873;color:#151515">ع</span><span><b id="accHos"></b><br><small id="accHosT" style="color:var(--muted)"></small></span></button>
+      <button class="acct" data-role="patient"><span class="av" style="background:#B7ACEF;color:#151515">ع</span><span><b id="accPat"></b><br><small id="accPatT" style="color:var(--muted)"></small></span></button>
+      <button class="acct" data-role="hospital"><span class="av" style="background:#E4F873;color:#151515">م</span><span><b id="accHos"></b><br><small id="accHosT" style="color:var(--muted)"></small></span></button>
     </div>
     <div class="sim">نسخة العرض: خطوة نفاذ هنا محاكاة ولا تتصل بالخدمة الفعلية، والحسابات والبيانات والمنشآت تجريبية.</div>
   </div></div>
@@ -1136,8 +1136,8 @@ $("#lgClose").onclick = () => lgStep(1);
 })();
 $("#lgNext").onclick = () => { $("#lgCode").textContent = String(10 + Math.floor(Math.random() * 89)); lgStep(3); };
 $("#lgOk").onclick = () => lgStep(4);
-$("#accPat").textContent = DEMO.users.client.name; $("#accPatT").textContent = "مريض · صاحب تأمين";
-$("#accHos").textContent = DEMO.users.hospital.name; $("#accHosT").textContent = DEMO.users.hospital.title + " · " + DEMO.users.hospital.org;
+$("#accPat").textContent = "عميل"; $("#accPatT").textContent = "مريض · صاحب تأمين";
+$("#accHos").textContent = "مستشفى"; $("#accHosT").textContent = "إدارة المطالبات · " + DEMO.users.hospital.org;
 document.querySelectorAll(".acct").forEach((b) => b.onclick = () => login(b.dataset.role));
 function login(role) {
   ROLE = role || "patient"; ME = isHos() ? DEMO.users.hospital : DEMO.users.client; caseTab = isHos() ? "rej" : "file";
@@ -1145,7 +1145,7 @@ function login(role) {
   $("#brandSub").textContent = isHos() ? "بوابة المنشآت الصحية" : "سندك في المطالبات الطبية";
   $("#benH").textContent = isHos() ? "فحص سبب رفض قبل الاعتراض" : "رُفضت مطالبتي الطبية: ما موقفي؟";
   $("#benOut").innerHTML = `<div class="card empty"><b>اختر سبب الرفض</b>${isHos() ? "نعرض ما حكمت به لجان الفصل في حالات مشابهة، والأحكام الأقرب، والمستندات المطلوبة." : "نشرح لك بكلام بسيط ما حكمت به لجان الفصل في حالات مشابهة، وما الأوراق التي تقوّي موقفك."}</div>`;
-  $("#user").innerHTML = `<span><b>${esc(ME.name)}</b><small class="u-t"> · ${esc(isHos() ? ME.title + "، " + ME.org : "صاحب تأمين")}</small></span><button id="logout">خروج</button>`;
+  $("#user").innerHTML = `<span><b>${isHos() ? "مستشفى" : "عميل"}</b><small class="u-t"> · ${esc(isHos() ? ME.org : "صاحب تأمين")}</small></span><button id="logout">خروج</button>`;
   $("#logout").onclick = () => { $("#login").classList.remove("hide"); lgStep(1); };
   setNav(); $("#login").classList.add("hide"); go("cases"); renderCases();
 }
@@ -1248,9 +1248,8 @@ function renderPatHome() {
   const all = myCases().map((c) => caseState(c.id));
   const paid = all.filter((c) => c.paid).reduce((s, c) => s + c.paid.amount, 0);
   const open = all.filter((c) => !c.paid);
-  const first = String(ME.name).split(" ")[0];
   $("#casesList").innerHTML = `<div class="fade">
-    <div class="hello"><h2>مرحباً ${esc(first)}</h2><p>هذه مطالباتك المرفوضة، وما المطلوب منك في كل واحدة.</p></div>
+    <div class="hello"><h2>مرحباً بك</h2><p>هذه مطالباتك المرفوضة، وما المطلوب منك في كل واحدة.</p></div>
     <div class="kpis k3">
       <div class="kpi"><div class="big">${open.length}</div><span>مطالبات نتابعها معك</span></div>
       <div class="kpi"><div class="big">${fmt(open.reduce((s, c) => s + c.amount, 0))}</div><span>ريال ننتظر صرفها</span></div>
