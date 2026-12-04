@@ -15,7 +15,7 @@ function preList() { const st = stGet(); return st.__pre || clone(DEMO.preClaims
 function preSave(list) { const st = stGet(); st.__pre = list; stSet(st); }
 function preGet(id) { return preList().find((c) => c.id === id); }
 function prePut(c) { const L = preList(); const i = L.findIndex((x) => x.id === c.id); if (i < 0) L.unshift(c); else L[i] = c; preSave(L); }
-const preAudit = (c) => PS.audit(c, { contract: contractOf(c), today: new Date().toISOString().slice(0, 10) });
+const preAudit = (c) => icdAug(c, PS.audit(c, { contract: contractOf(c), today: new Date().toISOString().slice(0, 10) }));
 const isoDay = () => new Date().toISOString().slice(0, 10);
 const ST_IC = { pass: ["✓", "y"], warn: ["!", "w"], fail: ["✕", "n"] };
 let preOpen = null; let preF = "";
@@ -77,11 +77,12 @@ function openPre(id) {
   $("#preBox").innerHTML = `<div class="fade hx"><button class="back" id="pBack">→ مطالبات المستشفى</button>
     <div class="hx-top"><div style="flex:1"><h1><span class="ltr">${esc(c.id)}</span> · ${esc(c.beneficiary.name || "مطالبة جديدة")}</h1>
       <div class="hx-sub">${editable ? "الحقول بنفس ترتيب نموذج نفيس في منصة الوسيط، والفحص يتحدث مع كل حرف." : "أُرسلت، فالنموذج للقراءة فقط. المتابعة من الأزرار أسفل الصفحة."}</div></div>${prePill(c.status)}</div>
-    ${c.intake && editable ? `<div class="pf-banner">عبّأ سَنَد <b>${c.intake.filled}</b> حقلاً من ${c.intake.files} ${c.intake.files === 1 ? "مرفق" : "مرفقات"}، وعليها <span class="pf-src">✓ المصدر</span>. المظلل بالأصفر لم نجده في المرفقات: عبّئه يدوياً.${(c.intake.scanned || []).length ? ` <br><small class="hx-m">لم نقرأ نص ${c.intake.scanned.map(esc).join("، ")} (صورة ممسوحة)، فراجعها بنفسك.</small>` : ""}</div>` : ""}
+    ${c.intake && editable ? `<div class="pf-banner">عبّأ سَنَد <b>${c.intake.filled}</b> حقلاً من ${c.intake.files} ${c.intake.files === 1 ? "مرفق" : "مرفقات"}، وعليها <span class="pf-src">✓ المصدر</span>. الحقول المعلّمة «ناقص» لم نجدها في المرفقات: عبّئها يدوياً.${(c.intake.scanned || []).length ? ` <br><small class="hx-m">لم نقرأ نص ${c.intake.scanned.map(esc).join("، ")} (صورة ممسوحة)، فراجعها بنفسك.</small>` : ""}</div>` : ""}
     <div class="pf-grid"><div id="pfForm">${preForm(c, editable)}</div><div class="pf-side" id="pfSide"></div></div>
     <div class="hx-act" id="pfAct"></div></div>`;
   $("#pBack").onclick = () => { renderPre(); window.scrollTo({ top: 0 }); };
   bindPreForm(id, editable);
+  icdCheck(id);
   drawSide(id);
 }
 const opt = (o, v) => Object.entries(o).map(([k, t]) => `<option value="${k}" ${k === v ? "selected" : ""}>${esc(t)}</option>`).join("");
@@ -121,7 +122,7 @@ function preForm(c, ed) {
     <label><small>الدور</small><select data-f="careTeam.role" ${dis}>${opt({ primary: "الطبيب المعالج (Primary)", assisting: "مساعد", consulting: "استشاري" }, ct.role)}</select></label></div></div>
   <div class="card pf-sec"><h2>④ التشخيص <small>Diagnosis · ICD-10-AM</small></h2>
     ${c.diagnoses.map((d, i) => `<div class="pf-row dx${c.auto && c.auto["dx." + i] && d.code ? " af" : c.intake && d.type === "principal" && !d.code ? " need" : ""}"${c.auto && c.auto["dx." + i] ? ` title="من ${esc(c.auto["dx." + i].file)} ص${c.auto["dx." + i].page}"` : ""}><input data-dx="${i}" data-k="code" class="ltr" placeholder="E11.9" value="${esc(d.code)}" ${dis}><input data-dx="${i}" data-k="desc" placeholder="الوصف" value="${esc(d.desc || "")}" ${dis}>
-      <select data-dx="${i}" data-k="type" ${dis}>${opt({ principal: "رئيسي", secondary: "ثانوي" }, d.type)}</select>${ed && c.diagnoses.length > 1 ? `<button class="pf-x" data-dxdel="${i}" aria-label="حذف">✕</button>` : ""}</div>`).join("")}
+      <select data-dx="${i}" data-k="type" ${dis}>${opt({ principal: "رئيسي", secondary: "ثانوي" }, d.type)}</select>${ed && c.diagnoses.length > 1 ? `<button class="pf-x" data-dxdel="${i}" aria-label="حذف">✕</button>` : ""}<div class="pf-icd" data-icd="${i}"></div></div>`).join("")}
     ${ed ? '<button class="btn ghost pf-add" id="dxAdd">+ تشخيص</button>' : ""}</div>
   <div class="card pf-sec"><h2>⑤ المعلومات الداعمة <small>Supporting Info</small></h2><div class="hx-fields">
     ${fld("الشكوى الرئيسية (Chief Complaint) *", "supporting.chiefComplaint", s.chiefComplaint, ed)}${fld("بداية الأعراض أو مدتها (Onset)", "supporting.onset", s.onset, ed, 'placeholder="منذ أسبوعين"')}</div>
@@ -151,7 +152,7 @@ function bindPreForm(id, ed) {
     F.querySelectorAll("[data-at]").forEach((el) => { c.attachments[+el.dataset.at].kind = el.value; });
     prePut(c); return c;
   };
-  F.oninput = (ev) => { read(); const lb = ev.target.closest("label.req"); if (lb) lb.classList.toggle("need", !String(ev.target.value).trim()); drawSide(id); };
+  F.oninput = (ev) => { read(); const lb = ev.target.closest("label.req"); if (lb) lb.classList.toggle("need", !String(ev.target.value).trim()); drawSide(id); if (ev.target.dataset.dx) { clearTimeout(icdT); icdT = setTimeout(() => icdCheck(id), 600); } };
   F.onchange = (ev) => { read(); if (ev.target.dataset.f === "insurer" || ev.target.dataset.k === "svc") { openPre(id); return; } drawSide(id); };
   const re = (fn) => { const c = read(); fn(c); prePut(c); openPre(id); };
   F.onclick = (ev) => {
@@ -160,6 +161,7 @@ function bindPreForm(id, ed) {
     else if (t.id === "itAdd") re((c) => c.items.push({ svc: "CONS-GP", code: "", qty: 1, price: "" }));
     else if (t.dataset.dxdel) re((c) => c.diagnoses.splice(+t.dataset.dxdel, 1));
     else if (t.dataset.itdel) re((c) => c.items.splice(+t.dataset.itdel, 1));
+    else if (t.closest("[data-pick]")) { const b = t.closest("[data-pick]"); re((c) => { const d = c.diagnoses[+b.dataset.pick]; d.code = b.dataset.code; if (!d.desc || b.dataset.fill) d.desc = b.dataset.name; }); }
     else if (t.dataset.atdel) re((c) => c.attachments.splice(+t.dataset.atdel, 1));
   };
   const drop = $("#atDrop");
@@ -278,4 +280,88 @@ function payLetter(x) {
   (x.r.deductions || []).filter((d) => !d.valid).forEach((d) => L.push(`- خصم أجرته الشركة دون سند في العقد: «${d.reason}» بمبلغ ${sar(d.amount)} ريال`));
   L.push("", `الطلب: صرف الفرق وقدره ${sar(x.au.diff)} ريال، أو بيان السند التعاقدي للخصم خلال المدة المتفق عليها.`, "", `مقدّمه: ${signerLine()} · ${today()}`);
   return L.join("\n");
+}
+
+// ================= فحص الترميز: رموز التشخيص تُتحقق من واجهة NIH المجانية (ICD-10-CM، بلا مفتاح ولا خادم) =================
+// الرمز المكتوب: هل هو موجود؟ وإن لم يوجد: ما الأقرب؟ والتشخيص بلا رمز: اقتراحات من وصفه (عربي أو إنجليزي).
+// نفيس تعتمد ICD-10-AM: أغلب الرموز الشائعة متطابقة مع ICD-10-CM، وما يختلف يظهر تنبيهاً لا منعاً.
+const NIH_ICD = "https://clinicaltables.nlm.nih.gov/api/icd10cm/v3/search";
+const ICD_Q = new Map(); const ICDV = {}; let icdT = null;
+function nih(terms, sf) {
+  const k = sf + "|" + terms.toLowerCase();
+  if (!ICD_Q.has(k)) ICD_Q.set(k, fetch(`${NIH_ICD}?sf=${sf}&df=code,name&maxList=6&terms=${encodeURIComponent(terms)}`)
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)))).then((j) => (j[3] || []).map(([code, name]) => ({ code, name })))
+    .catch((e) => { ICD_Q.delete(k); throw e; }));
+  return ICD_Q.get(k);
+}
+const icdNorm = (c) => { c = String(c || "").toUpperCase().replace(/\s/g, ""); return /^[A-Z]\d{2}[0-9A-Z]/.test(c) && !c.includes(".") ? c.slice(0, 3) + "." + c.slice(3) : c; };
+const DX_AR = [["الم في الصدر|الم الصدر|الم صدري", "chest pain"], ["ضيق في التنفس|ضيق تنفس", "shortness of breath"], ["ارتفاع ضغط الدم|ضغط الدم المرتفع", "hypertension"],
+  ["السكري من النوع الثاني|سكري النوع الثاني", "type 2 diabetes mellitus"], ["السكري من النوع الاول", "type 1 diabetes mellitus"], ["السكري|سكري", "diabetes mellitus"],
+  ["التهاب الزائده الدوديه الحاد|التهاب الزائده الحاد", "acute appendicitis"], ["التهاب الزائده", "appendicitis"], ["احتشاء عضله القلب|جلطه قلبيه|جلطه في القلب", "myocardial infarction"],
+  ["ربو", "asthma"], ["التهاب رئوي|ذات الرئه", "pneumonia"], ["حمي", "fever"], ["سعال|كحه", "cough"], ["صداع نصفي|الشقيقه", "migraine"], ["صداع", "headache"], ["قيء", "vomiting"], ["غثيان", "nausea"],
+  ["اسهال", "diarrhea"], ["الم في البطن|الم البطن|الام في البطن", "abdominal pain"], ["فقر الدم|انيميا", "anemia"], ["التهاب المسالك البوليه", "urinary tract infection"],
+  ["مرض الكلي المزمن|فشل كلوي مزمن|قصور كلوي مزمن", "chronic kidney disease"], ["قصور القلب|فشل القلب", "heart failure"], ["سكته دماغيه|جلطه دماغيه", "cerebral infarction"],
+  ["ارتجاع المريء", "gastro-esophageal reflux disease"], ["التهاب اللوزتين|التهاب اللوز", "tonsillitis"], ["التهاب الحلق", "pharyngitis"], ["الم اسفل الظهر|الم الظهر", "low back pain"],
+  ["خشونه الركبه", "osteoarthritis of knee"], ["التهاب المفاصل", "arthritis"], ["حصوه الكلي|حصي الكلي", "calculus of kidney"], ["ارتفاع الكوليسترول|ارتفاع الدهون", "hyperlipidemia"],
+  ["قصور الغده الدرقيه", "hypothyroidism"], ["التهاب المعده", "gastritis"], ["نقص فيتامين د", "vitamin d deficiency"], ["التهاب الجيوب الانفيه", "sinusitis"]];
+const anx = (s) => String(s || "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/ئ/g, "ي").toLowerCase();
+function dxQuery(desc) {
+  const a = anx(desc);
+  if (/[؀-ۿ]/.test(a)) { const hit = DX_AR.find(([k]) => k.split("|").some((x) => a.includes(anx(x)))); return hit ? hit[1] : ""; }
+  return a.replace(/[^a-z0-9\s-]/g, " ").replace(/\b(unspecified|other|of|the|with|without|and|acute|chronic)\b/g, (w) => (w === "acute" || w === "chronic" || w === "with" || w === "without" ? w : " ")).replace(/\s+/g, " ").trim();
+}
+function icdCheck(id) {
+  const c = preGet(id); if (!c) return;
+  c.diagnoses.forEach((d, i) => {
+    const code = icdNorm(d.code);
+    if (code) {
+      if (ICDV[code]) return paintIcd(id);
+      ICDV[code] = { st: "run" }; paintIcd(id);
+      nih(code, "code").then(async (rows) => {
+        const exact = rows.find((r) => r.code === code);
+        if (exact) ICDV[code] = { st: "ok", name: exact.name };
+        else { const sub = rows.filter((r) => r.code.startsWith(code)); const cat = sub.length ? sub : await nih(code.slice(0, 3), "code").catch(() => []);
+          ICDV[code] = { st: cat.length ? "warn" : "bad", sugg: cat.slice(0, 6) }; }
+      }).catch(() => { ICDV[code] = { st: "err" }; }).then(() => { if (preOpen === id) { paintIcd(id); drawSide(id); } });
+    } else if (d.desc && d.desc.trim()) {
+      const q = dxQuery(d.desc); const key = "?" + q; if (!q) { ICDV[key] = { st: "noq" }; return paintIcd(id); }
+      if (ICDV[key]) return paintIcd(id);
+      ICDV[key] = { st: "run" }; paintIcd(id);
+      const words = q.split(" "); const tries = [q, words.slice(-2).join(" "), words.slice(-1)[0]].filter((x, k, A) => x && A.indexOf(x) === k);
+      (async () => { for (const t of tries) { const r = await nih(t, "code,name"); if (r.length) return { st: "sugg", q: t, sugg: r }; } return { st: "none", q }; })()
+        .catch(() => ({ st: "err" })).then((v) => { ICDV[key] = v; if (preOpen === id) paintIcd(id); });
+    }
+  });
+}
+function paintIcd(id) {
+  const c = preGet(id); if (!c) return; const ed = c.status === "draft";
+  document.querySelectorAll("#pfForm [data-icd]").forEach((el) => {
+    const i = +el.dataset.icd, d = c.diagnoses[i]; if (!d) return;
+    const code = icdNorm(d.code), v = code ? ICDV[code] : d.desc && d.desc.trim() ? ICDV["?" + dxQuery(d.desc)] : null;
+    const pick = (r, fill) => (ed ? `<button data-pick="${i}" data-code="${esc(r.code)}" data-name="${esc(r.name)}" ${fill ? 'data-fill="1"' : ""} title="${esc(r.name)}"><b>${esc(r.code)}</b> ${esc(r.name.slice(0, 46))}${r.name.length > 46 ? "…" : ""}</button>` : `<span class="ltr">${esc(r.code)}</span>`);
+    let h = "", cl = "";
+    if (!v) h = "";
+    else if (v.st === "run") h = "نتحقق من الرمز في NIH…";
+    else if (v.st === "err") { cl = "warn"; h = "تعذّر الوصول إلى NIH للتحقق (يحتاج إنترنت). الفحص المحلي يعمل."; }
+    else if (v.st === "ok") { cl = "ok"; h = `✓ موجود في ICD-10-CM: <span class="ltr">${esc(v.name)}</span>`; }
+    else if (v.st === "warn") { cl = "warn"; h = `! «${esc(code)}» ليس رمزاً نهائياً في ICD-10-CM، وقد يحتاج خانة إضافية. الأقرب:` + v.sugg.map((r) => pick(r, true)).join(""); }
+    else if (v.st === "bad") { cl = "bad"; h = `✕ «${esc(code)}» غير موجود في ICD-10-CM. تأكد من الرمز.`; }
+    else if (v.st === "sugg") h = `مقترحات NIH لـ«${esc(v.q)}»:` + v.sugg.map((r) => pick(r)).join("");
+    else if (v.st === "none") h = `لا مقترحات من NIH لـ«${esc(v.q)}». اكتب الوصف بالإنجليزية أو أدخل الرمز.`;
+    else if (v.st === "noq") h = "اكتب الوصف بالإنجليزية لنقترح الرمز، أو أدخل الرمز مباشرة.";
+    el.className = "pf-icd " + cl; el.innerHTML = h;
+  });
+}
+// نتيجة NIH تدخل فحص «الترميز» نفسه في اللوحة الجانبية
+function icdAug(c, a) {
+  const ck = a.checks.find((k) => k.key === "coding"); if (!ck) return a;
+  (c.diagnoses || []).forEach((d) => {
+    const code = icdNorm(d.code); const v = code && ICDV[code]; if (!v) return;
+    if (v.st === "bad") ck.findings.push({ sev: "fail", text: `الرمز «${code}» غير موجود في ICD-10-CM (تحقق NIH).`, action: "صحّح الرمز أو اختر من المقترحات تحت التشخيص.", field: "diagnoses" });
+    else if (v.st === "warn") ck.findings.push({ sev: "warn", text: `«${code}» ليس رمزاً نهائياً في ICD-10-CM (تحقق NIH).`, action: "اختر الرمز الأدق من المقترحات، وتأكد منه في ICD-10-AM.", field: "diagnoses" });
+  });
+  ck.status = ck.findings.some((f) => f.sev === "fail") ? "fail" : ck.findings.some((f) => f.sev === "warn") ? "warn" : "pass";
+  a.passed = a.checks.filter((k) => k.status === "pass").length; a.fails = a.checks.reduce((s, k) => s + k.findings.filter((f) => f.sev === "fail").length, 0);
+  a.warns = a.checks.reduce((s, k) => s + k.findings.filter((f) => f.sev === "warn").length, 0); a.ready = a.ready && !ck.findings.some((f) => f.sev === "fail");
+  return a;
 }

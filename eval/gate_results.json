@@ -23,13 +23,13 @@
     163,
     163
   ],
-  "avg_check_ms": 1.01,
-  "batch_10000_seconds": 20.6,
+  "avg_check_ms": 1.26,
+  "batch_10000_seconds": 22.7,
   "linked_precedents_effect": {
     "weakens_rejection": 45,
     "supports_rejection": 24,
     "conditional": 21,
     "total": 90
   },
-  "date": "2026-12-03"
+  "date": "2026-12-04"
 }

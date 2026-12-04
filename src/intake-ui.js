@@ -143,7 +143,7 @@ function intakeModal(prefer) {
         ${rt === "denial" ? denialFields(den) : `
         <div class="ik-sum"><div><b>${rows.length}</b><span>حقلاً عبّأها سَنَد من المرفقات</span></div><div class="${miss.length ? "w" : ""}"><b>${miss.length}</b><span>${miss.length ? "تحتاج تعبئتك يدوياً" : "لا نواقص إلزامية"}</span></div></div>
         ${rows.length ? `<details class="ik-got" ${rows.length < 9 ? "open" : ""}><summary>ما عبّأه سَنَد ومصدر كل حقل</summary><div class="ik-grid">${rows.map(([l, v, f]) => `<div><small>${esc(l)}</small><b>${esc(String(v).slice(0, 120))}</b><em title="${esc(f.q || "")}">${esc(f.file)} · ص${f.page}</em></div>`).join("")}</div></details>` : ""}
-        ${miss.length ? `<div class="ik-miss"><small>لم نجدها في المرفقات، تعبّئها في النموذج (مظللة بالأصفر):</small> ${miss.map((x) => `<span>${esc(x.label)}</span>`).join("")}</div>` : ""}`}` : ""}
+        ${miss.length ? `<div class="ik-miss"><small>لم نجدها في المرفقات، تعبّئها في النموذج (معلّمة «ناقص»):</small> ${miss.map((x) => `<span>${esc(x.label)}</span>`).join("")}</div>` : ""}`}` : ""}
       <div class="hx-foot">${mode === "drop" ? `<small class="hx-m" style="flex:1">بلا مرفقات؟ <a href="#" data-blank="new">نموذج مطالبة فارغ</a> · <a href="#" data-blank="denial">رفض بلا إشعار</a></small>`
         : mode === "review" ? `<button class="btn ghost hx-b" id="nBack">→ مرفقات أخرى</button><span style="flex:1"></span><button class="btn hx-b lime big" id="nGo">${rt === "denial" ? "ابدأ تجهيز الاعتراض ←" : "افتح النموذج وأكمل الناقص ←"}</button>` : ""}</div>
       <p class="disc">مرحلة تجريبية: استخدم مرفقات تجريبية أو مجهولة الهوية فقط. القراءة تتم في متصفحك، ولا يحتفظ سَنَد بالملفات بل بالبيانات المستخرجة منها.</p></div>`;
@@ -189,7 +189,7 @@ function intakeModal(prefer) {
     c.attachments.forEach((at) => { if (at.kind === "other" && (R.scanned || []).includes(at.name)) at.kind = guessKind(at.name); });
     prePut(c); close();
     go("pre"); openPre(c.id); window.scrollTo({ top: 0 });
-    toast(c.intake.filled ? `عبّأ سَنَد ${c.intake.filled} حقلاً من المرفقات. أكمل المظلل بالأصفر.` : "نموذج فارغ: عبّئ الحقول، والفحص يتحدث مع كل حرف.");
+    toast(c.intake.filled ? `عبّأ سَنَد ${c.intake.filled} حقلاً من المرفقات. أكمل الحقول المعلّمة «ناقص».` : "نموذج فارغ: عبّئ الحقول، والفحص يتحدث مع كل حرف.");
   };
   const goDenial = async (den) => {
     const no = m.querySelector("#nNo").value.trim(), amount = Math.round(Number(String(m.querySelector("#nAmt").value).replace(/[^\d.]/g, ""))) || 0;
