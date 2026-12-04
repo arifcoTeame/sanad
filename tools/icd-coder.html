@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سَنَد · مساعد ترميز ICD-10</title>
+<style>
+:root{--bg:#F4F6F8;--card:#fff;--ink:#0F1B2A;--muted:#5B6B7C;--faint:#8A97A6;--line:#E1E6EC;--brand:#0B6E6E;--brand2:#E6F3F2;--warn:#9A6200;--warnbg:#FFF5DC;--bad:#B3261E;--badbg:#FDECEA;--ok:#1E7B3A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif}
+header{background:var(--ink);color:#fff;padding:12px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;font-weight:800}header .sub{color:#AFC1D3;font-size:13px}
+header .pill{margin-inline-start:auto;font-size:12px;background:#1E3550;border-radius:99px;padding:4px 10px;color:#CFE3F5}
+main{max-width:1280px;margin:0 auto;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h2{font-size:15px;margin:0 0 10px;font-weight:800;display:flex;align-items:center;gap:8px}.card h2 small{font-weight:400;color:var(--faint);font-size:12px}
+textarea{width:100%;min-height:210px;border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;resize:vertical;background:#FBFCFD;color:var(--ink)}
+textarea:focus,input:focus{outline:2px solid #9CD3CF;border-color:var(--brand)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#fff;padding:8px 14px;color:var(--ink)}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}button.primary:disabled{opacity:.6;cursor:wait}
+button:hover{filter:brightness(.97)}
+.note{font-size:12.5px;color:var(--muted)}.warn{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:8px 12px;font-size:13px;margin-top:10px}
+.err{background:var(--badbg);color:var(--bad);border-radius:10px;padding:8px 12px;font-size:13px;margin-top:10px}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}.chip{font-size:12.5px;border-radius:99px;padding:3px 10px;background:var(--brand2);color:var(--brand);direction:ltr;unicode-bidi:isolate}
+.chip.neg{background:#EEF0F2;color:var(--faint);text-decoration:line-through}.chip.code{background:#E8EEFF;color:#2747B8}
+.grp{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.grp-h{background:#F8FAFB;padding:8px 12px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.grp-h b{direction:ltr;unicode-bidi:isolate}.grp-h small{color:var(--faint);font-size:12px}
+.res{display:grid;grid-template-columns:86px 1fr 36px;gap:8px;align-items:center;padding:7px 12px;border-top:1px solid #F0F2F5;direction:ltr}
+.res:first-of-type{border-top:0}.res code,.sel code{font:700 13.5px ui-monospace,Menlo,Consolas,monospace;color:#2747B8}
+.res span{font-size:13.5px}.add{width:32px;height:32px;padding:0;border-radius:8px;font-size:18px;line-height:1;color:var(--brand);border-color:#BFE0DD}
+.add.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.empty{color:var(--faint);font-size:13px;padding:10px 12px}
+aside{position:sticky;top:12px}
+.sel{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #F0F2F5}
+.sel:first-child{border-top:0}.sel .d{font-size:13px;direction:ltr;text-align:left}.sel .d small{display:block;color:var(--faint);font-size:11.5px}
+.sel label{font-size:12px;color:var(--muted);display:flex;gap:4px;align-items:center;white-space:nowrap}
+.sel.primary{background:linear-gradient(90deg,transparent,#EAF6F4);border-radius:8px}
+.badge{font-size:11px;background:var(--brand);color:#fff;border-radius:6px;padding:1px 6px;margin-inline-start:6px}
+.x{border:0;background:none;color:var(--faint);padding:4px 6px;font-size:15px}
+.search{display:flex;gap:6px;margin-top:10px}.search input{flex:1;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;direction:ltr}
+.bar{height:3px;background:#E3EEF0;border-radius:3px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--brand);width:0;transition:width .2s}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:10px;font-size:13.5px;z-index:9}
+footer{max-width:1280px;margin:0 auto;padding:0 18px 24px;color:var(--faint);font-size:12px}
+@media(max-width:900px){main{grid-template-columns:1fr}aside{position:static}}
+</style>
+</head>
+<body>
+<header>
+  <h1>مساعد ترميز ICD-10</h1><span class="sub">ألصق الملاحظة الطبية ← نستخرج الحالات ← نقترح الرموز ← تختار وتصدّر</span>
+  <span class="pill" id="apiPill">المصدر: NIH Clinical Tables · ICD-10-CM · مجاني بلا مفتاح</span>
+</header>
+<main>
+  <section>
+    <div class="card">
+      <h2>الملاحظة الطبية <small>Patient Note · بلا أسماء أو أرقام هوية</small></h2>
+      <textarea id="note" dir="auto" placeholder="Chief complaint: chest pain radiating to left arm for 2 hours.&#10;PMH: HTN, T2DM.&#10;ECG: ST elevation consistent with acute inferior MI.&#10;Denies fever or cough."></textarea>
+      <div class="row">
+        <button class="primary" id="go">مطابقة رموز ICD ←</button>
+        <button id="sample">ملاحظة تجريبية</button>
+        <button id="sampleAr">ملاحظة عربية</button>
+        <button id="clear">مسح</button>
+        <span class="note" style="margin-inline-start:auto">يُرسل إلى NIH المصطلحات المستخرجة فقط، لا الملاحظة كاملة.</span>
+      </div>
+      <div class="bar" id="bar" hidden><i></i></div>
+      <div id="msg"></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h2>الرموز المقترحة <small>Suggested Codes · اضغط + للإضافة</small></h2>
+      <div id="terms" class="terms"></div>
+      <div id="results"><p class="empty">ألصق ملاحظة واضغط «مطابقة رموز ICD».</p></div>
+    </div>
+  </section>
+  <aside>
+    <div class="card">
+      <h2>الرموز المختارة للحالة <small>Selected Codes</small></h2>
+      <div id="sel"></div>
+      <div class="row">
+        <button class="primary" id="copy">نسخ الرموز</button>
+        <button id="csv">تصدير CSV</button>
+        <button id="reset" class="x" style="margin-inline-start:auto">تفريغ</button>
+      </div>
+      <div class="search"><input id="q" placeholder="Search code or term, e.g. J18.9 or pneumonia"><button id="qGo">بحث</button></div>
+      <div id="qRes"></div>
+      <div class="warn">الرموز من ICD-10-CM (النسخة الأمريكية). نفيس في السعودية تعتمد ICD-10-AM: أغلب الرموز الشائعة متطابقة، لكن بعضها يختلف. راجع كل رمز في مرجع ICD-10-AM قبل الرفع. الأداة اقتراح، والقرار لخبير الترميز.</div>
+    </div>
+  </aside>
+</main>
+<footer>البيانات من NIH/NLM Clinical Tables API (clinicaltables.nlm.nih.gov). تعمل الأداة في متصفحك بلا خادم، وتحتاج إنترنت للبحث فقط. اختياراتك محفوظة في هذا المتصفح.</footer>
+
+<script>
+"use strict";
+const API = "https://clinicaltables.nlm.nih.gov/api/icd10cm/v3/search";
+const MAX_PER_TERM = 6;
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// ---------- الاختصارات الطبية الشائعة ----------
+const ABBR = { STEMI: "ST elevation myocardial infarction", NSTEMI: "non-ST elevation myocardial infarction", MI: "myocardial infarction", AMI: "acute myocardial infarction",
+  HTN: "hypertension", T2DM: "type 2 diabetes mellitus", T1DM: "type 1 diabetes mellitus", DM2: "type 2 diabetes mellitus", DM: "diabetes mellitus", CHF: "heart failure", HF: "heart failure",
+  COPD: "chronic obstructive pulmonary disease", CKD: "chronic kidney disease", ESRD: "end stage renal disease", AKI: "acute kidney failure", UTI: "urinary tract infection", URTI: "upper respiratory infection", URI: "upper respiratory infection",
+  GERD: "gastro-esophageal reflux disease", CAD: "coronary artery disease", IHD: "ischemic heart disease", AF: "atrial fibrillation", AFib: "atrial fibrillation", DVT: "deep vein thrombosis", PE: "pulmonary embolism",
+  CVA: "cerebral infarction", TIA: "transient cerebral ischemic attack", SOB: "shortness of breath", OA: "osteoarthritis", RA: "rheumatoid arthritis", BPH: "benign prostatic hyperplasia",
+  PNA: "pneumonia", CAP: "pneumonia", LBP: "low back pain", HLD: "hyperlipidemia", IDA: "iron deficiency anemia", OSA: "obstructive sleep apnea", DKA: "diabetic ketoacidosis",
+  CP: "chest pain", HA: "headache", AGE: "gastroenteritis", "N/V": "nausea with vomiting" };
+// ---------- مصطلحات عربية شائعة ← الإنجليزية (واجهة NIH إنجليزية فقط) ----------
+const AR = [["الم في الصدر|الم الصدر|الم صدري|الام في الصدر", "chest pain"], ["ضيق في التنفس|ضيق تنفس|ضيق النفس", "shortness of breath"],
+  ["ارتفاع ضغط الدم|ضغط الدم المرتفع|ارتفاع الضغط", "hypertension"], ["السكري من النوع الثاني|سكري النوع الثاني|السكر من النوع الثاني", "type 2 diabetes mellitus"],
+  ["السكري من النوع الاول|سكري النوع الاول", "type 1 diabetes mellitus"], ["السكري|سكري|مرض السكر", "diabetes mellitus"],
+  ["التهاب الزائده الدوديه الحاد|التهاب الزائده الحاد", "acute appendicitis"], ["التهاب الزائده", "appendicitis"],
+  ["احتشاء عضله القلب|جلطه قلبيه|جلطه في القلب|نوبه قلبيه", "myocardial infarction"], ["الربو|ربو", "asthma"], ["التهاب رئوي|ذات الرئه|التهاب الرئه", "pneumonia"],
+  ["حمي|حراره مرتفعه|ارتفاع الحراره", "fever"], ["سعال|كحه", "cough"], ["صداع", "headache"], ["قيء|استفراغ", "vomiting"], ["غثيان", "nausea"], ["اسهال", "diarrhea"],
+  ["الم في البطن|الم بطني|الام في البطن|الام حاده في البطن|الم البطن", "abdominal pain"], ["فقر الدم|انيميا", "anemia"], ["كسر", "fracture"],
+  ["التهاب المسالك البوليه", "urinary tract infection"], ["فشل كلوي مزمن|قصور كلوي مزمن|مرض الكلي المزمن", "chronic kidney disease"], ["فشل القلب|قصور القلب", "heart failure"],
+  ["سكته دماغيه|جلطه دماغيه", "cerebral infarction"], ["ارتجاع المريء|الارتجاع المريئي", "gastro-esophageal reflux disease"], ["التهاب اللوزتين|التهاب اللوز", "tonsillitis"], ["التهاب الحلق", "pharyngitis"],
+  ["دوخه|دوار", "dizziness"], ["اغماء", "syncope"], ["تشنجات|نوبه صرع|صرع", "seizure"], ["السمنه", "obesity"], ["اكتئاب", "depression"], ["قلق", "anxiety"],
+  ["الم اسفل الظهر|الم الظهر", "low back pain"], ["التهاب المفاصل", "arthritis"], ["حصوه الكلي|حصي الكلي|حصوات الكلي", "calculus of kidney"], ["الصداع النصفي|الشقيقه", "migraine"],
+  ["ارتفاع الكوليسترول|ارتفاع الدهون", "hyperlipidemia"], ["قصور الغده الدرقيه", "hypothyroidism"], ["فرط نشاط الغده الدرقيه", "hyperthyroidism"], ["التهاب الجيوب الانفيه", "sinusitis"],
+  ["التهاب المعده", "gastritis"], ["قرحه المعده", "gastric ulcer"], ["تسمم غذائي", "food poisoning"], ["جفاف", "dehydration"], ["طفح جلدي", "rash"]];
+const an = (s) => s.replace(/[أإآٱ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/ئ/g, "ي").replace(/[ً-ْـ]/g, "");
+
+// ---------- استخراج المصطلحات ----------
+const STOP = new Set("a an the of to for in on at by and or with from his her their has had have having is was were be been being patient pt presents presented presenting presentation complains complaining complaint c/o reports reported noted note notes seen came admitted known history hx since ago days day hours hour weeks week months month years year yo y/o old male female man woman boy girl approximately about likely possible probable status post s/p also currently today yesterday this that which who due secondary consistent compatible suggestive showing shows revealed reveals found findings on room air no not denies denied deny negative without lead leads ii iii iv avf avl avr v1 v2 v3 v4 v5 v6 bpm mmhg".split(" "));
+const GENERIC = new Set("left right bilateral upper lower central mild moderate severe acute chronic sudden onset recurrent persistent intermittent radiating arm leg leads elevation level levels normal abnormal high low new old episode episodes signs symptoms symptom condition".split(" "));
+const HEAD = /(pain|ache|itis|osis|oma|emia|aemia|pathy|algia|infarction|failure|hypertension|diabetes|mellitus|fracture|infection|pneumonia|asthma|disease|disorder|syndrome|injury|bleeding|hemorrhage|stroke|embolism|thrombosis|obesity|fever|cough|vomiting|nausea|diarrhea|headache|dizziness|syncope|seizure|sepsis|shock|ulcer|cancer|carcinoma|tumor|neoplasm|edema|effusion|stenosis|insufficiency|arrhythmia|fibrillation|flutter|tachycardia|bradycardia|hypotension|hypoxia|dyspnea|breath|angina|cyst|calculus|stone|hernia|obstruction|deficiency|dependence|depression|anxiety|rash|wound|burn|sprain|strain|dislocation|pregnancy|lesion|nodule|reflux|apnea|hyperplasia|hyperlipidemia|anemia|ketoacidosis|migraine|dehydration|poisoning|appendicitis)/i;
+const SKIP_SEC = /^(plan|medications?|meds|allergies|allergy|vital signs|vitals|labs?|laboratory( results)?|investigations|procedure|procedures|condition on discharge|disposition|follow[- ]?up|instructions|social history|family history)\b/i;
+const LABEL = /^(chief complaint|cc|hpi|history of present illness|assessment( and plan)?|a\/p|impression|clinical impression|final diagnosis|principal diagnosis|primary diagnosis|secondary diagnos[ie]s|other diagnos[ie]s|diagnos[ie]s|dx|ddx|problem list|problems|pmh|past medical history|ecg|ekg|imaging|findings|exam|physical exam|التشخيص|الشكوي الرئيسيه|الشكوي|التاريخ المرضي|الانطباع)\s*[:\-–]\s*/i;
+const NEG = /\b(no|not|denies|denied|deny|negative for|without|ruled out|rules out|r\/o|absence of|free of|unlikely)\b|لا يوجد|لا توجد|ينفي|نفي|بدون|لا يشكو/i;
+const ICD_IN_TEXT = /\b([A-TV-Z]\d{2}(?:\.\d{1,4})?)\b/g;
+
+function expandAbbr(s) {
+  return s.replace(/\bN\/V\b/g, ABBR["N/V"]).replace(/\b[A-Za-z][A-Za-z0-9]{1,5}\b/g, (w) => (Object.prototype.hasOwnProperty.call(ABBR, w) ? ABBR[w] : w));
+}
+function extract(text) {
+  const out = []; const neg = []; const codes = []; const seen = new Set();
+  const push = (arr, x) => { const k = x.query.toLowerCase(); if (seen.has(k)) return; seen.add(k); arr.push(x); };
+  for (const m of text.matchAll(ICD_IN_TEXT)) if (!codes.includes(m[1])) codes.push(m[1]);
+  let skip = false;
+  for (let raw of text.split(/\n+/)) {
+    raw = raw.trim(); if (!raw) continue;
+    if (SKIP_SEC.test(raw)) { skip = !/[:\-–]\s*\S/.test(raw); continue; } // سطر خطة أو علامات حيوية: ليس تشخيصاً
+    if (LABEL.test(raw)) skip = false;
+    if (skip) continue;
+    const line = raw.replace(LABEL, "");
+    for (const sentence of line.split(/[.;؛]+/)) {
+      let negOn = false; // النفي يسري على ما بعده في الجملة: «Denies fever or cough»
+      for (let clause of sentence.split(/[,،]+|\s+(?:and|or|nor)\s+|\s+و(?=\S)/i)) {
+        clause = clause.trim(); if (clause.length < 2) continue;
+        if (NEG.test(clause)) negOn = true;
+        const negated = negOn;
+        // عربي: مطابقة القاموس
+        if (/[\u0600-\u06FF]/.test(clause)) {
+          const a = an(clause); const hits = [];
+          for (const [keys, en] of AR) { const k = keys.split("|").find((x) => a.includes(an(x))); if (k && !hits.some((h) => h.query.includes(en) || en.includes(h.query))) hits.push({ phrase: clause, query: en, label: en }); }
+          hits.forEach((h) => push(negated ? neg : out, h));
+          if (!/[A-Za-z]{3}/.test(clause)) continue;
+        }
+        const en = expandAbbr(clause.replace(/[\u0600-\u06FF]+/g, " ")).replace(/\btype\s+([12])\b/gi, "type_$1");
+        const toks = en.toLowerCase().replace(ICD_IN_TEXT, " ").replace(/\b\d+([.,/:]\d+)*\s*(%|mmhg|bpm|mg|mcg|ml|l|g|kg|cm|mm|ng\/ml|mmol\/l|hrs?|hours?|days?|weeks?|months?|years?|x)?(?![\w])/g, " ")
+          .replace(/type_([12])/g, "type $1").replace(/[^a-z0-9\s'-]/g, " ").split(/\s+/).filter((w) => w && (w.length > 1 || /^[12]$/.test(w)) && !STOP.has(w));
+        if (!toks.some((w) => HEAD.test(w))) continue; // لا اسم حالة طبية في هذا الجزء
+        const core = toks.filter((w) => !GENERIC.has(w) || w === "acute" || w === "chronic");
+        push(negated ? neg : out, { phrase: clause, query: toks.join(" "), label: core.join(" ") || toks.join(" "), toks, core });
+      }
+    }
+  }
+  return { terms: out, negated: neg, codes };
+}
+// نوافذ البحث: الأطول أولاً، وما يحوي اسم حالة قبل غيره
+function windows(t) {
+  if (!t.toks) return [t.query];
+  const T = t.toks.slice(0, 9); const c = [];
+  for (let n = Math.min(T.length, 5); n >= 1; n--) for (let i = 0; i + n <= T.length; i++) {
+    const w = T.slice(i, i + n); const head = w.some((x) => HEAD.test(x));
+    if (w.every((x) => GENERIC.has(x))) continue; if (n === 1 && !head && w[0].length < 6) continue;
+    c.push({ q: w.join(" "), s: n * 2 + (head ? 6 : 0) + (HEAD.test(w[w.length - 1]) ? 4 : 0) - w.filter((x) => GENERIC.has(x)).length * 3 });
+  }
+  const full = T.join(" "), core = (t.core || []).join(" ");
+  return [...new Set([full, core, ...c.sort((a, b) => b.s - a.s).map((x) => x.q)].filter(Boolean))].slice(0, 8);
+}
+
+// ---------- واجهة NIH ----------
+const cache = new Map();
+async function search(q, field = "code,name") {
+  const key = field + "|" + q.toLowerCase(); if (cache.has(key)) return cache.get(key);
+  const url = `${API}?sf=${field}&df=code,name&maxList=${MAX_PER_TERM}&terms=${encodeURIComponent(q)}`;
+  const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 12000);
+  try {
+    const r = await fetch(url, { signal: ctl.signal }); if (!r.ok) throw new Error("HTTP " + r.status);
+    const j = await r.json(); const rows = (j[3] || []).map(([code, name]) => ({ code, name }));
+    const res = { total: j[0] || 0, rows }; cache.set(key, res); return res;
+  } finally { clearTimeout(tm); }
+}
+async function matchTerm(t) {
+  for (const q of windows(t)) { const r = await search(q); if (r.rows.length) return { ...t, used: q, ...r }; }
+  return { ...t, used: "", total: 0, rows: [] };
+}
+async function pool(items, n, fn, onDone) { const out = new Array(items.length); let i = 0, done = 0;
+  await Promise.all(Array.from({ length: Math.min(n, items.length) }, async () => { while (i < items.length) { const k = i++; out[k] = await fn(items[k]); onDone(++done); } })); return out; }
+
+// ---------- الحالة: الرموز المختارة ----------
+const KEY = "sanad_icd_selected_v1";
+let SEL = []; try { SEL = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { SEL = []; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(SEL)); } catch (e) {} };
+const has = (code) => SEL.some((x) => x.code === code);
+function toggle(row, from) {
+  if (has(row.code)) SEL = SEL.filter((x) => x.code !== row.code);
+  else SEL.push({ code: row.code, name: row.name, from: from || "", primary: !SEL.some((x) => x.primary) });
+  if (SEL.length && !SEL.some((x) => x.primary)) SEL[0].primary = true;
+  save(); drawSel(); document.querySelectorAll(`[data-add="${CSS.escape(row.code)}"]`).forEach((b) => { b.classList.toggle("on", has(row.code)); b.textContent = has(row.code) ? "✓" : "+"; });
+}
+const ordered = () => [...SEL.filter((x) => x.primary), ...SEL.filter((x) => !x.primary)];
+function drawSel() {
+  $("#sel").innerHTML = SEL.length ? ordered().map((x) => `<div class="sel ${x.primary ? "primary" : ""}">
+      <code>${esc(x.code)}</code><div class="d">${esc(x.name)}${x.primary ? '<span class="badge">Primary</span>' : ""}${x.from ? `<small>من: ${esc(x.from)}</small>` : ""}</div>
+      <div style="display:flex;align-items:center;gap:2px"><label><input type="radio" name="prim" data-prim="${esc(x.code)}" ${x.primary ? "checked" : ""}>رئيسي</label><button class="x" data-del="${esc(x.code)}" aria-label="حذف">✕</button></div></div>`).join("")
+    : '<p class="empty" style="padding:0">لم تختر رموزاً بعد. اضغط + بجانب أي رمز مقترح.</p>';
+}
+$("#sel").onclick = (e) => { const d = e.target.closest("[data-del]"); if (d) { const r = SEL.find((x) => x.code === d.dataset.del); toggle(r); } };
+$("#sel").onchange = (e) => { const p = e.target.dataset.prim; if (p) { SEL.forEach((x) => (x.primary = x.code === p)); save(); drawSel(); } };
+
+// ---------- النتائج ----------
+let LAST = [];
+const resRows = (rows, from) => rows.map((r) => `<div class="res"><code>${esc(r.code)}</code><span>${esc(r.name)}</span><button class="add ${has(r.code) ? "on" : ""}" data-add="${esc(r.code)}" data-name="${esc(r.name)}" data-from="${esc(from)}" title="أضف للحالة">${has(r.code) ? "✓" : "+"}</button></div>`).join("");
+function drawResults(groups, ex) {
+  $("#terms").innerHTML = [...ex.terms.map((t) => `<span class="chip" title="${esc(t.phrase)}">${esc(t.label)}</span>`),
+    ...ex.codes.map((c) => `<span class="chip code">${esc(c)}</span>`), ...ex.negated.map((t) => `<span class="chip neg" title="منفي في النص: ${esc(t.phrase)}">${esc(t.label)}</span>`)].join("")
+    + (ex.negated.length ? `<span class="note">المشطوب منفي في النص («denies»، «no»، «لا يوجد») فاستُبعد.</span>` : "");
+  $("#results").innerHTML = groups.length ? groups.map((g) => `<div class="grp"><div class="grp-h"><b>${esc(g.label)}</b>${g.phrase && g.phrase !== g.label ? `<small dir="auto">«${esc(g.phrase)}»</small>` : ""}${g.used && g.used !== g.label ? `<small>بحثنا: ${esc(g.used)}</small>` : ""}${g.total > g.rows.length ? `<small>${g.rows.length} من ${g.total}</small>` : ""}</div>
+      ${g.rows.length ? resRows(g.rows, g.label) : '<div class="empty">لا نتيجة. جرّب البحث اليدوي بكلمة أدق.</div>'}</div>`).join("")
+    : '<p class="empty">لم نجد حالات طبية واضحة في النص. اكتب التشخيص أو الأعراض بالإنجليزية، أو استخدم البحث اليدوي.</p>';
+}
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-add]"); if (b) toggle({ code: b.dataset.add, name: b.dataset.name }, b.dataset.from); });
+
+async function run() {
+  const text = $("#note").value.trim(); $("#msg").innerHTML = "";
+  if (!text) { $("#note").focus(); return; }
+  const ex = extract(text);
+  const jobs = [...ex.codes.map((c) => ({ kind: "code", code: c })), ...ex.terms.map((t) => ({ kind: "term", t }))];
+  if (!jobs.length) { drawResults([], ex); return; }
+  $("#go").disabled = true; const bar = $("#bar"); bar.hidden = false; bar.firstElementChild.style.width = "5%";
+  let failed = 0;
+  const groups = await pool(jobs, 4, async (j) => {
+    try {
+      if (j.kind === "code") { const r = await search(j.code, "code"); const exact = r.rows.filter((x) => x.code === j.code); return { label: j.code, phrase: "رمز مذكور في النص", total: r.total, rows: exact.length ? exact : r.rows }; }
+      const r = await matchTerm(j.t); return { label: j.t.label, phrase: j.t.phrase, used: r.used, total: r.total, rows: r.rows };
+    } catch (e) { failed++; return { label: j.kind === "code" ? j.code : j.t.label, phrase: "", rows: [], total: 0 }; }
+  }, (n) => (bar.firstElementChild.style.width = Math.round((n / jobs.length) * 100) + "%"));
+  LAST = groups; drawResults(groups, ex);
+  if (failed) $("#msg").innerHTML = `<div class="err">تعذّر الاتصال بخدمة NIH في ${failed} من ${jobs.length} طلبات. تأكد من اتصال الإنترنت وأعد المحاولة.</div>`;
+  $("#go").disabled = false; setTimeout(() => (bar.hidden = true), 400);
+}
+$("#go").onclick = run;
+$("#note").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) run(); });
+$("#clear").onclick = () => { $("#note").value = ""; $("#results").innerHTML = '<p class="empty">ألصق ملاحظة واضغط «مطابقة رموز ICD».</p>'; $("#terms").innerHTML = ""; $("#msg").innerHTML = ""; };
+$("#sample").onclick = () => { $("#note").value = `Chief complaint: severe central chest pain radiating to the left arm for 2 hours.
+Vital signs: BP 85/50 mmHg, HR 128 bpm, SpO2 89% on room air.
+ECG: ST elevation in leads II, III and aVF consistent with acute inferior MI.
+PMH: HTN for 10 years, T2DM.
+Denies fever or cough.
+Plan: emergency cardiac catheterization, IV heparin.`; };
+$("#sampleAr").onclick = () => { $("#note").value = `الشكوى الرئيسية: آلام حادة في البطن منذ يومين مع قيء متكرر وحمى.
+لا يوجد سعال.
+التاريخ المرضي: ارتفاع ضغط الدم والسكري من النوع الثاني.
+التشخيص: التهاب الزائدة الدودية الحاد`; };
+
+// ---------- بحث يدوي ----------
+async function manual() {
+  const q = $("#q").value.trim(); if (!q) return;
+  $("#qRes").innerHTML = '<p class="empty">نبحث…</p>';
+  try { const isCode = /^[A-TV-Z]\d/i.test(q); const r = await search(isCode ? q.toUpperCase() : q, isCode ? "code" : "code,name");
+    $("#qRes").innerHTML = r.rows.length ? `<div class="grp" style="margin-top:8px">${resRows(r.rows, "بحث يدوي")}</div>` : '<p class="empty">لا نتيجة.</p>';
+  } catch (e) { $("#qRes").innerHTML = '<div class="err">تعذّر الاتصال بخدمة NIH.</div>'; }
+}
+$("#qGo").onclick = manual; $("#q").addEventListener("keydown", (e) => { if (e.key === "Enter") manual(); });
+
+// ---------- نسخ وتصدير ----------
+function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch (e) {
+    const a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); const ok = document.execCommand("copy"); a.remove(); return ok; }
+}
+$("#copy").onclick = async () => { if (!SEL.length) return toast("لا رموز مختارة"); const t = ordered().map((x) => x.code).join(", "); toast((await copyText(t)) ? "نُسخ: " + t : "تعذّر النسخ"); };
+$("#csv").onclick = () => {
+  if (!SEL.length) return toast("لا رموز مختارة");
+  const q = (s) => `"${String(s ?? "").replace(/"/g, '""')}"`;
+  const rows = [["Sequence", "ICD-10-CM Code", "Description", "Diagnosis Type", "Matched From"], ...ordered().map((x, i) => [i + 1, x.code, x.name, x.primary ? "Primary" : "Secondary", x.from])];
+  const blob = new Blob(["﻿" + rows.map((r) => r.map(q).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `icd10-codes-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$("#reset").onclick = () => { if (SEL.length && confirm("تفريغ كل الرموز المختارة؟")) { SEL = []; save(); drawSel(); document.querySelectorAll(".add.on").forEach((b) => { b.classList.remove("on"); b.textContent = "+"; }); } };
+drawSel();
+</script>
+</body>
+</html>
