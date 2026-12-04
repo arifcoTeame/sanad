@@ -29,7 +29,8 @@
     x = x || {};
     const docs = (x.documents || []).map((d) => ({ file: String(d.file || ""), kind: KINDS[d.kind] ? d.kind : "other", pages: Number(d.pages) || 1,
       findings: (d.findings || []).filter((f) => safeFact(f.text)).map((f) => ({ text: f.text.trim(), page: Number(f.page) || 1 })) }));
-    const den = x.denial && x.denial.found ? { found: true, claimNo: String(x.denial.claimNo || "").trim(), insurer: String(x.denial.insurer || "").trim(), amount: Number(x.denial.amount) || 0, reasonText: String(x.denial.reasonText || "").trim() } : null;
+    const den = x.denial && x.denial.found ? { found: true, claimNo: String(x.denial.claimNo || "").trim(), insurer: String(x.denial.insurer || "").trim(), amount: Number(x.denial.amount) || 0, reasonText: String(x.denial.reasonText || "").trim(),
+      serviceCodes: [...new Set((x.denial.serviceCodes || []).map((c) => String(c).replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g, "")).filter((d) => d.length === 9))] } : null;
     const facts = (x.facts || []).filter((f) => safeFact(f.text)).map((f) => ({ text: f.text.trim(), file: String(f.file || ""), page: Number(f.page) || 1 }));
     const support = (x.support || []).filter((s) => s && s.id).map((s) => ({ id: String(s.id), file: String(s.file || ""), page: Number(s.page) || 1 }));
     return { source: x.source || "claude", model: x.model || "", documents: docs, denial: den, facts, support, dropped: (x.facts || []).length - facts.length };
@@ -40,7 +41,9 @@
     const ex = normalizeExtraction(extraction);
     const reasonText = claim.reason || (ex.denial && ex.denial.reasonText) || "";
     const factsText = ex.facts.map((f) => f.text).join(" ") || claim.facts || "";
-    const r = engine.check({ track: "health", reason: reasonText, facts: factsText, claimNo: claim.claimNo, forceReason: claim.reasonCode || undefined });
+    // رموز خدمات SBS: مما أدخله المستخدم ثم مما ورد في إشعار الرفض
+    const services = [...(claim.services || []), ...((ex.denial && ex.denial.serviceCodes) || [])];
+    const r = engine.check({ track: "health", reason: reasonText, facts: factsText, claimNo: claim.claimNo, forceReason: claim.reasonCode || undefined, services });
     const sup = new Map(ex.support.map((s) => [s.id, s]));
     const evidence = requirements(engine, r.reason.code).map((q) => { const s = sup.get(q.id); return { id: q.id, text: q.text, found: !!s, file: s ? s.file : "", page: s ? s.page : 0 }; });
     const letter = composeLetter({ claim, r, facts: ex.facts, org, signer, files: ex.documents.map((d) => d.file) });
@@ -49,7 +52,8 @@
       at: new Date().toISOString(), source: ex.source, model: ex.model,
       reason: { code: r.reason.code, name: r.reason.name, confidence: r.reason.confidence },
       verdict: r.verdict, precedents: r.precedents.map((p) => ({ code: p.code, appeal_no: p.appeal_no, page: p.page, effect: p.effect })),
-      documents: ex.documents, facts: ex.facts, evidence, letter, gate: { ok: gate.ok, blocked: gate.blocked.length, checked: gate.findings.length },
+      documents: ex.documents, facts: ex.facts, evidence, letter,
+      services: (r.services || []).map((x) => ({ code: x.code, short: x.short || "", unknown: !!x.unknown, flags: x.flags })), gate: { ok: gate.ok, blocked: gate.blocked.length, checked: gate.findings.length },
     };
   }
 
@@ -59,12 +63,21 @@
     const use = forUs.length ? forUs : cond;
     const L = [`السادة/ ${claim.insurer || "شركة التأمين"} المحترمين`, `الموضوع: اعتراض على قرار رفض المطالبة رقم ${claim.claimNo}`, "",
       `نحن ${org || "المستشفى"}، مقدم الخدمة في المطالبة رقم ${claim.claimNo}${claim.patient ? " عن " + claim.patient : ""}${claim.amount ? " بمبلغ " + fmt(claim.amount) + " ريال" : ""}. نعترض على قرار الشركة برفض المطالبة لسبب: ${claim.reason || r.reason.name}`, ""];
-    let n = 0; const ord = ["أولاً", "ثانياً", "ثالثاً"];
+    let n = 0; const ord = ["أولاً", "ثانياً", "ثالثاً", "رابعاً"];
     if (facts.length) { L.push(`${ord[n++]}: الوقائع الثابتة في الملف الطبي:`); facts.slice(0, 8).forEach((f) => L.push("- " + f.text.replace(/[.\s]+$/, "") + where(f) + ".")); L.push(""); }
     if (use.length) {
       L.push(`${ord[n++]}: ما استقر عليه قضاء لجان الفصل في وقائع مماثلة:`);
       use.forEach((p, i) => L.push(`${i + 1}. السابقة (${p.code})، القرار الاستئنافي رقم ${p.appeal_no}، ص ${p.page}: «${qt(p.statement, 26)}»`));
       const pr = r.principles[0]; if (pr) L.push(`ويؤيد ذلك المبدأ (${pr.code}) من مدونة المبادئ، ص ${pr.page}.`);
+      L.push("");
+    }
+    const g = (r.regulations || [])[0];
+    if (g) { L.push(`${ord[n++]}: ما تنص عليه الأنظمة:`, `النص (${g.code}) من ${g.doc}، ${g.article}، ص ${g.page}: «${qt(g.text, 30)}»`, ""); }
+    // الخدمات المعفاة من الموافقة المسبقة حجة للمستشفى؛ أما المستثناة وغير المفوترة فتنبيه داخلي لا يُكتب في الخطاب
+    const paEx = (r.services || []).filter((x) => x.flags.some((f) => f.kind === "pa_exempt"));
+    if (paEx.length) {
+      L.push(`${ord[n++]}: الخدمات محل المطالبة وفق دليل SBS:`);
+      paEx.forEach((x) => x.flags.filter((f) => f.kind === "pa_exempt").forEach((f) => L.push(`- ${x.code} (${x.short}): ${f.note} ${f.regs.map((c) => "(" + c + ")").join(" ")}`)));
       L.push("");
     }
     L.push(`الطلب: إعادة النظر في القرار وصرف كامل المبلغ${claim.amount ? " (" + fmt(claim.amount) + " ريال)" : ""} خلال المدة النظامية، وفي حال عدم الاستجابة سنتقدم بدعوى أمام لجان الفصل في المنازعات التأمينية.`);
@@ -94,7 +107,7 @@
     });
     const denialDoc = documents.find((d) => d.kind === "denial");
     let denial = { found: false };
-    if (denialDoc) denial = { found: true, claimNo: claim.claimNo || "PR-2026-" + String(3600 + (files.length * 7) % 400), insurer: claim.insurer || "شركة التأمين (ب) · تجريبية", amount: claim.amount || 18450, reasonText: claim.reason || "رفض المطالبة لأن الحالة ليست طارئة ولم تُطلب موافقة مسبقة" };
+    if (denialDoc) denial = { found: true, claimNo: claim.claimNo || "PR-2026-" + String(3600 + (files.length * 7) % 400), insurer: claim.insurer || "شركة التأمين (ب) · تجريبية", amount: claim.amount || 18450, reasonText: claim.reason || "رفض المطالبة لأن الحالة ليست طارئة ولم تُطلب موافقة مسبقة", serviceCodes: ["83600-00-90"] };
     // ربط المرفقات بمتطلبات الإثبات: كل متطلب يُعدّ موجوداً إن وُجد مرفق طبي، عدا الأخير (ليظهر ما ينقص)
     if (engineApi) {
       const reason = claim.reason || denial.reasonText || "";
@@ -113,8 +126,9 @@
       documents: { type: "array", items: { type: "object", additionalProperties: false, required: ["file", "kind", "pages", "findings"], properties: {
         file: { type: "string" }, kind: { type: "string", enum: ["denial", "medical", "invoice", "other"] }, pages: { type: "integer" },
         findings: { type: "array", items: { type: "object", additionalProperties: false, required: ["text", "page"], properties: { text: { type: "string" }, page: { type: "integer" } } } } } } },
-      denial: { type: "object", additionalProperties: false, required: ["found", "claimNo", "insurer", "amount", "reasonText"], properties: {
-        found: { type: "boolean" }, claimNo: { type: "string" }, insurer: { type: "string" }, amount: { type: "number" }, reasonText: { type: "string" } } },
+      denial: { type: "object", additionalProperties: false, required: ["found", "claimNo", "insurer", "amount", "reasonText", "serviceCodes"], properties: {
+        found: { type: "boolean" }, claimNo: { type: "string" }, insurer: { type: "string" }, amount: { type: "number" }, reasonText: { type: "string" },
+        serviceCodes: { type: "array", items: { type: "string" } } } },
       facts: { type: "array", items: { type: "object", additionalProperties: false, required: ["text", "file", "page"], properties: { text: { type: "string" }, file: { type: "string" }, page: { type: "integer" } } } },
       support: { type: "array", items: { type: "object", additionalProperties: false, required: ["id", "file", "page"], properties: { id: { type: "string" }, file: { type: "string" }, page: { type: "integer" } } } },
     },
@@ -124,7 +138,7 @@
 
 المطلوب، بالعربية الفصحى المبسطة وجمل قصيرة:
 1) documents: لكل ملف: نوعه (denial = إشعار رفض أو رد شركة التأمين، medical = تقرير أو تحليل أو ملخص طبي، invoice = فاتورة، other)، وعدد صفحاته، وأهم ما فيه طبياً مع رقم الصفحة (التشخيص، العلامات الحيوية، نتائج التحاليل، الإجراء، التوقيت، وصف الطبيب للحالة).
-2) denial: إن وُجد إشعار رفض: رقم المطالبة، اسم شركة التأمين، المبلغ المرفوض بالريال (رقم فقط)، ونص سبب الرفض كما ورد. إن لم يوجد: found=false وبقية الحقول فارغة و amount=0.
+2) denial: إن وُجد إشعار رفض: رقم المطالبة، اسم شركة التأمين، المبلغ المرفوض بالريال (رقم فقط)، ونص سبب الرفض كما ورد، ورموز الخدمات المرفوضة بدليل SBS (تسعة أرقام مثل 83600-00-90) منقولة حرفياً كما في الإشعار أو الفاتورة. إن لم يوجد: found=false وبقية الحقول فارغة و amount=0 و serviceCodes=[].
 3) facts: من 3 إلى 8 وقائع طبية ثابتة تخدم اعتراض المستشفى على سبب الرفض، كل واقعة مع الملف والصفحة التي وردت فيها.
 4) support: لكل متطلب إثبات من القائمة المرفقة يثبته مستند فعلاً، أعد معرّفه (id) والملف والصفحة. لا تُدرج متطلباً لم تجد ما يثبته.
 

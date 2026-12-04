@@ -794,7 +794,7 @@ img,svg,video,canvas,table{max-width:100%}
 <!-- ============ مكتبة الأحكام ============ -->
 <section class="view" id="v-lib">
   <div class="toolbar"><h2 style="margin:0;flex:1;color:var(--brand)">أحكام اللجان في التأمين الصحي</h2>
-    <div class="seg" id="libSeg"><button data-f="health">الأحكام السابقة</button><button data-f="princ">القواعد الثابتة (المبادئ)</button></div>
+    <div class="seg" id="libSeg"><button data-f="health">الأحكام السابقة</button><button data-f="princ">القواعد الثابتة (المبادئ)</button><button data-f="sbs">دليل الخدمات SBS</button></div>
     <input id="libQ" placeholder="ابحث برقم الحكم أو القرار أو كلمة…" style="width:300px"></div>
   <div id="libList"></div>
 </section>
@@ -912,7 +912,8 @@ const imported = () => stGet().__imp || [];
 const allCases = () => DEMO.cases.concat(imported());
 function caseState(id) { const c = allCases().find((x) => x.id === id); const s = stGet()[id] || {}; return { ...c, ...s, facility: c.facility ? { ...c.facility, ...(s.facility || {}) } : undefined }; }
 function caseUpdate(id, patch) { const o = stGet(); o[id] = { ...(o[id] || {}), ...patch }; stSet(o); }
-const checkCase = (c) => engine.check({ facts: c.facts, reason: c.reason, track: c.track, claimNo: c.claimNo, forceReason: c.reasonCode || (c.prep && c.prep.reason && c.prep.reason.code) || undefined });
+const checkCase = (c) => engine.check({ facts: c.facts, reason: c.reason, track: c.track, claimNo: c.claimNo, forceReason: c.reasonCode || (c.prep && c.prep.reason && c.prep.reason.code) || undefined, services: servicesOf(c) });
+const servicesOf = (c) => [...(c.services || []), ...((c.prep && c.prep.services) || []).map((x) => x.code)];
 const policyOf = (c) => c.policy || PROF.policies.health;
 const isHos = () => ROLE === "hospital";
 const myCases = () => allCases().filter((c) => (c.owner || "patient") === ROLE);
@@ -931,6 +932,13 @@ function precCard(p) {
   <div class="quote">${esc(p.statement)}</div><div class="note">باختصار: ${esc(p.note)}</div></div>`;
 }
 function princCard(p) { return `<div class="prec"><div class="hd"><b>المبدأ ${ref(p.code)}</b><span class="meta">ص ${p.page}</span></div><div class="quote">${esc(p.text)}</div></div>`; }
+function regCard(g) { return `<div class="prec"><div class="hd"><b>النص <span class="code">${esc(g.code)}</span></b><span class="chip">${esc(g.doc)}</span><span class="meta">${esc(g.article)} · ص ${g.page}</span></div><div class="quote">${esc(g.text)}</div><div class="note">باختصار: ${esc(g.note)}</div></div>`; }
+const SBS_KIND = { excluded: ["مستثناة بالوثيقة", "W"], maybe_excluded: ["قد تكون مستثناة", "C"], pa_exempt: ["معفاة من الموافقة المسبقة بشرط", "S"], non_billable: ["لا تُفوتر", "W"] };
+function sbsCard(x) {
+  if (x.unknown) return `<div class="prec"><div class="hd"><b>الرمز <span class="code ltr">${esc(x.code)}</span></b><span class="chip W">غير موجود في دليل SBS V3</span></div><div class="note">تأكد من الرمز قبل الاعتماد عليه.</div></div>`;
+  return `<div class="prec"><div class="hd"><b>الخدمة <span class="code ltr">${esc(x.code)}</span></b>${x.flags.map((f) => `<span class="chip ${SBS_KIND[f.kind][1]}">${SBS_KIND[f.kind][0]}</span>`).join("")}<span class="meta">${esc(x.block)} · الفصل ${x.chapter}</span></div>
+  <div class="quote ltr" style="text-align:left">${esc(x.short)}</div>${x.flags.map((f) => `<div class="note"><b>${esc(f.label)}:</b> ${esc(f.note)} <span class="meta">المستند: ${f.regs.map((c) => `<span class="code">${esc(c)}</span>`).join(" ")}</span></div>`).join("")}</div>`;
+}
 function gateHtml(g) {
   return `<div class="gate">${g.findings.map((f) => `<div class="f"><span class="chip ${f.ok ? "ok" : "bad"}">${f.ok ? "✓ مطابق" : "✕ غير مطابق"}</span><b>${esc(f.type)}</b><span class="v">${f.type === "اقتباس" ? "«" + esc(f.value) + "»" : f.ok ? (f.type === "رمز" ? ref(f.value) : ref(f.source, f.value)) : esc(f.value)}</span>${f.source ? `<span class="meta">${f.ok && f.type === "اقتباس" ? esc(f.source.split(" ")[0]) + " " + ref(f.source.split(" ").slice(1).join(" ")) : ""}</span>` : ""}</div>`).join("")}</div>
   <div class="banner ${g.ok ? "ok" : "bad"}">${g.ok ? "فحص المراجع: كل نص ورقم في الخطاب مطابق للمصدر الرسمي. اضغط أي رقم لقراءة الحكم." : `أوقفنا ${g.blocked.length === 1 ? "مرجعاً واحداً" : g.blocked.length + " مراجع"} لا ${g.blocked.length === 1 ? "يطابق" : "تطابق"} المصدر الرسمي. صحّحه قبل الإرسال.`}</div>`;
@@ -1049,6 +1057,11 @@ const clip = (s, n) => { s = String(s || "").replace(/\s+/g, " ").trim(); return
 function renderLib() {
   document.querySelectorAll("#libSeg button").forEach((b) => b.classList.toggle("on", b.dataset.f === libFilter));
   const q = $("#libQ").value.trim(); const cited = citedIn();
+  if (libFilter === "sbs") {
+    const rows = q ? engine.sbs.search(q, 30) : [];
+    $("#libList").innerHTML = `<p class="disc" style="margin:0 0 10px">${engine.sbs.size.toLocaleString("en-US")} رمزاً من دليل الخدمات السعودي SBS V3 (مجلس الضمان الصحي). ابحث بالرمز (مثل 83600-00-90) أو بكلمة إنجليزية من الوصف. ${q ? rows.length + " نتيجة" + (rows.length === 30 ? " (أول 30)" : "") : ""}</p>` + rows.map(sbsCard).join("");
+    return;
+  }
   const hit = (s) => !q || String(s).includes(q);
   const precs = libFilter === "princ" ? [] : KB.precedents.filter((p) => precTrack(p) === "health" && hit([p.code, p.appeal_no, p.primary_no, p.topic, p.statement, p.summary].join(" ")))
     .sort((a, b) => (precTrack(a) === "health" ? 0 : 1) - (precTrack(b) === "health" ? 0 : 1) || parseInt(a.code) - parseInt(b.code));
@@ -1173,6 +1186,11 @@ function objectionDraft(c, r) {
     const pr = r.principles[0]; if (pr) L.push(`ويؤيد ذلك المبدأ (${pr.code}) من مدونة المبادئ، ص ${pr.page}.`);
     L.push("");
   }
+  const g = (r.regulations || [])[0];
+  const ORD = ["أولاً", "ثانياً", "ثالثاً", "رابعاً"]; let on = (F.length ? 1 : 0) + (use.length ? 1 : 0);
+  if (g) L.push(`${ORD[on++]}: ما تنص عليه الأنظمة:`, `النص (${g.code}) من ${g.doc}، ${g.article}، ص ${g.page}: «${qt(g.text, 30)}»`, "");
+  const paEx = (r.services || []).filter((x) => x.flags.some((f) => f.kind === "pa_exempt"));
+  if (paEx.length) { L.push(`${ORD[on++]}: الخدمات محل المطالبة وفق دليل SBS:`); paEx.forEach((x) => x.flags.filter((f) => f.kind === "pa_exempt").forEach((f) => L.push(`- ${x.code} (${x.short}): ${f.note} ${f.regs.map((c) => "(" + c + ")").join(" ")}`))); L.push(""); }
   L.push("الطلب: إعادة النظر في القرار وصرف " + (c.offered ? `كامل التقدير المعتمد (${fmt(c.amount)} ريال)` : `كامل المبلغ (${fmt(c.amount)} ريال)`) + (isHos() ? " خلال المدة النظامية، وفي حال عدم الاستجابة سنتقدم بدعوى أمام لجان الفصل في المنازعات التأمينية." : " خلال المدة النظامية، وفي حال عدم الاستجابة سأتقدم بشكوى إلى هيئة التأمين ثم بدعوى أمام لجان الفصل في المنازعات التأمينية."));
   const A = attNames(c); if (A.length) { L.push("", "المرفقات:"); A.forEach((a) => L.push("- " + a)); }
   L.push("", `مقدّمه: ${ME.name}${isHos() ? " · " + ME.title + "، " + ME.org : ""} · ${today()}`);
@@ -1190,6 +1208,7 @@ function appealDraft(c, r) {
   L.push("أسباب الاستئناف:");
   forMe.forEach((p, i) => L.push(`${i + 1}. استقر قضاء اللجان في السابقة (${p.code})، القرار الاستئنافي رقم ${p.appeal_no}، ص ${p.page}، على أن: «${qt(p.statement, 26)}»`));
   const pr = r.principles[0]; if (pr) L.push(`ويؤيد ذلك المبدأ (${pr.code}) من مدونة المبادئ، ص ${pr.page}.`);
+  const g = (r.regulations || [])[0]; if (g) L.push(`وينص (${g.code}) من ${g.doc}، ${g.article}، ص ${g.page}، على أن: «${qt(g.text, 30)}»`);
   const A = attNames(c); L.push("المرفقات:"); (A.length ? A : r.evidence).forEach((a) => L.push("- " + a));
   L.push("يُقدَّم هذا الطلب عبر القنوات الرسمية للأمانة العامة للجان الفصل.");
   return L.join("\n");
@@ -1197,7 +1216,7 @@ function appealDraft(c, r) {
 function refsUsed(text) {
   const g = engine.verify(text); const seen = new Set(); const out = [];
   g.findings.filter((f) => f.ok && f.type !== "اقتباس").forEach((f) => { const c = f.type === "رمز" ? f.value : f.source; if (c && !seen.has(c)) { seen.add(c); out.push(c); } });
-  return out.length ? `<div class="sec-title">المراجع في هذا الخطاب <span style="font-weight:600;color:var(--faint);font-size:12.5px">(اضغط لقراءة الحكم أو المبدأ)</span></div><div class="attrow">${out.map((c) => `<span class="chip">${PREC.has(c) ? "الحكم" : "المبدأ"} ${ref(c)}</span>`).join("")}</div>` : "";
+  return out.length ? `<div class="sec-title">المراجع في هذا الخطاب <span style="font-weight:600;color:var(--faint);font-size:12.5px">(اضغط لقراءة الحكم أو المبدأ)</span></div><div class="attrow">${out.map((c) => `<span class="chip">${PREC.has(c) ? "الحكم" : PRINC.has(c) ? "المبدأ" : "النص"} ${ref(c)}</span>`).join("")}</div>` : "";
 }
 
 // ================= المستندات والمرفقات =================
@@ -1308,10 +1327,12 @@ function openPatCase(id, tab) {
     ${F.length ? `<div class="card"><h2>من سجلك: ما يقوّي موقفك</h2>${F.map((h) => `<div class="hint">${linkify(esc(h))}</div>`).join("")}</div>` : ""}
     <div class="card" style="margin-top:12px"><h2>الأوراق التي تطلبها اللجان</h2><ul class="ev">${r.evidence.map((e, i) => `<li>${esc(e)}${(c.docs || {})[i] ? ' <b style="color:#2F4A00">· أرفقتها ✓</b>' : companyBurden(e) ? ' <span class="chip">على الشركة</span>' : ""}</li>`).join("")}</ul>
       <div class="attrow"><button class="btn ghost" data-go-tab="docs">أرفق أوراقي</button><button class="btn ghost" data-go-tab="objection">راجع الرد</button></div></div>
+    ${(r.services || []).length ? `<div class="card" style="margin-top:12px"><h2>الخدمات محل المطالبة (دليل SBS)</h2>${r.services.some((x) => x.flags.some((f) => f.kind === "excluded" || f.kind === "non_billable")) ? '<div class="banner bad" style="margin-bottom:8px">تنبيه: من الخدمات ما هو مستثنى بالوثيقة أو لا يُفوتر. راجعه قبل الاعتراض.</div>' : ""}${r.services.map(sbsCard).join("")}</div>` : ""}
     <details class="more"><summary>التفاصيل للمختصين: الأحكام المشابهة وأرقامها</summary>
       <div class="reason" style="margin-top:10px"><span class="chip">تصنيف سبب الرفض</span><b>${esc(r.reason.code)} · ${esc(r.reason.name)}</b></div>
       <div class="cols"><div><div class="sec-title">الأحكام الأقرب <span style="font-weight:600;color:var(--faint);font-size:12.5px">(اضغط الرقم لقراءة الحكم)</span></div>${r.precedents.map(precCard).join("")}</div>
-      <div><div class="sec-title">القواعد الثابتة عند اللجان (المبادئ)</div>${r.principles.map(princCard).join("") || '<p class="disc">لا يوجد مبدأ مرتبط مباشرة.</p>'}</div></div></details>`;
+      <div><div class="sec-title">القواعد الثابتة عند اللجان (المبادئ)</div>${r.principles.map(princCard).join("") || '<p class="disc">لا يوجد مبدأ مرتبط مباشرة.</p>'}</div></div>
+      ${(r.regulations || []).length ? `<div class="sec-title">ما تنص عليه الأنظمة <span style="font-weight:600;color:var(--faint);font-size:12.5px">(مجلس الضمان الصحي)</span></div>${r.regulations.map(regCard).join("")}` : ""}</details>`;
   if (caseTab === "docs") body = docsHtml(c, r);
   if (caseTab === "objection") {
     const t0 = performance.now(); const r2 = checkCase(c); const txt = c.objection || objectionDraft(c, r2); const secs = Math.max(0.01, (performance.now() - t0) / 1000);
@@ -1435,7 +1456,7 @@ function mergeEx(a, b) {
   return { ...b, source: b.source === "claude" || a.source === "claude" ? "claude" : b.source, documents: a.documents.filter((d) => !names.has(d.file)).concat(b.documents),
     facts: a.facts.filter((f) => !names.has(f.file)).concat(b.facts), support: a.support.filter((s) => !names.has(s.file)).concat(b.support), denial: b.denial || a.denial };
 }
-const claimOf = (c) => ({ claimNo: c.claimNo, insurer: policyOf(c).insurer, amount: c.amount, reason: c.reason, reasonCode: c.reasonCode, patient: c.patient });
+const claimOf = (c) => ({ claimNo: c.claimNo, insurer: policyOf(c).insurer, amount: c.amount, reason: c.reason, reasonCode: c.reasonCode, patient: c.patient, services: c.services || [] });
 const prepOf = (c, ex) => PL.prepare({ engine, claim: claimOf(c), extraction: ex, org: ME.org, signer: signerLine() });
 const ATT_KIND = { medical: "report", invoice: "invoice", denial: "other", other: "other" };
 function savePrep(id, ex, ms) {

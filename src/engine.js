@@ -74,12 +74,12 @@
     R13: [["تاريخ اكتمال المستندات وتاريخ التسوية"], ["إثبات أضرار التأخير؛ فهي لا تُفترض"]],
     R14: [["تقرير الحادث بوصف صريح للمخالفة في خانة سبب الرجوع"], ["إثبات تعويض الطرف الثالث فعلياً (الخصم من الحساب البنكي وصلته بالواقعة)"], ["مستندات رسمية مختومة من الجهة المصدرة"]],
     H01: [["تقرير طبي من أهل الاختصاص يحدد هل الحالة سابقة أو مزمنة"], ["ما يثبت علم المؤمن له بالحالة عند طلب التأمين (العبء على الشركة)"], ["سجل التعاملات السابقة مع المؤمن له لدى الشركة", /سابق|مطالبات|تعامل|زيار/]],
-    H02: [["نص الوثيقة: هل تسمح بالعلاج خارج الشبكة؟ وبأي أسعار؟"], ["ما يثبت أن العلاج تم خارج الشبكة فعلاً (العبء على الشركة)"], ["مقارنة التكلفة بالأسعار المعقولة داخل الشبكة", /تكلف|سعر|اسعار|مبلغ/]],
-    H03: [["فواتير وإيصالات تثبت الصرف"], ["ما يثبت أن المطالِب نفسه دفع المصاريف"], ["هل دفعت جهة أخرى (خيرية أو صاحب عمل) التكاليف؟", /خيري|جهه|صاحب العمل/]],
-    H04: [["التقرير الطبي بالمبرر العلاجي للإجراء"], ["مطابقة وصف الحالة في التقارير لنص الوثيقة لا لتسميتها"], ["نص الاستثناء في الوثيقة، وهل يخالف الوثيقة الموحدة", /استثناء|مستثن|نقدي/]],
-    H05: [["التقارير الطبية الصادرة عن الجهة المعالجة بوصف الحالة"], ["تعريف الحالة الطارئة في الوثيقة"]],
-    H06: [["تاريخ طلب الموافقة وتاريخ إصدارها مقارنةً بالمدة النظامية"], ["ما يثبت أن التأخير من مقدم الخدمة لا من الشركة"]],
-    H07: [["تاريخ وقوع العلة مقارنةً بفترة التغطية"], ["سجل ربط المؤمن له بالوثيقة لدى الجهات المعنية", /ربط|اضاف|مضاف/]],
+    H02: [["نص الوثيقة: هل تسمح بالعلاج خارج الشبكة؟ وبأي أسعار؟"], ["ما يثبت أن العلاج تم خارج الشبكة فعلاً (العبء على الشركة)"], ["مقارنة التكلفة بالأسعار المعقولة داخل الشبكة", /تكلف|سعر|اسعار|مبلغ/], ["هل كانت الحالة طارئة؟ في الطوارئ يحق العلاج خارج الشبكة دون الرجوع لشركة التأمين", /طار|طوار|اسعاف|انعاش/]],
+    H03: [["فواتير وإيصالات تثبت الصرف"], ["ما يثبت أن المطالِب نفسه دفع المصاريف"], ["هل دفعت جهة أخرى (خيرية أو صاحب عمل) التكاليف؟", /خيري|جهه|صاحب العمل/], ["هل طُلب من المستفيد دفع مبالغ غير نسبة التحمل أو توقيع تعهد بالسداد؟ كلاهما محظور على مقدم الخدمة", /نقد|تعهد|دفع|سدد|رسوم/]],
+    H04: [["التقرير الطبي بالمبرر العلاجي للإجراء"], ["مطابقة وصف الحالة في التقارير لنص الوثيقة لا لتسميتها"], ["نص الاستثناء في الوثيقة، وهل يخالف الوثيقة الموحدة", /استثناء|مستثن|نقدي/], ["بند الاستثناء ورمز الرفض المحددان كتابياً في إشعار الرفض"]],
+    H05: [["التقارير الطبية الصادرة عن الجهة المعالجة بوصف الحالة"], ["تعريف الحالة الطارئة في الوثيقة"], ["مستوى فرز الحالة في سجل الطوارئ (1 الإنعاش، 2 الطوارئ، 3 الحالة العاجلة)"], ["وقت إشعار شركة التأمين مقارنةً بمهلة 24 ساعة من استقبال الحالة"]],
+    H06: [["تاريخ طلب الموافقة وتاريخ إصدارها مقارنةً بالمدة النظامية"], ["ما يثبت أن التأخير من مقدم الخدمة لا من الشركة"], ["وقت إرسال الطلب ووقت رد الشركة: إن لم ترد خلال 60 دقيقة يُعامل الطلب على أساس الموافقة"], ["هل الخدمة مستثناة أصلاً من الموافقة المسبقة؟ (طوارئ من مستوى 1 إلى 3، تنويم طارئ، عيادات أقل من 500 ريال، أول جلسة علاج طبيعي)"], ["رمز الرفض المعتمد وأسباب الرفض المكتوبة إن رُفض الطلب", /رفض|رمز/]],
+    H07: [["تاريخ وقوع العلة مقارنةً بفترة التغطية"], ["سجل ربط المؤمن له بالوثيقة لدى الجهات المعنية", /ربط|اضاف|مضاف/], ["هل كان المستفيد منوَّماً بسبب علة جارية عند انتهاء التغطية؟ تستمر التغطية حتى خروجه بحد 365 يوماً", /تنويم|منوم|مستشفي|انتهاء|انتهت/]],
     H08: [["هل تم الإجراء فعلاً؟ المطالبة بإجراء مستقبلي سابقة لأوانها"]],
   };
   function evidenceFor(code, text, precs) {
@@ -112,11 +112,17 @@
       corpus.push({ ref: p.code, kind: "سابقة", text: compact(p.full_text || ""), page: p.pages && p.pages[0] });
     }
     for (const p of kb.principles) corpus.push({ ref: p.code, kind: "مبدأ", text: compact(p.text), page: p.page });
+    // النصوص النظامية (لائحة حماية المستفيدين، سياسة الموافقات المسبقة، وثيقة الضمان الأساسية)
+    const regs = kb.regulations || { docs: {}, items: [], by_reason: {} };
+    const regBy = new Map(regs.items.map((x) => [x.code, x]));
+    for (const x of regs.items) corpus.push({ ref: x.code, kind: "نص نظامي", text: compact(x.text), page: x.page });
     const decisionNos = new Map();
     const dn = (x) => compact(x).replace(/ه$/, "");
     for (const p of kb.precedents) for (const k of ["appeal_no", "primary_no"]) if (p[k]) decisionNos.set(dn(p[k]), p.code);
     for (const p of kb.principles) for (const d of p.decisions || []) if (!decisionNos.has(dn(d))) decisionNos.set(dn(d), p.code);
-    const codes = new Set([...kb.precedents.map((p) => p.code), ...kb.principles.map((p) => p.code)]);
+    const codes = new Set([...kb.precedents.map((p) => p.code), ...kb.principles.map((p) => p.code), ...regBy.keys()]);
+    const sbs = sbsIndex(kb);
+    const regOut = (x) => { const d = regs.docs[x.code.split("/")[1]] || {}; return { code: x.code, doc: d.name || "", article: x.article, page: x.page, text: x.text, note: x.note }; };
 
     function classify(text, track) {
       track = track || "motor";
@@ -146,7 +152,8 @@
       const verdict = Object.keys(w).sort((a, b) => w[b] - w[a])[0];
       const principles = reason.principles_linked.map((c) => princBy.get(c)).filter(Boolean).map((p) => ({ code: p.code, text: clean(p.text), page: p.page, linked: true }))
         .concat(reason.principles_thematic.map((c) => princBy.get(c)).filter(Boolean).map((p) => ({ code: p.code, text: clean(p.text), page: p.page, linked: false })));
-      const result = { track: reason.track || "motor", reason: { code: reason.code, name: reason.name, confidence: top.share, alternatives: ranked.slice(1, 3) }, verdict, verdictLabel: EFFECT[verdict], precedents: precs, principles: principles.slice(0, 3), evidence: evidenceFor(reason.code, text, precs), inScope: !!reason.mvp, expertReviewed: !!reason.mvp };
+      const regulations = (regs.by_reason[reason.code] || []).map((c) => regBy.get(c)).filter(Boolean).map(regOut);
+      const result = { track: reason.track || "motor", reason: { code: reason.code, name: reason.name, confidence: top.share, alternatives: ranked.slice(1, 3) }, verdict, verdictLabel: EFFECT[verdict], precedents: precs, principles: principles.slice(0, 3), regulations, services: servicesFor(sbs, input.services), evidence: evidenceFor(reason.code, text, precs), inScope: !!reason.mvp, expertReviewed: !!reason.mvp };
       result.draft = draft(input, result);
       result.gate = verify(result.draft);
       return result;
@@ -166,6 +173,13 @@
       }
       if (pr) lines.push(`المستند: المبدأ (${pr.code}) من مدونة المبادئ، ص ${pr.page}: «${shortQuote(pr.text)}»`);
       if (p0) lines.push(`وفي واقعة مماثلة: السابقة (${p0.code})، القرار الاستئنافي رقم ${p0.appeal_no}، ص ${p0.page}: «${shortQuote(p0.statement)}»`);
+      const g0 = r.regulations[0];
+      if (g0) lines.push(`والنص النظامي (${g0.code}) من ${g0.doc}، ${g0.article}، ص ${g0.page}: «${shortQuote(g0.text)}»`);
+      const fl = (r.services || []).filter((x) => x.flags.length);
+      if (fl.length) {
+        lines.push("ملاحظات على الخدمات محل المطالبة (دليل SBS):");
+        for (const x of fl) for (const f of x.flags) lines.push(`- ${x.code} ${x.short}: ${f.note} ${f.regs.map((c) => "(" + c + ")").join(" ")}`);
+      }
       lines.push("المطلوب لاستكمال المطالبة:");
       r.evidence.forEach((e) => lines.push("- " + e));
       return lines.join("\n");
@@ -189,7 +203,7 @@
         findings.push({ type: "رقم قرار", value: `${m[1]}/${m[2]}/${m[3]}`, ok: !!hit, source: hit || null });
       }
       // (ج) رموز المبادئ والسوابق
-      for (const m of String(text).matchAll(/\((\d{1,3}\/(?:م\.م|م\.ش|م\.ع|س\.ت|س\.ع))\)/g)) findings.push({ type: "رمز", value: m[1], ok: codes.has(m[1]), source: codes.has(m[1]) ? m[1] : null });
+      for (const m of String(text).matchAll(/\((\d{1,3}\/(?:م\.م|م\.ش|م\.ع|س\.ت|س\.ع|س\.م|ل\.ح|و\.ض))\)/g)) findings.push({ type: "رمز", value: m[1], ok: codes.has(m[1]), source: codes.has(m[1]) ? m[1] : null });
       const blocked = findings.filter((f) => !f.ok);
       return { ok: blocked.length === 0, findings, blocked };
     }
@@ -198,6 +212,38 @@
       return rows.map((row) => { const r = check(row); return { claimNo: row.claimNo || "", reason: r.reason, verdict: r.verdict, verdictLabel: r.verdictLabel, top: r.precedents[0], gateOk: r.gate.ok, evidence: r.evidence, result: r }; });
     }
     return { classify, check, verify, batch, reasons: kb.reasons, size: ex.length, version: "1.0" };
+  }
+
+  // ---------- دليل الخدمات SBS V3: بحث بالرمز وربط بالنصوص النظامية ----------
+  const sbsCache = new WeakMap();
+  function sbsIndex(kb) {
+    if (!kb.sbs) return null;
+    if (sbsCache.has(kb.sbs)) return sbsCache.get(kb.sbs);
+    const rules = ((kb.sbs_rules && kb.sbs_rules.rules) || []).map((r) => ({ ...r, re: r.pattern ? new RegExp(r.pattern, "i") : null, codeSet: new Set(r.codes || []) }));
+    const by = new Map(kb.sbs.rows.map((x) => [x[0], x]));
+    const flagsFor = (row) => rules.filter((r) => r.codeSet.has(row[0]) || (r.blocks && (r.blocks[row[2]] || []).includes(row[3])) || (r.re && r.re.test(row[1]) && (!r.chapters || r.chapters.includes(row[2]))))
+      .map((r) => ({ id: r.id, kind: r.kind, label: r.label, note: r.note, regs: r.regs }));
+    const norm = (c) => { const d = String(c || "").replace(/[٠-٩]/g, (x) => "٠١٢٣٤٥٦٧٨٩".indexOf(x)).replace(/\D/g, ""); return d.length === 9 ? `${d.slice(0, 5)}-${d.slice(5, 7)}-${d.slice(7)}` : null; };
+    function lookup(code) {
+      const k = norm(code); const row = k && by.get(k);
+      if (!row) return null;
+      return { code: row[0], short: row[1], chapter: row[2], chapterName: kb.sbs.chapters[row[2]] || "", block: row[3], flags: flagsFor(row) };
+    }
+    function search(q, limit = 20) {
+      q = String(q || "").trim(); if (!q) return [];
+      const k = norm(q); if (k) { const r = lookup(k); return r ? [r] : []; }
+      const lq = q.toLowerCase(), out = [];
+      for (const row of kb.sbs.rows) { if (row[0].startsWith(q) || row[1].toLowerCase().includes(lq) || row[3].toLowerCase().includes(lq)) { out.push(lookup(row[0])); if (out.length >= limit) break; } }
+      return out;
+    }
+    const api = { lookup, search, norm, size: kb.sbs.rows.length };
+    sbsCache.set(kb.sbs, api);
+    return api;
+  }
+  // يحوّل قائمة رموز إلى خدمات معروفة/مجهولة؛ المجهول لا يُستشهد به ولا يُبنى عليه
+  function servicesFor(sbs, list) {
+    if (!sbs || !list || !list.length) return [];
+    return [...new Set(list.map(String))].map((c) => sbs.lookup(c) || { code: String(c), unknown: true, flags: [] });
   }
 
   // محرك لكل مسار (المركبات، الصحي) بفهرس مستقل، حتى لا تؤثر سوابق مسار على تصنيف الآخر
@@ -212,7 +258,8 @@
       verify: (text) => eng.motor.verify(text),
       batch: (rows) => rows.map((row) => pick(row.track).batch([row])[0]),
       evidenceList: (code) => (EVIDENCE[code] || []).map((e) => e[0]),
-      reasons: kb.reasons, tracks, version: "1.0",
+      sbs: sbsIndex(kb),
+      reasons: kb.reasons, regulations: kb.regulations || null, tracks, version: "1.0",
     };
   }
 

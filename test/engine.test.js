@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const fs = require("fs");
 const path = require("path");
 const { createEngine } = require("../src/engine.js");
-const kb = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/kb.json"), "utf8"));
+const kb = require("../data/load.js")();
 const demo = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/demo.json"), "utf8"));
 const e = createEngine(kb);
 const byId = Object.fromEntries(demo.cases.map((c) => [c.id, c]));
@@ -110,4 +110,47 @@ test("دفعة الرفض التجريبية للمستشفى: كل رفض يُ�
 test("الرسوم نسبة من المسترد فقط: لا رسوم ثابتة للرد", () => {
   assert.equal(demo.fee.rate, 0.15);
   assert.equal(demo.fee.draft, undefined);
+});
+
+test("النصوص النظامية: تُربط بسبب الرفض وتجتاز بوابة التحقق حرفياً", () => {
+  const r = e.check({ track: "health", reason: "رفض لتأخر الموافقة المسبقة", facts: "لم ترد الشركة على طلب الموافقة إلا بعد ثلاث ساعات", forceReason: "H06" });
+  assert.equal(r.regulations[0].code, "6/ل.ح");
+  assert.ok(r.draft.includes("(6/ل.ح)"));
+  assert.equal(r.gate.ok, true);
+  assert.ok(r.gate.findings.some((f) => f.type === "اقتباس" && f.ok && f.source === "نص نظامي 6/ل.ح"));
+  for (const g of kb.regulations.items) assert.equal(e.verify(`النص (${g.code}): «${g.text.split(" ").slice(0, 20).join(" ")}»`).ok, true, g.code);
+  // كلمة واحدة محرّفة، ورمز نص غير موجود، يُحجبان
+  assert.equal(e.verify("«في حال عدم استلام مقدم الخدمة الرد على طلب الموافقة العلاجية خلال تسعين (90) دقيقة من إرسالها»").ok, false);
+  assert.equal(e.verify("النص (99/ل.ح)").ok, false);
+  // كل رمز في الربط موجود في النصوص
+  const codes = new Set(kb.regulations.items.map((g) => g.code));
+  for (const [k, list] of Object.entries(kb.regulations.by_reason)) for (const c of list) assert.ok(codes.has(c), k + " " + c);
+});
+
+test("دليل SBS: البحث بالرمز بصيغه، وربط الخدمات بالنصوص النظامية، والرمز المجهول لا يُبنى عليه", () => {
+  assert.equal(kb.sbs.rows.length, 9937);
+  for (const c of ["83600-00-90", "836000090", "83600 00 90", "٨٣٦٠٠٠٠٩٠"]) assert.equal(e.sbs.lookup(c).code, "83600-00-90", c);
+  assert.equal(e.sbs.lookup("12345"), null);
+  assert.equal(e.sbs.lookup("99999-99-99"), null);
+  const kinds = (c) => e.sbs.lookup(c).flags.map((f) => f.kind);
+  assert.deepEqual(kinds("83600-00-30"), ["non_billable"]);
+  assert.deepEqual(kinds("83600-00-90"), ["pa_exempt"]);
+  assert.deepEqual(kinds("45560-00-00"), ["excluded"]);
+  assert.deepEqual(kinds("97613-02-00"), ["excluded"], "تاج زركونيوم: تركيبات أسنان");
+  assert.deepEqual(kinds("13212-00-00"), ["excluded"], "سحب البويضات: علاج العقم");
+  assert.deepEqual(kinds("45638-00-00"), ["maybe_excluded"], "تجميل الأنف: مستثنى إن كان تجميلياً");
+  assert.deepEqual(kinds("38209-00-00"), [], "دراسة كهربية القلب ليست علاجاً طبيعياً");
+  assert.deepEqual(kinds("97238-00-00"), [], "تطويل التاج جراحة لثة لا تركيب");
+  // كل نص نظامي في القواعد موجود، وكل رمز صريح في القواعد موجود في الدليل
+  const regCodes = new Set(kb.regulations.items.map((g) => g.code));
+  for (const r of kb.sbs_rules.rules) {
+    for (const c of r.regs) assert.ok(regCodes.has(c), r.id + " " + c);
+    for (const c of r.codes || []) assert.ok(e.sbs.lookup(c), r.id + " " + c);
+  }
+  // الخدمات في الفحص: تنبيه بالنص النظامي يجتاز البوابة، والمجهول يُعلَّم ولا يُستشهد به
+  const r = e.check({ track: "health", reason: "رفض لعدم الحصول على موافقة مسبقة", facts: "", services: ["836000090", "45560-00-00", "11111-11-11"] });
+  assert.deepEqual(r.services.map((x) => x.code), ["83600-00-90", "45560-00-00", "11111-11-11"]);
+  assert.equal(r.services[2].unknown, true);
+  assert.ok(r.draft.includes("83600-00-90") && r.draft.includes("(3/و.ض)") && !r.draft.includes("11111-11-11"));
+  assert.equal(r.gate.ok, true);
 });

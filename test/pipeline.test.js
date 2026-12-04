@@ -3,7 +3,7 @@ const test = require("node:test");
 const assert = require("node:assert");
 const Sanad = require("../src/engine");
 const P = require("../src/pipeline");
-const kb = require("../data/kb.json");
+const kb = require("../data/load.js")();
 const engine = Sanad.createEngine(kb);
 const files = ["اشعار_رفض.pdf", "تقرير_الطوارئ.pdf", "نتائج_التحاليل.pdf"].map((name) => ({ name }));
 const claim = { claimNo: "PR-T-1", insurer: "شركة (ب)", amount: 64300, reason: "الحالة ليست طارئة ولم تُطلب موافقة مسبقة" };
@@ -68,4 +68,16 @@ test("طبقة Claude (عميل بديل): ترسل الملفات كمستند�
   assert.ok(prep.gate.ok); assert.ok(prep.evidence.find((e) => e.id === "H05.1").found);
   C._setClient(fake("refusal"));
   await assert.rejects(C.extract({ files: [pdf("a.pdf")], claim: {}, engine, kb }), (e) => e.code === "refusal");
+});
+
+test("رموز SBS من إشعار الرفض: تُنظَّف، والمعفاة من الموافقة تدخل الخطاب بنصها النظامي، والمستثناة تنبيه داخلي فقط", () => {
+  const n = P.normalizeExtraction({ denial: { found: true, claimNo: "X", insurer: "", amount: 0, reasonText: "", serviceCodes: ["83600-00-90", "٤٥٥٦٠٠٠٠٠", "abc", "83600-00-90"] } });
+  assert.deepEqual(n.denial.serviceCodes, ["836000090", "455600000"]);
+  const ex = P.demoExtract(files, { engine, claim });
+  const out = P.prepare({ engine, claim: { ...claim, services: ["45560-00-00"] }, extraction: ex, org: "م", signer: "س" });
+  assert.deepEqual(out.services.map((x) => x.code).sort(), ["45560-00-00", "83600-00-90"]);
+  assert.match(out.letter, /الخدمات محل المطالبة وفق دليل SBS/);
+  assert.match(out.letter, /83600-00-90 \(Emergency consult\).*\(1\/س\.م\)/);
+  assert.ok(!out.letter.includes("45560-00-00"), "الخدمة المستثناة لا تُكتب حجةً في خطاب الاعتراض");
+  assert.ok(out.gate.ok);
 });

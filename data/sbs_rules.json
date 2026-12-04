@@ -1,0 +1,61 @@
+{
+  "note": "قواعد تربط رموز SBS بالنصوص النظامية. المطابقة بالرمز (codes)، أو باسم المجموعة داخل فصل (blocks)، أو بنمط في الوصف المختصر (pattern مع chapters اختيارياً). النوع: excluded = مستثنى بالوثيقة، maybe_excluded = مستثنى بشرط، pa_exempt = لا يحتاج موافقة مسبقة بشرط، non_billable = لا يُفوتر.",
+  "rules": [
+    {
+      "id": "free_followup", "kind": "non_billable", "regs": ["11/ل.ح"],
+      "label": "مراجعة مجانية لنفس الحالة خلال 14 يوماً",
+      "note": "لا تُفوتر: يلتزم مقدم الخدمة بالمراجعة المجانية خلال 14 يوماً لنفس الحالة.",
+      "codes": ["83600-00-30", "83600-00-40", "83600-00-41", "83600-00-50"]
+    },
+    {
+      "id": "emergency_consult", "kind": "pa_exempt", "regs": ["1/س.م", "2/ل.ح"],
+      "label": "استشارة طوارئ",
+      "note": "لا تحتاج موافقة مسبقة إذا كانت الحالة من مستويات الفرز 1 إلى 3، بشرط إشعار شركة التأمين خلال 24 ساعة.",
+      "codes": ["83600-00-90"]
+    },
+    {
+      "id": "physiotherapy", "kind": "pa_exempt", "regs": ["1/س.م"],
+      "label": "علاج طبيعي",
+      "note": "الجلسة الأولى من العلاج الطبيعي لا تحتاج موافقة مسبقة.",
+      "pattern": "physiotherap|\\bphysio\\b"
+    },
+    {
+      "id": "dental_prosthetic", "kind": "excluded", "regs": ["3/و.ض"],
+      "label": "تركيبات أو تقويم أو تبييض أسنان",
+      "note": "مستثناة بالوثيقة الأساسية (البند 8): زرع الأسنان وتركيبها وتقويمها وأطقمها وتيجانها وجسورها والتجميل، إلا ما ذُكر من منافع بالوثيقة.",
+      "codes": ["45845-00-00", "45847-00-00"],
+      "blocks": { "6": ["Crown", "Bridge", "Other dental service on crown and bridge", "Implant prosthesis", "Denture or denture component", "Denture maintenance", "Denture repair", "Removable orthodontic appliance", "Fixed orthodontic appliance", "Orthodontic attachment", "Other orthodontic service", "Extraoral appliance"] },
+      "pattern": "bleach", "chapters": [6]
+    },
+    {
+      "id": "infertility", "kind": "excluded", "regs": ["3/و.ض"],
+      "label": "علاج العقم أو التلقيح الاصطناعي",
+      "note": "مستثنى بالوثيقة الأساسية (البند 13): ما يهدف إلى حصول حمل أو علاج العقم أو التخصيب بالأنابيب أو التلقيح الاصطناعي.",
+      "pattern": "artificial insemination|oocyte retrieval|embryo transfer|sperm isolation|egg fertili|oocyte insemination"
+    },
+    {
+      "id": "hair", "kind": "excluded", "regs": ["3/و.ض"],
+      "label": "زراعة الشعر",
+      "note": "مستثناة بالوثيقة الأساسية (البند 11): تساقط الشعر أو الصلع أو الشعر المستعار.",
+      "codes": ["45560-00-00"]
+    },
+    {
+      "id": "alternative", "kind": "excluded", "regs": ["8/و.ض"],
+      "label": "طب بديل",
+      "note": "مستثنى بالوثيقة الأساسية (البند 20): أدوية ووسائل العلاج بالطب البديل.",
+      "codes": ["83600-01-90", "93173-00-00", "97948-00-10"]
+    },
+    {
+      "id": "cosmetic", "kind": "maybe_excluded", "regs": ["3/و.ض"],
+      "label": "إجراء قد يكون تجميلياً",
+      "note": "مستثنى إن كان تجميلياً غير ترميمي (البند 3). ويُغطى إن كان ترميمياً لتصحيح عيب أو تشوه أو إصابة ناتجة عن حادث أو عدوى أو ورم أو مرض.",
+      "pattern": "rhinoplasty|facelift|^liposuction$|blepharoplasty|abdominoplasty"
+    },
+    {
+      "id": "refractive", "kind": "maybe_excluded", "regs": ["3/و.ض"],
+      "label": "تصحيح نظر",
+      "note": "مستثنى إن كان لأمراض عين لا تؤدي لفقد البصر (البند 9). ويُغطى تصحيح النظر الوظيفي لمنع فقد الإبصار.",
+      "pattern": "refractive kerat|photorefractive"
+    }
+  ]
+}
