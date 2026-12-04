@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سَنَد · عينات للموافقة</title>
+<style>
+:root{--ink:#151515;--muted:#55555A;--faint:#8E8E95;--line:#E7E5EE;--bg:#F4F3EE;--card:#fff;--lav:#B7ACEF;--lavbg:#EEEBFB;--lime:#E4F873;--mintbg:#F3FADB;--red:#B4234A;--redbg:#FCE9EF;--amber:#A35A16;--amberbg:#FBEDE2;--ok:#2F6B00;--okbg:#EAF7C9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Alexandria","Cairo",system-ui,Tahoma,sans-serif}
+.top{background:#151515;color:#fff;padding:12px 22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}.top b{font-size:20px}.top small{color:var(--lime)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-inline-start:auto}.tabs button{background:#2A2A2A;color:#ddd;border:0;border-radius:99px;padding:7px 14px;font:inherit;font-size:13.5px;cursor:pointer}.tabs button.on{background:var(--lime);color:#151515;font-weight:700}
+main{max-width:1180px;margin:0 auto;padding:20px}
+.view{display:none}.view.on{display:block}
+h1{font-size:24px;margin:0 0 4px}.sub{color:var(--muted);font-size:14px;margin-bottom:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px}.card h2{font-size:16px;margin:0 0 10px}.card h2 small{font-weight:400;color:var(--faint);font-size:12px}
+.note{background:var(--lavbg);border-radius:12px;padding:10px 14px;font-size:13.5px;margin-bottom:14px}.note b{color:#4B3FB0}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700;white-space:nowrap;min-width:128px;justify-content:center}
+.pill i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.p-bad{background:var(--redbg);color:var(--red)}.p-req{background:var(--amberbg);color:var(--amber)}.p-ok{background:var(--okbg);color:var(--ok)}.p-rec{background:var(--lime);color:#151515}.p-gray{background:#ECECEC;color:#444}.p-lav{background:var(--lavbg);color:#4B3FB0}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ba .card>small{display:block;color:var(--faint);margin-bottom:8px}
+.row{display:grid;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}
+.r-old{grid-template-columns:1fr auto}.r-new{grid-template-columns:1fr 150px}
+.ltr{direction:ltr;unicode-bidi:isolate}.muted{color:var(--muted)}.faint{color:var(--faint);font-size:12.5px}
+.btn{border:1px solid #151515;background:#fff;border-radius:12px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}.btn.lime{background:var(--lime);border-color:var(--lime)}.btn.dark{background:#151515;color:#fff}.btn.sm{padding:4px 10px;font-size:13px;border-radius:9px}
+/* التشخيص */
+.dx-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;align-items:start}
+.term{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}.term-h{background:#FAFAF7;padding:8px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:baseline;border-bottom:1px solid var(--line)}
+.term-h b{direction:ltr}.term-h small{color:var(--faint)}
+.sg{display:grid;grid-template-columns:78px 1fr 92px 34px;gap:8px;align-items:center;padding:8px 12px;border-top:1px solid #F2F1EC;direction:ltr}.sg:first-of-type{border-top:0}
+.sg code{font:700 13.5px ui-monospace,Menlo,monospace;color:#2747B8}.sg span{font-size:13.5px}
+.conf{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700}.conf .bar{flex:1;height:6px;background:#EEE;border-radius:4px;overflow:hidden}.conf .bar i{display:block;height:100%}
+.add{width:32px;height:32px;border-radius:9px;border:1px solid #CFE59A;background:#fff;color:#2F6B00;font-size:18px;cursor:pointer;padding:0}.add.on{background:#151515;color:var(--lime);border-color:#151515}
+.final .it{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:12px;margin-bottom:6px;direction:ltr}
+.final .it.p{border-color:#151515;background:var(--mintbg)}.final .it small{display:block;color:var(--faint);font-size:11.5px;direction:rtl;text-align:left}
+.tag{font-size:11px;border-radius:6px;padding:1px 7px;margin-inline-start:6px;background:#151515;color:var(--lime)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:6px}
+/* المريض */
+.pt-head{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.avatar{width:56px;height:56px;border-radius:16px;background:var(--lavbg);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#4B3FB0}
+.kv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.kv div{background:#FAFAF7;border-radius:10px;padding:8px 10px}.kv small{display:block;color:var(--faint);font-size:12px}.kv b{font-size:14px}
+.ledger{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}.lc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}.lc span{display:block;font-size:12px;color:var(--muted)}.lc b{font-size:20px}.lc b.bad{color:var(--red)}
+.tl{position:relative;padding-inline-start:22px}.tl:before{content:"";position:absolute;inset-inline-start:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl .ev{position:relative;margin-bottom:10px}.tl .ev:before{content:"";position:absolute;inset-inline-start:-20px;top:16px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--lav)}
+.tl .ev.bad:before{border-color:var(--red)}.tl .ev.ok:before{border-color:#7FB800}.tl .ev.req:before{border-color:var(--amber)}
+.clm{display:grid;grid-template-columns:1.4fr 1fr .7fr .7fr .7fr auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.clm small{display:block;color:var(--faint);font-size:12px}
+/* المرفوضة */
+.rj-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;align-items:start}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}th{color:var(--muted);font-weight:600;font-size:12.5px}tr.rej td{background:var(--redbg)}
+.opts{display:grid;gap:8px}.opt{border:2px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:10px}.opt.on{border-color:#151515;background:var(--mintbg)}
+.opt .n{width:30px;height:30px;border-radius:9px;background:#151515;color:var(--lime);display:flex;align-items:center;justify-content:center;font-weight:800}.opt small{display:block;color:var(--muted)}
+.opt .rec{font-size:11px;background:var(--lime);border-radius:6px;padding:1px 7px;margin-inline-start:6px}
+/* التسوية */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0 16px}.steps button{border:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit;text-align:right;cursor:pointer}
+.steps button b{display:block;font-size:13.5px}.steps button small{color:var(--faint);font-size:12px}.steps button.done{background:var(--okbg);border-color:#CFE59A}.steps button.on{background:#151515;color:#fff;border-color:#151515}.steps button.on small{color:var(--lime)}
+.st{display:none}.st.on{display:block}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.chk:first-child{border-top:0}.chk input{margin-top:5px;width:18px;height:18px}
+.letter{background:#FAFAF7;border:1px dashed #CFCFC4;border-radius:12px;padding:14px;white-space:pre-line;font-size:14px}
+.actbar{display:flex;gap:8px;justify-content:flex-start;flex-wrap:wrap;margin-top:12px}
+.resp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ocr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:860px){.ba,.dx-grid,.rj-grid,.ocr{grid-template-columns:1fr}.kv{grid-template-columns:1fr 1fr}.ledger{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.clm{grid-template-columns:1fr auto}.clm>.hide{display:none}.resp{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><b>سَنَد</b><small>عينات للموافقة قبل التنفيذ · بيانات وهمية</small>
+  <div class="tabs" id="tabs">
+    <button data-v="pill" class="on">١ شكل الحالة</button><button data-v="dx">٢ التشخيص من NIH</button><button data-v="pt">٣ صفحة المريض</button>
+    <button data-v="rj">٤ المرفوضة والرد</button><button data-v="st">٥ طلب التسوية</button><button data-v="ocr">٦ استخراج النصوص</button>
+  </div>
+</div>
+<main>
+
+<!-- ١ -->
+<section class="view on" id="v-pill">
+  <h1>شكل خانة الحالة في التسديد</h1><div class="sub">عرض ثابت لكل الحالات حتى تصطف عمودياً، ونقطة لون، وألوان تدل على المعنى: الأحمر يحتاج عملاً، والبرتقالي قيد المتابعة، والأخضر منتهٍ. «مدفوع بالكامل» صار أخضر بعد أن كان رمادياً يوحي بأنه معطّل.</div>
+  <div class="ba">
+    <div class="card"><small>الحالي</small>
+      <div class="row r-old"><span>PR-2026-3120</span><span class="pill p-bad" style="min-width:0">نقص في التسديد</span></div>
+      <div class="row r-old"><span>PR-2026-3141</span><span class="pill p-bad" style="min-width:0">نقص في التسديد</span></div>
+      <div class="row r-old"><span>PR-2026-3177</span><span class="pill p-gray" style="min-width:0">مدفوع بالكامل</span></div></div>
+    <div class="card"><small>المقترح</small>
+      <div class="row r-new"><span>PR-2026-3120 <span class="faint">· الفرق 270 ريال</span></span><span class="pill p-bad"><i></i>نقص 270 ريال</span></div>
+      <div class="row r-new"><span>PR-2026-3141 <span class="faint">· طُلبت التسوية 1 ديسمبر</span></span><span class="pill p-req"><i></i>بانتظار رد الشركة</span></div>
+      <div class="row r-new"><span>PR-2026-3177</span><span class="pill p-ok"><i></i>✓ مدفوع بالكامل</span></div>
+      <div class="row r-new"><span>PR-2026-3090 <span class="faint">· استُرد 3 ديسمبر</span></span><span class="pill p-rec"><i></i>✓ استُرد الفرق</span></div></div>
+  </div>
+</section>
+
+<!-- ٢ -->
+<section class="view" id="v-dx">
+  <h1>④ التشخيص: قائمة اقتراحات NIH ونسبة التطابق</h1>
+  <div class="sub">بدل حقول الرمز والوصف: يستخرج سَنَد الحالات من المرفقات والشكوى والمبرر، ويبحث عن كل حالة في NIH، ويعرض الرموز مع نسبة التطابق. الطبيب يضغط + فتنتقل إلى «القائمة النهائية» التي تُرسل مع المطالبة، ويحدد الرئيسي.</div>
+  <div class="note"><b>عن نسبة الثقة:</b> واجهة NIH لا تعطي نسبة. النسبة يحسبها سَنَد من تطابق كلمات الحالة المستخرجة مع وصف الرمز، ومع رمز مكتوب صراحة في المرفق (100%). هي ترتيب للاقتراحات وليست قراراً طبياً.</div>
+  <div class="dx-grid">
+    <div class="card"><h2>الاقتراحات <small>من المرفقات · ICD-10-CM عبر NIH</small></h2>
+      <div class="term"><div class="term-h"><b>acute inferior myocardial infarction</b><small>«ST elevation… consistent with acute inferior MI» · er_report.pdf ص1</small></div>
+        <div class="sg"><code>I21.19</code><span>STEMI involving other coronary artery of inferior wall</span><div class="conf"><div class="bar"><i style="width:92%;background:#7FB800"></i></div>92%</div><button class="add on">✓</button></div>
+        <div class="sg"><code>I21.11</code><span>STEMI involving right coronary artery</span><div class="conf"><div class="bar"><i style="width:71%;background:#C8A000"></i></div>71%</div><button class="add">+</button></div>
+        <div class="sg"><code>I21.9</code><span>Acute myocardial infarction, unspecified</span><div class="conf"><div class="bar"><i style="width:58%;background:#C8A000"></i></div>58%</div><button class="add">+</button></div></div>
+      <div class="term"><div class="term-h"><b>hypertension</b><small>«PMH: HTN for 10 years» · er_report.pdf ص2</small></div>
+        <div class="sg"><code>I10</code><span>Essential (primary) hypertension</span><div class="conf"><div class="bar"><i style="width:100%;background:#7FB800"></i></div>100%</div><button class="add on">✓</button></div></div>
+      <div class="term"><div class="term-h"><b>chest pain</b><small>الشكوى الرئيسية</small></div>
+        <div class="sg"><code>R07.9</code><span>Chest pain, unspecified</span><div class="conf"><div class="bar"><i style="width:88%;background:#7FB800"></i></div>88%</div><button class="add">+</button></div>
+        <div class="sg"><code>R07.89</code><span>Other chest pain</span><div class="conf"><div class="bar"><i style="width:63%;background:#C8A000"></i></div>63%</div><button class="add">+</button></div></div>
+      <div class="legend"><span>🟢 80% فأكثر: تطابق قوي</span><span>🟡 50–79%: راجعه</span><span>⚪ أقل من 50%: لا يُعرض إلا عند البحث</span></div>
+    </div>
+    <div>
+      <div class="card final"><h2>القائمة النهائية <small>تُرسل مع المطالبة</small></h2>
+        <div class="it p"><span>①</span><div><b class="ltr">I21.19</b> STEMI involving other coronary artery of inferior wall <span class="tag">رئيسي</span><small>من: er_report.pdf ص1 · تطابق 92%</small></div><button class="btn sm">✕</button></div>
+        <div class="it"><span>②</span><div><b>I10</b> Essential (primary) hypertension<small>من: er_report.pdf ص2 · تطابق 100%</small></div><button class="btn sm">✕</button></div>
+        <div style="display:flex;gap:6px;margin-top:8px"><input placeholder="ابحث برمز أو كلمة: J18.9 أو pneumonia" style="flex:1;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;direction:ltr"><button class="btn sm">بحث</button></div>
+        <p class="faint">اسحب لإعادة الترتيب · الأول هو الرئيسي · كل رمز يُتحقق منه في NIH قبل الإرسال.</p></div>
+      <div class="card"><h2>فحص الترميز</h2><div class="faint">✓ تشخيص رئيسي واحد · ✓ الرموز موجودة في ICD-10-CM · ! تأكد من ICD-10-AM قبل الرفع إلى نفيس</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ٣ -->
+<section class="view" id="v-pt">
+  <h1>صفحة المريض</h1><div class="sub">تُفتح بالضغط على اسم المريض في أي مطالبة. تجمع كل مطالباته في المستشفى بكل حالاتها، والمبالغ، والمرفقات.</div>
+  <div class="card"><div class="pt-head"><div class="avatar">ت</div><div style="flex:1"><h1 style="margin:0">Test Patient Alpha</h1><span class="muted">ذكر · 58 سنة · MRN <span class="ltr">4455667</span></span></div><button class="btn lime">+ مطالبة جديدة لهذا المريض</button></div>
+    <div class="kv"><div><small>رقم الهوية</small><b class="ltr">1012345678</b></div><div><small>شركة التأمين</small><b>شركة التأمين (ب)</b></div><div><small>رقم العضوية</small><b class="ltr">MBR-88120456</b></div><div><small>الوثيقة</small><b class="ltr">POL-2026-7781</b> <span class="faint">سارية حتى 2027/03</span></div></div></div>
+  <div class="ledger"><div class="lc"><span>المطالب به</span><b>26,140</b></div><div class="lc"><span>الموافق عليه</span><b>7,690</b></div><div class="lc"><span>المدفوع</span><b>7,420</b></div><div class="lc"><span>مرفوض</span><b class="bad">18,450</b></div><div class="lc"><span>معلّق</span><b>0</b></div></div>
+  <div class="card"><h2>المطالبات <small>الأحدث أولاً</small></h2>
+    <div class="tl">
+      <div class="ev bad"><div class="clm"><div><b class="ltr">PR-2026-4471</b><small>3 نوفمبر 2026 · طوارئ وتنويم 3 أيام · I21.19</small></div><div class="hide">CV-1-5 الحالة ليست طارئة</div><b class="hide">18,450</b><span class="hide faint">اعتراض جاهز</span><span class="hide"></span><span class="pill p-bad"><i></i>مرفوضة</span></div></div>
+      <div class="ev req"><div class="clm"><div><b class="ltr">PR-2026-3120</b><small>20 أكتوبر 2026 · تنويم + أشعة مقطعية</small></div><div class="hide">موافق عليه 4,695 · مدفوع 4,425</div><b class="hide">4,695</b><span class="hide faint">طُلبت التسوية</span><span class="hide"></span><span class="pill p-req"><i></i>نقص 270 ريال</span></div></div>
+      <div class="ev ok"><div class="clm"><div><b class="ltr">PR-2026-2981</b><small>2 سبتمبر 2026 · استشارة + HbA1c</small></div><div class="hide">E11.9 · I10</div><b class="hide">2,995</b><span class="hide faint">مدفوع</span><span class="hide"></span><span class="pill p-ok"><i></i>✓ مدفوعة</span></div></div>
+    </div></div>
+  <div class="card"><h2>مرفقات المريض <small>من كل المطالبات</small></h2><span class="faint">er_report.pdf · discharge_codes.pdf · denial_notice.txt · lab_hba1c.pdf</span></div>
+</section>
+
+<!-- ٤ -->
+<section class="view" id="v-rj">
+  <h1><span class="ltr">PR-2026-4471</span> · مطالبة مرفوضة</h1><div class="sub">الصفحة تبدأ بما رُفض ولماذا، ثم يختار المختص طريقة الرد. لكل طريقة خطواتها.</div>
+  <div class="rj-grid">
+    <div>
+      <div class="card"><h2>تفاصيل الرفض</h2>
+        <div class="kv" style="grid-template-columns:repeat(3,1fr);margin-top:0"><div><small>المريض</small><b>Test Patient Alpha</b></div><div><small>شركة التأمين</small><b>شركة التأمين (ب)</b></div><div><small>تاريخ الرفض</small><b>10 نوفمبر 2026</b></div>
+          <div><small>المطالب به</small><b>18,450</b></div><div><small>المرفوض</small><b style="color:var(--red)">18,450</b></div><div><small>رمز الرفض</small><b class="ltr">CV-1-5</b></div></div>
+        <p style="margin:10px 0 0"><b>نص الشركة:</b> «الخدمة/الإجراء لا يفي بمعايير الاستعجال. الحالة ليست طارئة ولم تُطلب موافقة مسبقة للتنويم»</p></div>
+      <div class="card"><h2>بنود المطالبة <small>المرفوض مظلل</small></h2>
+        <table><tr><th>الخدمة</th><th>الرمز</th><th>المبلغ</th><th>القرار</th></tr>
+          <tr class="rej"><td>زيارة طوارئ</td><td class="ltr">ER-VISIT</td><td>450</td><td>مرفوض</td></tr>
+          <tr class="rej"><td>تنويم 3 أيام</td><td class="ltr">ADM-DAY</td><td>4,500</td><td>مرفوض</td></tr>
+          <tr class="rej"><td>قسطرة ودعامة</td><td class="ltr">38306-00</td><td>13,500</td><td>مرفوض</td></tr></table></div>
+      <div class="card"><h2>فحص الرفض <small>أحكام اللجان</small></h2><span class="pill p-ok"><i></i>لصالح المستشفى</span>
+        <p class="muted" style="margin:8px 0 0">«العبرة في تحقق الحالة الطارئة بتكييف حقيقة وصفها… وفق التقارير الطبية» · السابقة 169/س.ت<br>المطلوب: ✓ التقرير الطبي بوصف الحالة (er_report.pdf) · ! تعريف الحالة الطارئة في الوثيقة</p></div>
+    </div>
+    <div>
+      <div class="card"><h2>كيف تريد الرد؟</h2>
+        <div class="opts" id="opts">
+          <div class="opt on"><div class="n">١</div><div><b>اعتراض بخطاب <span class="rec">مقترح</span></b><small>الملف الطبي يثبت الطوارئ (الضغط 85/50، النبض 128، STEMI). خطاب بالوقائع والأحكام، جاهز للمراجعة والاعتماد.</small></div></div>
+          <div class="opt"><div class="n">٢</div><div><b>تصحيح وإعادة إرسال</b><small>إن كان الرفض بسبب خطأ في البيانات (رمز، أو حقل ناقص، أو موافقة مسبقة موجودة ولم تُذكر): يفتح النموذج للتصحيح ويُرسل مطالبة مصححة عبر الوسيط.</small></div></div>
+          <div class="opt"><div class="n">٣</div><div><b>قبول الرفض وإغلاق المطالبة</b><small>يُسجَّل السبب (مثلاً: لا يُغطى فعلاً) ويُحتسب في تقرير أسباب الرفض.</small></div></div>
+        </div>
+        <div class="actbar"><button class="btn lime">ابدأ الاعتراض ←</button></div></div>
+      <div class="card"><h2>بعد الإرسال</h2><span class="faint">بانتظار رد الشركة ← قبلت: سجّل المصروف (ويدخل التسديد) · رفضت مجدداً: صعّد إلى لجان الفصل بملف جاهز</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ٥ -->
+<section class="view" id="v-st">
+  <h1>طلب التسوية: من اكتشاف الفرق إلى استرداده</h1><div class="sub"><span class="ltr">PR-2026-3120</span> · الموافق عليه 4,695 · المدفوع 4,425 · الفرق <b style="color:var(--red)">270 ريال</b>. خمس خطوات، كل خطوة تحفظ تاريخها.</div>
+  <div class="steps" id="steps">
+    <button data-s="1" class="done"><b>١ الفرق</b><small>اكتُشف تلقائياً</small></button>
+    <button data-s="2" class="on"><b>٢ المراجعة</b><small>ما الذي نطالب به؟</small></button>
+    <button data-s="3"><b>٣ الطلب</b><small>الخطاب والمرفقات</small></button>
+    <button data-s="4"><b>٤ رد الشركة</b><small>قبول أو رفض</small></button>
+    <button data-s="5"><b>٥ الإقفال</b><small>الاسترداد أو التصعيد</small></button>
+  </div>
+  <div class="st" id="s1"><div class="card"><h2>الفرق المكتشف</h2>دُفع 4,425 من 4,695 موافق عليها. إشعار التسوية يذكر خصماً واحداً: «خفض سعر يوم السرير من 1,400 إلى 1,300» بقيمة 270 ريال، والعقد ينص على 1,400.</div></div>
+  <div class="st on" id="s2"><div class="card"><h2>راجع الخصومات واختر ما تطالب به</h2>
+    <div class="chk"><input type="checkbox" checked><div><b>خفض سعر يوم السرير: 270 ريال</b> <span class="pill p-bad" style="min-width:0">غير موثق</span><br><span class="faint">العقد (البند: أسعار التنويم) 1,400 ريال لليوم · الشركة احتسبت 1,300</span></div></div>
+    <div class="chk"><input type="checkbox" disabled><div><b>حصة المريض: 75 ريال</b> <span class="pill p-ok" style="min-width:0">موثق</span><br><span class="faint">10% بحد 75 ريال حسب الوثيقة: خصم صحيح، لا يُطالب به</span></div></div>
+    <p><b>المطالب به: 270 ريال</b> · رسوم سَنَد عند الاسترداد 10%: 27 ريال</p>
+    <div class="actbar"><button class="btn lime" data-go="3">التالي: جهّز الطلب ←</button></div></div></div>
+  <div class="st" id="s3"><div class="card"><h2>الطلب الجاهز</h2>
+    <div class="letter">السادة/ شركة التأمين (ب) المحترمين
+الموضوع: طلب تسوية فرق تسديد للمطالبة PR-2026-3120
+وافقتم على المطالبة بمبلغ 4,695 ريال، وصُرف لها 4,425 ريال بتاريخ 20/11/2026. الفرق 270 ريال ناتج عن خفض سعر يوم السرير إلى 1,300 ريال، والعقد المبرم بيننا ينص على 1,400 ريال.
+الطلب: صرف الفرق وقدره 270 ريال، أو بيان السند التعاقدي للخصم.</div>
+    <p class="faint">المرفقات: إشعار التسوية · صفحة الأسعار من العقد · رد الموافقة على المطالبة</p>
+    <div class="actbar"><button class="btn">طباعة / PDF</button><button class="btn">نسخ للبريد</button><button class="btn lime" data-go="4">✓ أُرسل الطلب اليوم ←</button></div>
+    <p class="faint">يُسجَّل تاريخ الإرسال، وتظهر المطالبة في التسديد «بانتظار رد الشركة» مع عدّاد أيام، وتنبيه إذا تجاوزت المهلة المتفق عليها في العقد.</p></div></div>
+  <div class="st" id="s4"><div class="card"><h2>بماذا ردت الشركة؟</h2>
+    <div class="resp"><button class="btn">✓ قبلت كاملاً</button><button class="btn">قبلت جزءاً</button><button class="btn">رفضت</button></div>
+    <p class="faint">قبول كامل أو جزئي: يُدخل المبلغ المسترد وتاريخه. رفض: يُرفق ردها ويُعرض خيار التصعيد.</p></div></div>
+  <div class="st" id="s5"><div class="card"><h2>الإقفال</h2>
+    <div class="kv" style="grid-template-columns:repeat(3,1fr);margin-top:0"><div><small>المسترد</small><b>270</b></div><div><small>رسوم سَنَد 10%</small><b>27</b></div><div><small>صافي المستشفى</small><b>243</b></div></div>
+    <p class="faint">أو، إن رفضت الشركة: «صعّد» يجهّز شكوى لهيئة التأمين ثم ملف لجان الفصل بنفس الوقائع.</p>
+    <span class="pill p-rec"><i></i>✓ استُرد الفرق</span></div></div>
+</section>
+
+<!-- ٦ -->
+<section class="view" id="v-ocr">
+  <h1>لماذا لم تُستخرج النصوص من مرفقاتك؟</h1>
+  <div class="sub">الاستخراج يعمل اليوم على الملفات التي فيها نص حقيقي: PDF مولَّد من نظام المستشفى، وملفات Word، والنص. أما المسح الضوئي وصور الجوال فهي صورة بلا نص، فتُعلَّم «صورة ممسوحة: لم نقرأ نصها». وأغلب مرفقات المستشفيات من هذا النوع.</div>
+  <div class="ocr">
+    <div class="card"><h2>الحل المقترح: قراءة الصور داخل المتصفح مجاناً</h2>
+      <p>إضافة <b>Tesseract.js</b>، وهو قارئ مفتوح المصدر (OCR) يعمل في المتصفح نفسه: بلا خادم، وبلا مفتاح، وبلا تكلفة، والملف لا يغادر الجهاز.</p>
+      <ul><li>يقرأ الإنجليزية جيداً، والعربية المطبوعة بدقة متوسطة. خط اليد ضعيف.</li>
+        <li>بطيء نسبياً: نحو 3–8 ثوانٍ للصفحة.</li>
+        <li>نماذج اللغتين نحو 15 ميغابايت: تُحمَّل من الإنترنت أول مرة، أو تُضمَّن في الملف فيكبر إلى نحو 20 ميغابايت.</li></ul>
+      <p class="faint">ما يُقرأ بهذه الطريقة يمر بنفس القواعد: كل حقل بمصدره، وما لا يُقرأ يبقى «ناقص».</p></div>
+    <div class="card"><h2>قبل أن أبدأ: أحتاج منك</h2>
+      <p>ملفاً من مرفقاتك لم يُستخرج نصه (بعد إزالة بيانات المريض)، أو وصفه: هل هو PDF ممسوح؟ صورة جوال؟ عربي أم إنجليزي؟</p>
+      <p>وأي متصفح تستخدم. قد يكون السبب غير المسح، مثل ملف PDF محمي أو بخط غير مضمّن، وهذا يُحل بطريقة أخرى.</p></div>
+  </div>
+</section>
+</main>
+<script>
+document.getElementById("tabs").onclick = (e) => { const v = e.target.closest("[data-v]"); if (!v) return;
+  document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b === v)); document.querySelectorAll(".view").forEach((s) => s.classList.toggle("on", s.id === "v-" + v.dataset.v)); scrollTo(0, 0); };
+const step = (n) => { document.querySelectorAll("#steps button").forEach((b) => { const k = +b.dataset.s; b.className = k < n ? "done" : k === n ? "on" : ""; }); document.querySelectorAll(".st").forEach((s) => s.classList.toggle("on", s.id === "s" + n)); };
+document.getElementById("steps").onclick = (e) => { const b = e.target.closest("[data-s]"); if (b) step(+b.dataset.s); };
+document.querySelectorAll("[data-go]").forEach((b) => (b.onclick = () => step(+b.dataset.go)));
+document.querySelectorAll(".resp button").forEach((b) => (b.onclick = () => step(5)));
+document.getElementById("opts").onclick = (e) => { const o = e.target.closest(".opt"); if (!o) return; document.querySelectorAll(".opt").forEach((x) => x.classList.toggle("on", x === o)); };
+document.querySelectorAll(".add").forEach((b) => (b.onclick = () => { b.classList.toggle("on"); b.textContent = b.classList.contains("on") ? "✓" : "+"; }));
+</script>
+</body>
+</html>
