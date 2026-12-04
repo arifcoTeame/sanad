@@ -41,6 +41,7 @@
     claimAmt: ["claimed amount", "claim amount", "total amount", "المبلغ المطالب به", "المبلغ"],
     reason: ["سبب الرفض", "denial reason", "rejection reason", "remarks", "reason"],
   };
+  for (const k in L) L[k] = L[k].map(an); // التسميات بنفس تطبيع النص (الرئيسية ← الرييسيه)
   const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s*");
   const ALL = Object.values(L).flat().sort((a, b) => b.length - a.length).map(esc).join("|");
   const NEXT = `(?=\\s+(?:${ALL})\\s*(?:no\\.?|#)?\\s*[:：#]|\\s{3,}|\\s*\\|\\s*|$)`;

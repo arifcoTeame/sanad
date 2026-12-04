@@ -36,6 +36,7 @@ const html = r("src/app.html")
   .replace("/*__INTAKEUI__*/", () => r("src/intake-ui.js").replace(/<\/script/gi, "<\\/script").replace("/*__SAMPLES__*/null", () => JSON.stringify(samples)))
   .replace("/*__PDFJSWORKER__*/", () => noClose(r("vendor/pdfjs/pdf.worker.min.js")))
   .replace("/*__PDFJSLIB__*/", () => noClose(r("vendor/pdfjs/pdf.min.js")))
+  .replace("/*__TESSLIB__*/", () => noClose(r("vendor/tesseract/tesseract.min.js")))
   .replace("/*__KB__*/null", () => JSON.stringify(kb).replace(/<\//g, "<\\/"))
   .replace("/*__EVAL__*/null", () => JSON.stringify(ev))
   .replace("/*__DEMO__*/null", () => r("data/demo.json").replace(/<\//g, "<\\/"));

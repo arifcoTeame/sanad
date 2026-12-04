@@ -72,6 +72,44 @@ async function docxText(buf) {
 }
 const isDocx = (f) => /\.docx$/i.test(f.name);
 const isImg = (f) => /^image\//.test(ftype(f));
+// ---------- قراءة الصور والصفحات الممسوحة (OCR) في المتصفح: Tesseract.js، مجاني وبلا خادم ----------
+// المكتبة مضمّنة في الملف (63KB). محرك القراءة ونماذج العربية والإنجليزية (نحو 9MB) تُحمَّل من jsdelivr أول مرة فقط،
+// ويحفظها المتصفح. الملف نفسه لا يغادر الجهاز.
+const TESS = { worker: "https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/worker.min.js", core: "https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0" };
+let tessReady = null;
+function ensureTess() {
+  if (tessReady) return tessReady;
+  tessReady = (async () => {
+    if (!window.Tesseract) { const t = document.getElementById("tessLibSrc"); if (!t || !t.textContent.trim()) throw new Error("قارئ الصور غير مضمّن في هذه النسخة.");
+      const s = document.createElement("script"); s.textContent = t.textContent; document.head.appendChild(s); }
+    if (!window.Tesseract) throw new Error("تعذّر تشغيل قارئ الصور.");
+    await fetch(TESS.worker, { method: "HEAD" }).then((r) => { if (!r.ok) throw new Error("load"); }, () => { throw new Error("network"); }); // بلا إنترنت: نتوقف هنا برسالة واضحة
+    return window.Tesseract.createWorker(["ara", "eng"], 1, { workerPath: TESS.worker, corePath: TESS.core, logger: (m) => ocrStatus(null, m), errorHandler: () => {} });
+  })();
+  tessReady.catch(() => { tessReady = null; });
+  return tessReady;
+}
+let ocrFile = "";
+function ocrStatus(file, m) {
+  if (file != null) ocrFile = file;
+  let el = document.getElementById("ocrBar");
+  if (file === "") { if (el) el.remove(); return; }
+  if (!el) { el = document.createElement("div"); el.id = "ocrBar"; el.className = "ocr-bar"; document.body.appendChild(el); }
+  const st = m && m.status ? m.status : "";
+  const what = /load|init|download/i.test(st) ? "نحمّل نماذج القراءة (أول مرة فقط، نحو 9MB)…" : "نقرأ النص من الصورة…";
+  el.innerHTML = `<b>قراءة الصور (OCR)</b> ${esc(ocrFile)}<br><small>${what}${m && m.progress != null && !/load|init|download/i.test(st) ? " " + Math.round(m.progress * 100) + "%" : ""}</small>`;
+}
+async function ocrPages(f, buf) {
+  const W = await ensureTess(); const out = [];
+  if (isImg(f)) { const r = await W.recognize(f); out.push(r.data.text || ""); return out; }
+  const lib = await ensurePdf(); const doc = await lib.getDocument({ data: buf, isEvalSupported: false, disableFontFace: true }).promise;
+  for (let n = 1; n <= Math.min(doc.numPages, 12); n++) {
+    const pg = await doc.getPage(n); const vp = pg.getViewport({ scale: 2 }); const cv = document.createElement("canvas"); cv.width = vp.width; cv.height = vp.height;
+    await pg.render({ canvasContext: cv.getContext("2d"), viewport: vp }).promise; ocrStatus(`${f.name} · ص${n} من ${doc.numPages}`);
+    const r = await W.recognize(cv); out.push(r.data.text || "");
+  }
+  return out;
+}
 // ملف ← {file, size, pages[], scanned, via}
 async function readLocal(f) {
   const base = { file: f.name, size: f.size, pages: [""], scanned: false, via: "local" };
@@ -93,6 +131,12 @@ async function readAll(files, onEach) {
   for (const f of files) {
     let d; try { d = await readLocal(f); } catch (e) { d = { file: f.name, size: f.size, pages: [""], scanned: true, err: e.message }; }
     if (d.scanned && SRV.mode === "claude") { try { d = { ...d, pages: await transcribe(f), scanned: false, via: "claude" }; } catch (e) { d.err = e.message; } }
+    else if (d.scanned && (isImg(f) || /pdf$/.test(ftype(f)))) { // بلا خادم: نقرأ الصورة في المتصفح
+      try { ocrStatus(f.name); const pages = await ocrPages(f, isImg(f) ? null : new Uint8Array(await f.arrayBuffer()));
+        const ok = pages.join("").replace(/\s/g, "").length >= 25; d = { ...d, pages: ok ? pages : d.pages, scanned: !ok, via: ok ? "ocr" : d.via, err: ok ? "" : "قرأنا الصورة ولم نجد فيها نصاً واضحاً" };
+      } catch (e) { const msg = String((e && e.message) || e || ""); tessReady = null;
+        d.err = "تعذّرت قراءة الصورة: " + (/fetch|network|load|import/i.test(msg) ? "تحتاج إنترنت أول مرة لتحميل نماذج القراءة" : msg); }
+      finally { ocrStatus(""); } }
     docs.push(d); if (onEach) onEach(d);
   }
   return docs;
@@ -115,8 +159,8 @@ function intakeModal(prefer) {
   const kindName = (d) => (d.kind === "denial" ? "إشعار رفض" : d.kind ? PS.DOCS[d.kind] : "");
   const fileRow = (f) => { const d = docs.find((x) => x.file === f.name); const rd = R && R.docs.find((x) => x.file === f.name);
     const st = !d ? (mode === "reading" ? '<small class="hx-m">نقرأ…</small>' : "")
-      : d.scanned ? `<small class="ik-w">⚠ ${d.err ? esc(d.err) : "صورة أو صفحة ممسوحة: لم نقرأ نصها هنا"}. ${SRV.mode === "claude" ? "" : "القراءة الآلية بـ Claude تعمل مع الخادم. "}ما فيها يُعبّأ يدوياً.</small>`
-      : `<small class="ok">✓ ${d.pages.length} ${d.pages.length === 1 ? "صفحة" : "صفحات"}${d.via === "claude" ? " · نسخها Claude" : ""}${rd && rd.kind ? " · " + esc(kindName(rd)) : ""}</small>`;
+      : d.scanned ? `<small class="ik-w">⚠ ${d.err ? esc(d.err) : "صورة أو صفحة ممسوحة: لم نقرأ نصها هنا"}. ما فيها يُعبّأ يدوياً.</small>`
+      : `<small class="ok">✓ ${d.pages.length} ${d.pages.length === 1 ? "صفحة" : "صفحات"}${d.via === "claude" ? " · نسخها Claude" : d.via === "ocr" ? " · قُرئت من الصورة (OCR): راجع القيم" : ""}${rd && rd.kind ? " · " + esc(kindName(rd)) : ""}</small>`;
     return `<div class="hx-file"><div class="hx-ic">${esc((f.name.split(".").pop() || "").toUpperCase().slice(0, 4))}</div><div style="flex:1"><b>${esc(f.name)}</b> ${st}</div></div>`; };
   const valAr = (p, v) => (p === "type" || p === "subType" || p === "preexisting" || p === "beneficiary.gender" ? VAL_AR[v] || v : v);
   const filled = () => {

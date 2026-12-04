@@ -97,3 +97,12 @@ test("المطالبة المعبّأة تمر بالفحوص الخمسة دو�
   assert.equal(a.checks.length, 5);
   assert.ok(a.fails > 0); // النواقص (مثل رقم العضوية وسعر الإجراء) تظهر كموانع
 });
+
+test("نص صورة مقروءة (OCR) بتسميات عربية فيها همزة على نبرة: الشكوى والمدة والهوية", () => {
+  const T = "اسم المريض: محمد العتيبي\nرقم الهوية: 1098765432\nالشكوى الرئيسية: الم في البطن مع قيء متكرر منذ يومين\nالتشخيص: التهاب الزائدة الدودية الحاد";
+  const R = IN.extract([{ file: "scan.png", pages: [T] }], { insurers: INS });
+  assert.equal(R.fields["supporting.chiefComplaint"].v, "الم في البطن مع قيء متكرر منذ يومين");
+  assert.equal(R.fields["supporting.onset"].v, "منذ يومين");
+  assert.equal(R.fields["beneficiary.patientId"].v, "1098765432");
+  assert.equal(R.diagnoses[0].desc, "التهاب الزائدة الدودية الحاد");
+});
