@@ -588,6 +588,20 @@ img,svg,video,canvas,table{max-width:100%}
   .hx-foot small a,#impDemo{display:inline-block;padding:6px 2px}
   .hx-pay input{flex:1;min-width:0}
 }
+
+/* أداة المرفقات أولاً */
+.ik .hx-file small.ik-w{color:#8A5A00;display:block}.ik-demo{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.ik-demo .hx-b{font-size:12.5px}
+.ik-route{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.ik-route button{border:2px solid #DADAD3;background:#fff;border-radius:12px;padding:10px;font:inherit;font-weight:800;cursor:pointer;text-align:right}
+.ik-route button small{display:block;font-weight:400;color:var(--muted)}.ik-route button.on{border-color:#151515;background:#F3FBD0}
+.ik-sum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 8px}.ik-sum>div{background:#F3FBD0;border-radius:12px;padding:10px 12px}.ik-sum>div.w{background:#FFF3D6}
+.ik-sum b{font-size:24px;font-weight:800;display:block;line-height:1.1}.ik-sum span{font-size:12.5px;color:var(--muted)}
+.ik-got summary{cursor:pointer;font-weight:700;font-size:13.5px;margin:6px 0}.ik-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;max-height:280px;overflow:auto}
+.ik-grid>div{border:1px solid #E6E6E0;border-radius:10px;padding:6px 8px;min-width:0}.ik-grid small{display:block;color:var(--faint);font-size:11.5px}.ik-grid b{display:block;font-size:13px;overflow-wrap:anywhere}
+.pf-sec small .pf-src{display:block}.ik-grid em,.ik-src,.pf-src{font-style:normal;font-size:11px;color:#3F6F00;font-weight:400;direction:ltr;unicode-bidi:isolate}.ik-src.w{color:#8A5A00}
+.ik-miss{margin:8px 0;font-size:13px}.ik-miss small{display:block;color:var(--muted);margin-bottom:4px}.ik-miss span,.pf-miss span{display:inline-block;background:#FFF3D6;border-radius:8px;padding:2px 8px;margin:2px;font-size:12.5px}
+.pf-sec label.need input,.pf-sec label.need select{background:#FFF6DD;border-color:#E9B949}.pf-sec label.af input,.pf-sec label.af select,.pf-sec label.af textarea{border-color:#B9DA6B}
+.pf-row.af input:first-child{border-color:#B9DA6B}.pf-row.need input{background:#FFF6DD;border-color:#E9B949}.pf-desc{grid-column:1/-1;font-size:12px;color:var(--muted);margin:-2px 0 4px}
+.pf-banner{background:#F3FBD0;border-radius:14px;padding:10px 14px;margin-bottom:10px;font-size:13.5px}.pf-miss{margin-top:6px}
 </style>
 </head>
 <body>
@@ -874,6 +888,9 @@ img,svg,video,canvas,table{max-width:100%}
 <script>/*__ENGINE__*/</script>
 <script>/*__PIPELINE__*/</script>
 <script>/*__PRESUBMIT__*/</script>
+<script>/*__INTAKE__*/</script>
+<script type="text/plain" id="pdfjsWorkerSrc">/*__PDFJSWORKER__*/</script>
+<script type="text/plain" id="pdfjsLibSrc">/*__PDFJSLIB__*/</script>
 <script>
 const KB = /*__KB__*/null;
 const EVAL = /*__EVAL__*/null;
@@ -1417,7 +1434,7 @@ function bindCommon(id, c, r, re, o) {
 // --------------------------------------------------------------
 // واجهة المستشفى: المختص يضيف المرفقات، سَنَد يجهّز الرد، المختص يعتمد بضغطة.
 // الحالات: جديد ← جاهز للمراجعة ← أُرسل ← صُرف. وإن رفضت الشركة مجدداً: مُصعَّد للجان.
-// القراءة: خادم سَنَد (Claude) إن توفر، وإلا قراءة تجريبية محلية دون اتصال.
+// القراءة: خادم سَنَد (Claude) إن توفر، وإلا قراءة نص المرفقات في المتصفح دون اتصال (intake-ui.js).
 // --------------------------------------------------------------
 const PL = window.SanadPipeline;
 const HS = { new: ["جديد", "new"], run: ["سَنَد يجهّز الرد…", "run"], ready: ["جاهز للمراجعة", "ready"], doc: ["بانتظار اعتماد الطبيب", "ready"], sent: ["أُرسل", "sent"], esc: ["مُصعَّد للجان", "esc"], paid: ["صُرف", "paid"] };
@@ -1446,30 +1463,31 @@ function srvCheck() {
   })();
   return SRV.checked;
 }
-const modeLabel = () => (SRV.mode === "claude" ? "القراءة الآلية: Claude" : "قراءة تجريبية: بيانات افتراضية");
-const ftype = (f) => f.type || (/\.pdf$/i.test(f.name) ? "application/pdf" : /\.txt$/i.test(f.name) ? "text/plain" : /\.jpe?g$/i.test(f.name) ? "image/jpeg" : /\.png$/i.test(f.name) ? "image/png" : "");
-const OK_TYPES = ["application/pdf", "image/png", "image/jpeg", "image/webp", "image/gif", "text/plain"];
-const ACCEPT = ".pdf,.png,.jpg,.jpeg,.webp,.gif,.txt";
+const modeLabel = () => (SRV.mode === "claude" ? "القراءة الآلية: Claude" : "القراءة في المتصفح: PDF وWord ونص");
+const DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+const ftype = (f) => f.type || (/\.docx$/i.test(f.name) ? DOCX : /\.pdf$/i.test(f.name) ? "application/pdf" : /\.txt$/i.test(f.name) ? "text/plain" : /\.jpe?g$/i.test(f.name) ? "image/jpeg" : /\.png$/i.test(f.name) ? "image/png" : "");
+const OK_TYPES = ["application/pdf", "image/png", "image/jpeg", "image/webp", "image/gif", "text/plain", DOCX];
+const ACCEPT = ".pdf,.png,.jpg,.jpeg,.webp,.gif,.txt,.docx";
 const b64 = (f) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1] || ""); r.onerror = () => rej(new Error("تعذّرت قراءة الملف " + f.name)); r.readAsDataURL(f); });
 function pickFiles(cb, multiple = true) { const i = document.createElement("input"); i.type = "file"; i.accept = ACCEPT; i.multiple = multiple; i.hidden = true; document.body.appendChild(i); i.onchange = () => { const fs = [...i.files]; i.remove(); cb(fs); }; i.click(); }
 function goodFiles(files) {
   const bad = files.filter((f) => !OK_TYPES.includes(ftype(f)));
-  if (bad.length) toast("تُجوهل ملف غير مدعوم: " + bad.map((f) => f.name).join("، ") + ". المدعوم: PDF وصور ونص.");
+  if (bad.length) toast("تُجوهل ملف غير مدعوم: " + bad.map((f) => f.name).join("، ") + ". المدعوم: PDF وWord وصور ونص.");
   return files.filter((f) => OK_TYPES.includes(ftype(f))).slice(0, SRV.maxFiles || 10);
 }
 // يقرأ المرفقات ويعيد نتيجة استخراج منظمة (لا يُحفظ أي ملف: تبقى البيانات المستخرجة فقط)
 async function readFiles(files, claim) {
   await srvCheck();
-  if (SRV.mode === "claude" || SRV.mode === "demo") {
-    const payload = { files: await Promise.all(files.map(async (f) => ({ name: f.name, type: ftype(f), data: await b64(f) }))), claim, org: ME.org, signer: signerLine() };
+  if (SRV.mode === "claude") {
+    // ملفات Word تُحوَّل نصاً في المتصفح قبل الإرسال
+    const payload = { files: await Promise.all(files.map(async (f) => (isDocx(f) ? { name: f.name, type: "text/plain", data: btoa(unescape(encodeURIComponent(await docxText(new Uint8Array(await f.arrayBuffer()))))) } : { name: f.name, type: ftype(f), data: await b64(f) }))), claim, org: ME.org, signer: signerLine() };
     const tok = hset().token;
     const r = await fetch("api/process", { method: "POST", headers: { "Content-Type": "application/json", ...(tok ? { "x-sanad-token": tok } : {}) }, body: JSON.stringify(payload) });
     const j = await r.json().catch(() => ({}));
     if (r.ok || j.error === "no_reason") return PL.normalizeExtraction(j.extraction);
     throw new Error(j.message || "تعذّرت القراءة الآلية. أعد المحاولة.");
   }
-  await new Promise((r) => setTimeout(r, 900 + 350 * files.length));
-  return PL.normalizeExtraction(PL.demoExtract(files.map((f) => ({ name: f.name })), { engine, claim }));
+  return localExtraction(files); // دون Claude: قراءة نص المرفقات فعلاً في المتصفح (لا بيانات افتراضية)
 }
 function mergeEx(a, b) {
   if (!a) return b; const names = new Set(b.documents.map((d) => d.file));
@@ -1531,7 +1549,7 @@ function renderHosDash() {
   $("#casesList").innerHTML = `<div class="fade hx">
     <div class="hx-top"><div style="flex:1"><h1>المطالبات المرفوضة</h1><div class="hx-sub">كل مطالبة لها زر واحد: الخطوة التالية. <span id="hxMode" class="hx-pill p-new">${modeLabel()}</span></div></div>
       <label class="btn ghost hx-imp">⇪ استيراد دفعة<input type="file" id="impFile" accept=".json,.csv,application/json,text/csv" hidden></label>
-      <button class="btn hx-new" id="hxNew">+ رفض جديد</button></div>
+      <button class="btn hx-new" id="hxNew">+ مطالبة جديدة</button></div>
     ${imported().some((c) => DEMO.nphiesBatch.cases.some((d) => d.claimNo === c.claimNo)) ? "" : '<p class="disc" style="margin:-4px 0 10px">للتجربة: <a href="#" id="impDemo">استورد دفعة رفض تجريبية</a></p>'}
     ${ledgerHtml(hosLedger(all.map((x) => x.c)))}
     <div class="hx-filters">${F.map(([k, t, n]) => `<button data-f="${k}" class="${hosF === k ? "on" : ""}">${t} <b>${n || 0}</b></button>`).join("")}</div>
@@ -1548,74 +1566,11 @@ function renderHosDash() {
     const f = ev.target.closest("[data-f]"); if (f) { hosF = f.dataset.f; renderHosDash(); return; }
     const o = ev.target.closest("[data-open]"); if (o) { openHosCase(o.dataset.open); return; }
   };
-  $("#hxNew").onclick = newClaimModal;
+  $("#hxNew").onclick = () => intakeModal("denial");
   if ($("#impDemo")) $("#impDemo").onclick = (ev) => { ev.preventDefault(); importCases(DEMO.nphiesBatch.cases, "دفعة تجريبية"); };
   $("#impFile").onchange = async (ev) => { const f = ev.target.files && ev.target.files[0]; if (!f) return; try { importCases(parseImport(await f.text(), f.name), f.name); } catch (e) { toast("تعذّرت قراءة الملف: " + e.message); } };
 }
 
-// ---------- مطالبة جديدة: إشعار الرفض والمرفقات معاً، وسَنَد يعبّي البيانات ----------
-function newClaimModal() {
-  const m = document.createElement("div"); m.className = "hx-modal"; document.body.appendChild(m);
-  const reasons = KB.reasons.filter((r) => r.track === "health");
-  const insurers = [...new Set(allCases().filter((c) => c.owner === "hospital").map((c) => policyOf(c).insurer))];
-  let files = [], ex = null, mode = "drop", err = "";
-  const close = () => m.remove();
-  const fileRows = () => files.map((f) => { const d = ex && ex.documents.find((x) => x.file === f.name);
-    return `<div class="hx-file"><div class="hx-ic">${esc((f.name.split(".").pop() || "").toUpperCase().slice(0, 4))}</div><div style="flex:1"><b>${esc(f.name)}</b> ${d ? `<small class="ok">✓ ${d.kind === "denial" ? "تعرّفنا عليه: إشعار رفض" : PL.KINDS[d.kind]}</small>` : mode === "reading" ? '<small class="hx-m">نقرأ…</small>' : ""}</div></div>`; }).join("");
-  const draw = () => {
-    const den = ex && ex.denial; const manual = mode === "manual" || (mode === "confirm" && !den);
-    const auto = den && den.reasonText ? engine.classify(den.reasonText, "health")[0] : null;
-    m.innerHTML = `<div class="hx-dlg card" role="dialog" aria-label="رفض جديد"><button class="hx-x" aria-label="إغلاق">✕</button>
-      <h1>رفض جديد</h1><div class="hx-sub">ضع إشعار الرفض والمرفقات الطبية معاً. سَنَد يعبّي البيانات بنفسه.</div>
-      <div class="hx-drop" id="nDrop" tabindex="0"><b>⇩ اسحب الملفات هنا</b> أو <u>اختر من جهازك</u><br><small>إشعار الرفض + التقارير والتحاليل · PDF أو صور</small></div>
-      ${fileRows()}
-      ${mode === "reading" ? '<div class="hx-bar big"><i></i></div><p class="hx-m" style="text-align:center">نقرأ إشعار الرفض ونستخرج البيانات الطبية…</p>' : ""}
-      ${err ? `<div class="banner bad">${esc(err)}</div>` : ""}
-      ${mode === "confirm" || mode === "manual" ? `<h2 class="hx-h2">${manual ? (files.length && !den ? "لم نجد إشعار رفض في المرفقات. اختر البيانات:" : "بيانات المطالبة") : 'قرأنا من إشعار الرفض <small>· تأكد فقط، والتعديل بضغطة</small>'}</h2>
-        <div class="hx-fields">
-          <label><small>رقم المطالبة</small><input id="nNo" class="ltr" value="${esc(den ? den.claimNo : "")}" placeholder="PR-2026-…"></label>
-          <label><small>شركة التأمين</small><select id="nIns">${[...new Set([den && den.insurer, ...insurers].filter(Boolean))].map((x) => `<option>${esc(x)}</option>`).join("")}<option value="__o">أخرى…</option></select></label>
-          <label><small>المبلغ المرفوض (ريال)</small><input id="nAmt" inputmode="numeric" value="${den && den.amount ? den.amount : ""}"></label>
-          <label><small>سبب الرفض</small><select id="nRsn">${den && den.reasonText ? `<option value="">كما ورد: ${esc(qt(den.reasonText, 8))}</option>` : ""}${reasons.map((r) => `<option value="${r.code}">${esc(r.name)}</option>`).join("")}</select></label>
-        </div>${auto ? `<p class="hx-m">صنّفه سَنَد: <b>${esc(auto.name)}</b></p>` : ""}` : ""}
-      <div class="hx-foot">${mode === "drop" ? '<small class="hx-m" style="flex:1">ما عندك إشعار الرفض؟ <a href="#" id="nManual">أدخل البيانات يدوياً</a> (قوائم اختيار + الرقم والمبلغ فقط)</small>' : '<span style="flex:1"></span>'}
-        ${mode === "confirm" || mode === "manual" ? `<button class="btn hx-b lime big" id="nGo">${ex ? "ابدأ التجهيز ←" : "أضف المطالبة ←"}</button>` : ""}</div>
-      <p class="disc">مرحلة تجريبية: استخدم مرفقات تجريبية أو مجهولة الهوية فقط. لا يحتفظ سَنَد بالملفات، بل بالبيانات المستخرجة منها.</p></div>`;
-    m.querySelector(".hx-x").onclick = close;
-    const drop = m.querySelector("#nDrop");
-    const take = async (fs) => {
-      fs = goodFiles(fs); if (!fs.length || mode === "reading") return;
-      files = files.concat(fs.filter((f) => !files.some((g) => g.name === f.name))); mode = "reading"; err = ""; draw();
-      try { const got = await readFiles(fs, {}); ex = mergeEx(ex, got); mode = "confirm"; }
-      catch (e) { err = e.message; mode = ex ? "confirm" : "drop"; }
-      draw();
-    };
-    drop.onclick = () => pickFiles(take);
-    drop.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pickFiles(take); } };
-    drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("on"); };
-    drop.ondragleave = () => drop.classList.remove("on");
-    drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove("on"); take([...e.dataTransfer.files]); };
-    const man = m.querySelector("#nManual"); if (man) man.onclick = (e) => { e.preventDefault(); mode = "manual"; draw(); };
-    const ins = m.querySelector("#nIns"); if (ins) ins.onchange = () => { if (ins.value === "__o") { const v = prompt("اسم شركة التأمين"); if (v && v.trim()) { const o = document.createElement("option"); o.textContent = v.trim(); ins.insertBefore(o, ins.firstChild); ins.value = v.trim(); } else ins.selectedIndex = 0; } };
-    const go = m.querySelector("#nGo"); if (go) go.onclick = () => {
-      const no = m.querySelector("#nNo").value.trim(), amount = Math.round(Number(String(m.querySelector("#nAmt").value).replace(/[^\d.]/g, ""))) || 0;
-      if (!no) return m.querySelector("#nNo").focus(); if (!amount) return m.querySelector("#nAmt").focus();
-      if (allCases().some((c) => c.claimNo === no)) { err = "هذه المطالبة موجودة في القائمة."; return draw(); }
-      const code = m.querySelector("#nRsn").value; const rr = code && reasons.find((r) => r.code === code);
-      const reason = rr ? (rr.insurer_wording || rr.name) : (den && den.reasonText) || "";
-      const id = "N-" + Date.now().toString(36).toUpperCase();
-      const st = stGet(); st.__imp = (st.__imp || []).concat([{ id, owner: "hospital", track: "health", claimNo: no, reason, reasonCode: code || undefined, amount, claimed: amount,
-        patient: "مريض", mrn: "", opened: today(), status: "", facts: reason, denial: { code: rr ? rr.code : "—", text: rr ? rr.name : qt(reason, 9) }, lines: [], recordFacts: [],
-        policy: { type: "وثيقة تأمين صحي للمريض", insurer: m.querySelector("#nIns").value, no: "—", period: "—", limit: "—", notes: [] } }]);
-      stSet(st);
-      const hasMed = ex && ex.documents.length;
-      if (hasMed) savePrep(id, ex, 0);
-      close(); if (hasMed) { openHosCase(id); toast("الرد جاهز للمراجعة."); } else { renderHosDash(); toast("أُضيفت المطالبة. أضف المرفقات ليجهّز سَنَد الرد."); }
-    };
-  };
-  m.onclick = (e) => { if (e.target === m) close(); };
-  draw();
-}
 function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 4200); }
 // استيراد ملف رفض: JSON (مصفوفة مطالبات) أو CSV بالأعمدة: claimNo,patient,insurer,amount,denialCode,denialText,reason,facts
 function parseImport(text, name) {
@@ -1661,7 +1616,7 @@ function openHosCase(id) {
   const run = RUNNING.get(id); const letter = letterOf(c);
   const docs = (pr && pr.documents) || [];
   const attCard = `<div class="card"><h2>المرفقات</h2>
-      ${c.sentAt || c.resubmitted ? "" : `<div class="hx-drop" id="cDrop" tabindex="0"><b>⇩ اسحب الملفات هنا</b> أو <u>اختر من جهازك</u><br><small>PDF أو صور · تُقرأ وتُضاف إلى الرد</small></div>`}
+      ${c.sentAt || c.resubmitted ? "" : `<div class="hx-drop" id="cDrop" tabindex="0"><b>⇩ اسحب الملفات هنا</b> أو <u>اختر من جهازك</u><br><small>PDF أو Word أو نص أو صور · تُقرأ وتُضاف إلى الرد</small></div>`}
       ${run ? `<div class="hx-bar big"><i></i></div><p class="hx-m" style="text-align:center">نستخرج البيانات الطبية من ${run.n} ${run.n === 1 ? "مرفق" : "مرفقات"}…</p>` : ""}
       ${docs.map((d) => `<div class="hx-file"><div class="hx-ic">${esc((d.file.split(".").pop() || "").toUpperCase().slice(0, 4))}</div><div style="flex:1"><b>${esc(d.file)}</b> <small class="ok">✓ ${d.kind === "denial" ? "إشعار رفض" : "قُرئ"}${d.pages > 1 ? " · " + d.pages + " صفحات" : ""}</small>
         ${d.findings.length ? `<div class="hx-tags">${d.findings.slice(0, 4).map((f) => `<span title="ص ${f.page}">${esc(qt(f.text, 7))}</span>`).join("")}</div>` : ""}</div></div>`).join("")}
@@ -1673,7 +1628,7 @@ function openHosCase(id) {
     : `<div class="card"><h2>الرد الجاهز</h2>
       <div class="hx-badges">${pr ? `<span class="hx-pill ${pr.verdict === "W" ? "p-paid" : pr.verdict === "S" ? "p-bad" : "p-new"}">الموقف: ${CL[pr.verdict]}</span>` : ""}
         <span class="hx-pill ${g.ok ? "p-paid" : "p-bad"}">${g.ok ? `✓ ${g.findings.length} مراجع مطابقة للمدونة` : `✕ ${g.blocked.length} مرجع لا يطابق المدونة`}</span>
-        ${pr ? `<span class="hx-pill p-sent">${pr.source === "claude" ? "قرأها Claude" : "قراءة تجريبية"}${pr.ms ? " · " + Math.max(1, Math.round(pr.ms / 1000)) + " ث" : ""}</span>` : ""}</div>
+        ${pr ? `<span class="hx-pill p-sent">${pr.source === "claude" ? "قرأها Claude" : pr.source === "local" ? "قُرئت في المتصفح" : "قراءة تجريبية"}${pr.ms ? " · " + Math.max(1, Math.round(pr.ms / 1000)) + " ث" : ""}</span>` : ""}</div>
       ${pr && pr.verdict === "S" ? '<div class="banner bad" style="margin-bottom:8px">أحكام اللجان في حالات مشابهة جاءت لصالح الشركة. أرفق المستندات الناقصة قبل الإرسال.</div>' : ""}
       ${hxEdit ? `<textarea class="draft" id="cLetter">${esc(letter)}</textarea><div id="cGate"></div>` : `<div class="hx-letter">${linkify(esc(letter))}</div>`}
       ${g.ok ? "" : gateHtml(g)}</div>
@@ -1778,6 +1733,7 @@ function renderLink() {
     <p class="disc">نتيجة الأحكام: ${cnt.W} لصالح صاحب المطالبة · ${cnt.S} لصالح الشركة · ${cnt.C} حسب المستندات. الربط بشري، يراجعه خبير التأمين.</p>`;
 })();
 /*__PREUI__*/
+/*__INTAKEUI__*/
 renderBen();
 </script>
 </body>

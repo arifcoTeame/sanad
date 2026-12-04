@@ -52,4 +52,16 @@ async function processClaim(req, res) {
     send(res, known ? 422 : 502, { error: known ? e.code : "upstream", message: known ? e.message : "تعذّر الاتصال بخدمة القراءة الآلية. أعد المحاولة بعد قليل." });
   }
 }
-module.exports = { status, processClaim, engine };
+// POST { file:{name,type,data} } ← { pages:[نص] } · نسخ نص صورة ممسوحة بـ Claude لتعبئة النموذج
+async function readFile(req, res) {
+  if (req.method !== "POST") return send(res, 405, { error: "method" });
+  if (!authorized(req)) return send(res, 401, { error: "auth", message: "رمز الدخول غير صحيح." });
+  if (!C.enabled()) return send(res, 503, { error: "no_claude", message: "القراءة الآلية للصور تحتاج مفتاح Claude على الخادم." });
+  let body; try { body = await readJson(req); } catch (e) { return send(res, e.status || 400, { error: "body", message: "طلب غير صالح." }); }
+  const f = body.file || {};
+  if (!C.MEDIA[f.type] || !f.name || !f.data) return send(res, 400, { error: "type", message: "نوع الملف غير مدعوم." });
+  if (Math.floor(String(f.data).length * 0.75) > MAX_BYTES) return send(res, 413, { error: "too_large", message: "حجم المرفق أكبر من المسموح." });
+  try { send(res, 200, { ok: true, pages: await C.transcribe(f) }); }
+  catch (e) { const known = e instanceof C.ExtractError; if (!known) console.error("read failed:", e && e.status, e && e.message); send(res, known ? 422 : 502, { error: known ? e.code : "upstream", message: known ? e.message : "تعذّر الاتصال بخدمة القراءة الآلية." }); }
+}
+module.exports = { status, processClaim, readFile, engine };

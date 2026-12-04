@@ -20,12 +20,22 @@ const ev = fs.existsSync(evalPath) ? JSON.parse(fs.readFileSync(evalPath, "utf8"
 if (ev) delete ev.holdout_rows;
 const gatePath = path.join(__dirname, "eval/gate_results.json");
 if (ev && fs.existsSync(gatePath)) ev.gate = JSON.parse(fs.readFileSync(gatePath, "utf8"));
+// المرفقات التجريبية (مصطنعة) لأداة «مطالبة جديدة»
+const MIME = { pdf: "application/pdf", png: "image/png", txt: "text/plain", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" };
+const samples = {};
+for (const f of fs.readdirSync(path.join(__dirname, "data/samples"))) samples[f] = { type: MIME[f.split(".").pop()] || "application/octet-stream", data: fs.readFileSync(path.join(__dirname, "data/samples", f)).toString("base64") };
+// قارئ PDF (pdf.js، رخصة Apache-2.0) يُضمَّن نصاً ويُشغَّل عند أول ملف PDF
+const noClose = (js) => { if (/<\/script|<!--/i.test(js)) throw new Error("pdf.js يحوي وسماً يكسر الصفحة"); return js; };
 const html = r("src/app.html")
   .replace("/*__FONTS__*/", () => fonts)
   .replace("/*__ENGINE__*/", () => r("src/engine.js").replace(/<\/script/gi, "<\\/script"))
   .replace("/*__PIPELINE__*/", () => r("src/pipeline.js").replace(/<\/script/gi, "<\\/script"))
   .replace("/*__PRESUBMIT__*/", () => r("src/presubmit.js").replace(/<\/script/gi, "<\\/script"))
   .replace("/*__PREUI__*/", () => r("src/hospital-pre.js").replace(/<\/script/gi, "<\\/script"))
+  .replace("/*__INTAKE__*/", () => r("src/intake.js").replace(/<\/script/gi, "<\\/script"))
+  .replace("/*__INTAKEUI__*/", () => r("src/intake-ui.js").replace(/<\/script/gi, "<\\/script").replace("/*__SAMPLES__*/null", () => JSON.stringify(samples)))
+  .replace("/*__PDFJSWORKER__*/", () => noClose(r("vendor/pdfjs/pdf.worker.min.js")))
+  .replace("/*__PDFJSLIB__*/", () => noClose(r("vendor/pdfjs/pdf.min.js")))
   .replace("/*__KB__*/null", () => JSON.stringify(kb).replace(/<\//g, "<\\/"))
   .replace("/*__EVAL__*/null", () => JSON.stringify(ev))
   .replace("/*__DEMO__*/null", () => r("data/demo.json").replace(/<\//g, "<\\/"));

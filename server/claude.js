@@ -47,6 +47,21 @@ async function extract({ files, claim, engine, kb }) {
   return { ...data, source: "claude", model: msg.model, usage: { input: msg.usage.input_tokens, output: msg.usage.output_tokens } };
 }
 
+// نسخ نص صورة أو PDF ممسوح كما هو، صفحةً صفحة، لتعبّئ قواعد سَنَد الحقول منه (لا تفسير ولا استنتاج)
+const TRANSCRIBE_SCHEMA = { type: "object", additionalProperties: false, required: ["pages"], properties: { pages: { type: "array", items: { type: "string" } } } };
+const TRANSCRIBE_SYSTEM = `انسخ النص الظاهر في المستند الطبي المرفق حرفياً، بلغته كما هو (عربي أو إنجليزي)، سطراً بسطر، وكل صفحة عنصر مستقل في pages.
+احفظ العناوين ونقطتيها كما هي (مثل Patient Name: أو التشخيص:) والأرقام والرموز والتواريخ بلا تعديل. لا تلخص ولا تترجم ولا تضف شيئاً غير مكتوب. ما لا يُقرأ اكتب مكانه [غير واضح].`;
+async function transcribe(file) {
+  const msg = await getClient().messages.create({
+    model: MODEL, max_tokens: 8000, system: TRANSCRIBE_SYSTEM,
+    output_config: { effort: "low", format: { type: "json_schema", schema: TRANSCRIBE_SCHEMA } },
+    messages: [{ role: "user", content: [...fileBlocks([file]), { type: "text", text: "انسخ النص." }] }],
+  });
+  if (msg.stop_reason === "refusal") throw new ExtractError("refusal", "تعذّرت قراءة هذا المرفق آلياً. عبّئ ما فيه يدوياً.");
+  const text = msg.content.filter((b) => b.type === "text").map((b) => b.text).join("");
+  try { const j = JSON.parse(text); return (j.pages || []).map(String); } catch (e) { throw new ExtractError("bad_output", "تعذّر فهم نتيجة القراءة الآلية."); }
+}
+
 // للاختبارات: حقن عميل بديل دون اتصال
 function _setClient(c) { client = c; }
-module.exports = { extract, enabled, MODEL, MEDIA, ExtractError, fileBlocks, _setClient };
+module.exports = { extract, transcribe, enabled, MODEL, MEDIA, ExtractError, fileBlocks, _setClient };

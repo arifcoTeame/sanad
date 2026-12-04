@@ -44,7 +44,7 @@ function renderPre() {
   const list = all.filter((x) => !preF || x.c.status === preF);
   $("#preBox").innerHTML = `<div class="fade hx">
     <div class="hx-top"><div style="flex:1"><h1>مطالبات المستشفى</h1>
-      <div class="hx-sub">حساب واحد للأطباء ومختصي التأمين. الطبيب يعبّئ النموذج ويفحصه سَنَد بخمسة فحوص، وأي مختص يرسلها عبر الوسيط (مثل وصيل) ويتابع الرفض والتسديد.</div></div>
+      <div class="hx-sub">ارفع المرفقات فيعبّي سَنَد النموذج منها، ويكمل الطبيب الناقص، ويفحصه سَنَد بخمسة فحوص، ثم يرسله أي مختص عبر الوسيط (مثل وصيل) ويتابع الرفض والتسديد.</div></div>
       <button class="btn ghost hx-imp" id="pCsv" ${ready.length ? "" : "disabled"}>⇩ ملف الرفع للوسيط (${ready.length})</button><button class="btn hx-new" id="pNew">+ مطالبة جديدة</button></div>
     <div class="ledger l4">
       <div class="lc"><span>لم تُرسل بعد</span><b>${drafts.length}</b><small>${ready.length} جاهزة للإرسال</small></div>
@@ -65,7 +65,7 @@ function renderPre() {
     const g = ev.target.closest("[data-go]"); if (g) { const v = g.dataset.go; go(v); if (v === "cases") renderCases(); else renderPay(); return; }
     const r = ev.target.closest("[data-pre]"); if (r) openPre(r.dataset.pre);
   };
-  $("#pNew").onclick = () => { const c = blankPre(); prePut(c); openPre(c.id); };
+  $("#pNew").onclick = () => intakeModal("new");
   $("#pCsv").onclick = () => download(`sanad-claims-${isoDay()}.csv`, PS.toCsv(ready.map((x) => x.c), contractOf), "text/csv;charset=utf-8");
 }
 function chk5(a) { return `<span class="chk5">${a.checks.map((k) => `<i class="${k.status}" title="${esc(k.name)}"></i>`).join("")}</span> <small class="hx-m">${a.passed}/5${a.atRisk ? " · " + fmt(Math.round(a.atRisk)) + " معرّض" : ""}</small>`; }
@@ -77,6 +77,7 @@ function openPre(id) {
   $("#preBox").innerHTML = `<div class="fade hx"><button class="back" id="pBack">→ مطالبات المستشفى</button>
     <div class="hx-top"><div style="flex:1"><h1><span class="ltr">${esc(c.id)}</span> · ${esc(c.beneficiary.name || "مطالبة جديدة")}</h1>
       <div class="hx-sub">${editable ? "الحقول بنفس ترتيب نموذج نفيس في منصة الوسيط، والفحص يتحدث مع كل حرف." : "أُرسلت، فالنموذج للقراءة فقط. المتابعة من الأزرار أسفل الصفحة."}</div></div>${prePill(c.status)}</div>
+    ${c.intake && editable ? `<div class="pf-banner">عبّأ سَنَد <b>${c.intake.filled}</b> حقلاً من ${c.intake.files} ${c.intake.files === 1 ? "مرفق" : "مرفقات"}، وعليها <span class="pf-src">✓ المصدر</span>. المظلل بالأصفر لم نجده في المرفقات: عبّئه يدوياً.${(c.intake.scanned || []).length ? ` <br><small class="hx-m">لم نقرأ نص ${c.intake.scanned.map(esc).join("، ")} (صورة ممسوحة)، فراجعها بنفسك.</small>` : ""}</div>` : ""}
     <div class="pf-grid"><div id="pfForm">${preForm(c, editable)}</div><div class="pf-side" id="pfSide"></div></div>
     <div class="hx-act" id="pfAct"></div></div>`;
   $("#pBack").onclick = () => { renderPre(); window.scrollTo({ top: 0 }); };
@@ -84,43 +85,53 @@ function openPre(id) {
   drawSide(id);
 }
 const opt = (o, v) => Object.entries(o).map(([k, t]) => `<option value="${k}" ${k === v ? "selected" : ""}>${esc(t)}</option>`).join("");
-const fld = (label, path, v, ed, extra) => `<label><small>${label}</small><input data-f="${path}" value="${esc(v ?? "")}" ${ed ? "" : "disabled"} ${extra || ""}></label>`;
+// مصدر كل حقل عبّأه سَنَد من المرفقات، وتظليل الإلزامي الفارغ (للمطالبات التي بدأت بالمرفقات)
+let PF_C = null;
+const REQ_SET = new Set(window.SanadIntake ? window.SanadIntake.REQUIRED.map((x) => x[0]) : []);
+function mark(path, v) {
+  const a = PF_C && PF_C.auto && PF_C.auto[path];
+  if (a && String(v ?? "") !== "") return [" class=\"af\"", ` <em class="pf-src" title="${esc(a.q || "")}">✓ ${esc(a.file)} ص${a.page}</em>`];
+  if (PF_C && PF_C.intake && REQ_SET.has(path)) return [String(v ?? "").trim() ? " class=\"req\"" : " class=\"req need\"", ""];
+  return ["", ""];
+}
+const fld = (label, path, v, ed, extra) => { const [cl, bd] = mark(path, v); return `<label${cl}><small>${label}${bd}</small><input data-f="${path}" value="${esc(v ?? "")}" ${ed ? "" : "disabled"} ${extra || ""}></label>`; };
+const sel = (label, path, v, inner, dis) => { const [cl, bd] = mark(path, v); return `<label${cl}><small>${label}${bd}</small><select data-f="${path}" ${dis}>${inner}</select></label>`; };
 function preForm(c, ed) {
-  const b = c.beneficiary, ct = c.careTeam, s = c.supporting, v = s.vitals || {};
+  PF_C = c; const b = c.beneficiary, ct = c.careTeam, s = c.supporting, v = s.vitals || {};
   const dis = ed ? "" : "disabled";
-  const svcOpts = (k) => Object.entries(PS.SERVICES).map(([code, x]) => `<option value="${code}" ${code === k ? "selected" : ""}>${esc(x.name)}${x.preauth ? " · موافقة مسبقة" : ""}</option>`).join("");
+  const svcOpts = (k) => (k && !PS.SERVICES[k] ? `<option value="${esc(k)}" selected>${esc(k)}</option>` : "") + Object.entries(PS.SERVICES).map(([code, x]) => `<option value="${code}" ${code === k ? "selected" : ""}>${esc(x.name)}${x.preauth ? " · موافقة مسبقة" : ""}</option>`).join("");
   return `
   <div class="card pf-sec"><h2>① معلومات المطالبة <small>Claim Information</small></h2><div class="hx-fields f4">
     ${fld("تاريخ الزيارة *", "date", c.date, ed, 'type="date"')}
-    <label><small>نوع المطالبة *</small><select data-f="type" ${dis}>${opt(PS.TYPES, c.type)}</select></label>
-    <label><small>نوع الزيارة *</small><select data-f="subType" ${dis}>${opt(PS.SUBTYPES, c.subType)}</select></label>
+    ${sel("نوع المطالبة *", "type", c.type, opt(PS.TYPES, c.type), dis)}
+    ${sel("نوع الزيارة *", "subType", c.subType, opt(PS.SUBTYPES, c.subType), dis)}
     ${fld("رقم الملف أو الحلقة (Episode No) *", "episodeNo", c.episodeNo, ed, 'class="ltr"')}
-    <label><small>شركة التأمين *</small><select data-f="insurer" ${dis}>${INSURERS.map((x) => `<option ${x === c.insurer ? "selected" : ""}>${esc(x)}</option>`).join("")}</select></label>
+    ${sel("شركة التأمين *", "insurer", c.insurer, (c.insurer ? "" : '<option value="" selected>— اختر —</option>') + INSURERS.map((x) => `<option ${x === c.insurer ? "selected" : ""}>${esc(x)}</option>`).join(""), dis)}
     ${fld("رقم تحقق الأهلية", "eligibilityRef", c.eligibilityRef, ed, 'class="ltr"')}
     ${fld("رقم الموافقة المسبقة", "preauthRef", c.preauthRef, ed, 'class="ltr"')}
-    <label><small>حالة مزمنة أو سابقة للتأمين؟</small><select data-f="preexisting" ${dis}>${opt({ no: "لا", yes: "نعم" }, c.preexisting)}</select></label></div></div>
+    ${sel("حالة مزمنة أو سابقة للتأمين؟", "preexisting", c.preexisting, opt({ no: "لا", yes: "نعم" }, c.preexisting), dis)}</div></div>
   <div class="card pf-sec"><h2>② المريض <small>Beneficiary</small></h2><div class="hx-fields f4">
     ${fld("الاسم", "beneficiary.name", b.name, ed)}${fld("رقم الهوية أو الإقامة *", "beneficiary.patientId", b.patientId, ed, 'class="ltr" inputmode="numeric"')}
     ${fld("رقم العضوية (Member ID) *", "beneficiary.memberId", b.memberId, ed, 'class="ltr"')}${fld("رقم الوثيقة", "beneficiary.policyNo", b.policyNo, ed, 'class="ltr"')}
     ${fld("تاريخ الميلاد *", "beneficiary.dob", b.dob, ed, 'type="date"')}
-    <label><small>الجنس *</small><select data-f="beneficiary.gender" ${dis}>${opt({ "": "—", male: "ذكر", female: "أنثى" }, b.gender)}</select></label></div></div>
+    ${sel("الجنس *", "beneficiary.gender", b.gender, opt({ "": "—", male: "ذكر", female: "أنثى" }, b.gender), dis)}</div></div>
   <div class="card pf-sec"><h2>③ الطبيب <small>Care Team</small></h2><div class="hx-fields f4">
     ${fld("اسم الطبيب *", "careTeam.name", ct.name, ed)}${fld("رقم الترخيص (هيئة التخصصات) *", "careTeam.license", ct.license, ed, 'class="ltr"')}
     ${fld("التخصص *", "careTeam.specialty", ct.specialty, ed)}
     <label><small>الدور</small><select data-f="careTeam.role" ${dis}>${opt({ primary: "الطبيب المعالج (Primary)", assisting: "مساعد", consulting: "استشاري" }, ct.role)}</select></label></div></div>
   <div class="card pf-sec"><h2>④ التشخيص <small>Diagnosis · ICD-10-AM</small></h2>
-    ${c.diagnoses.map((d, i) => `<div class="pf-row dx"><input data-dx="${i}" data-k="code" class="ltr" placeholder="E11.9" value="${esc(d.code)}" ${dis}><input data-dx="${i}" data-k="desc" placeholder="الوصف" value="${esc(d.desc || "")}" ${dis}>
+    ${c.diagnoses.map((d, i) => `<div class="pf-row dx${c.auto && c.auto["dx." + i] && d.code ? " af" : c.intake && d.type === "principal" && !d.code ? " need" : ""}"${c.auto && c.auto["dx." + i] ? ` title="من ${esc(c.auto["dx." + i].file)} ص${c.auto["dx." + i].page}"` : ""}><input data-dx="${i}" data-k="code" class="ltr" placeholder="E11.9" value="${esc(d.code)}" ${dis}><input data-dx="${i}" data-k="desc" placeholder="الوصف" value="${esc(d.desc || "")}" ${dis}>
       <select data-dx="${i}" data-k="type" ${dis}>${opt({ principal: "رئيسي", secondary: "ثانوي" }, d.type)}</select>${ed && c.diagnoses.length > 1 ? `<button class="pf-x" data-dxdel="${i}" aria-label="حذف">✕</button>` : ""}</div>`).join("")}
     ${ed ? '<button class="btn ghost pf-add" id="dxAdd">+ تشخيص</button>' : ""}</div>
   <div class="card pf-sec"><h2>⑤ المعلومات الداعمة <small>Supporting Info</small></h2><div class="hx-fields">
     ${fld("الشكوى الرئيسية (Chief Complaint) *", "supporting.chiefComplaint", s.chiefComplaint, ed)}${fld("بداية الأعراض أو مدتها (Onset)", "supporting.onset", s.onset, ed, 'placeholder="منذ أسبوعين"')}</div>
-    <label><small>المبرر الطبي: لماذا هذه الخدمة الآن؟ ما نتيجة الفحص؟ ما الذي جُرّب قبلها؟</small><textarea data-f="supporting.justification" rows="3" ${dis}>${esc(s.justification)}</textarea></label>
+    <label${mark("supporting.justification", s.justification)[0]}><small>المبرر الطبي: لماذا هذه الخدمة الآن؟ ما نتيجة الفحص؟ ما الذي جُرّب قبلها؟${mark("supporting.justification", s.justification)[1]}</small><textarea data-f="supporting.justification" rows="3" ${dis}>${esc(s.justification)}</textarea></label>
     <div class="hx-fields f6">${[["temp", "الحرارة"], ["pulse", "النبض"], ["sys", "الضغط الانقباضي"], ["dia", "الضغط الانبساطي"], ["resp", "التنفس"], ["spo2", "الأكسجين %"]].map(([k, t]) => fld(t, "supporting.vitals." + k, v[k], ed, 'class="ltr" inputmode="decimal"')).join("")}</div></div>
   <div class="card pf-sec"><h2>⑥ الخدمات <small>Items · SBS</small></h2>
     <div class="pf-row it h"><span>الخدمة</span><span>رمز الخدمة</span><span>الكمية</span><span>السعر</span><span></span></div>
-    ${c.items.map((it, i) => `<div class="pf-row it"><select data-it="${i}" data-k="svc" ${dis}>${svcOpts(it.svc)}</select><input data-it="${i}" data-k="code" class="ltr" placeholder="SBS" value="${esc(it.code || "")}" ${dis}>
+    ${c.items.map((it, i) => `<div class="pf-row it${it.svc === "PROC" && (!it.code || it.price === "") ? " need" : c.auto && c.auto["it." + i] ? " af" : ""}"><select data-it="${i}" data-k="svc" ${dis}>${svcOpts(it.svc)}</select><input data-it="${i}" data-k="code" class="ltr" placeholder="SBS" value="${esc(it.code || "")}" ${dis}>
       <input data-it="${i}" data-k="qty" class="ltr" inputmode="numeric" value="${esc(it.qty)}" ${dis}><input data-it="${i}" data-k="price" class="ltr" inputmode="decimal" placeholder="${PS.contractPrice(it, contractOf(c))}" value="${esc(it.price)}" ${dis}>
-      ${ed && c.items.length > 1 ? `<button class="pf-x" data-itdel="${i}" aria-label="حذف">✕</button>` : "<span></span>"}</div>`).join("")}
+      ${ed && c.items.length > 1 ? `<button class="pf-x" data-itdel="${i}" aria-label="حذف">✕</button>` : "<span></span>"}${it.desc || (c.auto && c.auto["it." + i]) ? `<div class="pf-desc">${it.desc ? esc(it.desc) : ""}${c.auto && c.auto["it." + i] ? ` <em class="pf-src" title="${esc(c.auto["it." + i].q || "")}">✓ ${esc(c.auto["it." + i].file)} ص${c.auto["it." + i].page}</em>` : ""}</div>` : ""}</div>`).join("")}
     ${ed ? '<button class="btn ghost pf-add" id="itAdd">+ خدمة</button>' : ""}<p class="disc">السعر فارغ = سعر العقد.</p></div>
   <div class="card pf-sec"><h2>⑦ المرفقات <small>Attachments · الحد 10MB</small></h2>
     <div id="pfReq"></div>
@@ -140,7 +151,7 @@ function bindPreForm(id, ed) {
     F.querySelectorAll("[data-at]").forEach((el) => { c.attachments[+el.dataset.at].kind = el.value; });
     prePut(c); return c;
   };
-  F.oninput = () => { read(); drawSide(id); };
+  F.oninput = (ev) => { read(); const lb = ev.target.closest("label.req"); if (lb) lb.classList.toggle("need", !String(ev.target.value).trim()); drawSide(id); };
   F.onchange = (ev) => { read(); if (ev.target.dataset.f === "insurer" || ev.target.dataset.k === "svc") { openPre(id); return; } drawSide(id); };
   const re = (fn) => { const c = read(); fn(c); prePut(c); openPre(id); };
   F.onclick = (ev) => {
@@ -161,7 +172,8 @@ function bindPreForm(id, ed) {
 }
 function drawSide(id) {
   const c = preGet(id); const a = preAudit(c); const T = a.totals;
-  $("#pfSide").innerHTML = `<div class="card pf-sum"><div class="pf-k"><div><span>قيمة المطالبة</span><b>${sar(T.payer)}</b><small>على شركة التأمين</small></div><div><span>معرّض للرفض</span><b class="${a.atRisk ? "bad" : ""}">${sar(a.atRisk)}</b><small>ريال</small></div><div><span>الفحوص</span><b>${a.passed}/5</b><small>${a.fails ? a.fails + " يمنع" : "لا موانع"}${a.warns ? " · " + a.warns + " تنبيه" : ""}</small></div></div>
+  const miss = c.intake && c.status === "draft" && window.SanadIntake ? window.SanadIntake.missing(c) : [];
+  $("#pfSide").innerHTML = `${miss.length ? `<div class="card pf-banner pf-miss" style="background:#FFF6DD"><b>باقي ${miss.length} ${miss.length > 10 ? "حقلاً" : "حقول"} تعبّئها يدوياً</b><div>${miss.map((x) => `<span>${esc(x.label)}</span>`).join("")}</div></div>` : c.intake && c.status === "draft" ? '<div class="card pf-banner">✓ اكتملت الحقول الإلزامية. راجع الفحوص.</div>' : ""}<div class="card pf-sum"><div class="pf-k"><div><span>قيمة المطالبة</span><b>${sar(T.payer)}</b><small>على شركة التأمين</small></div><div><span>معرّض للرفض</span><b class="${a.atRisk ? "bad" : ""}">${sar(a.atRisk)}</b><small>ريال</small></div><div><span>الفحوص</span><b>${a.passed}/5</b><small>${a.fails ? a.fails + " يمنع" : "لا موانع"}${a.warns ? " · " + a.warns + " تنبيه" : ""}</small></div></div>
     <div class="pf-money"><span>الإجمالي ${sar(T.gross)}</span><span>خصم العقد ${sar(T.discount)}</span><span>حصة المريض ${sar(T.patient)}</span></div></div>
     ${a.checks.map((k) => `<div class="card pf-chk ${k.status}"><div class="hd"><span class="m ${ST_IC[k.status][1]}">${ST_IC[k.status][0]}</span><div><b>${esc(k.name)}</b><small>${esc(k.q)}</small></div></div>
       ${k.findings.length ? `<ul>${k.findings.map((f) => `<li class="${f.sev}"><b>${esc(f.text)}</b><small>الإجراء: ${esc(f.action)}</small></li>`).join("")}</ul>` : '<p class="ok">لا ملاحظات.</p>'}</div>`).join("")}`;

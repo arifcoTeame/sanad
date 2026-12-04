@@ -1,0 +1,12 @@
+إشعار رفض مطالبة · Claim Response (مستند تجريبي مصطنع)
+Claim No: PR-2026-4471
+شركة التأمين: شركة التأمين (ب) · تجريبية
+Member ID: MBR-88120456
+Policy No: POL-2026-7781
+Patient Name: Test Patient Alpha   MRN: 4455667
+Service date: 03/11/2026
+Outcome: Rejected
+Adjudication reason: CV-1-5 الخدمة/الإجراء لا يفي بمعايير الاستعجال
+سبب الرفض: الحالة ليست طارئة ولم تُطلب موافقة مسبقة للتنويم
+Claimed amount: SAR 18,450
+Rejected amount: SAR 18,450

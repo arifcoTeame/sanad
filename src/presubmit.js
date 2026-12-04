@@ -29,6 +29,7 @@
     "ENDO-UGI": { name: "منظار علوي", cat: "procedure", price: 2500, max: 1, preauth: true, just: true, docs: ["note"], dx: ["K21", "K25", "K26", "K29", "K30", "R10", "R12", "D50", "K92"] },
     "ADM-DAY": { name: "تنويم (يوم سرير)", cat: "inpatient", price: 1500, max: 30, preauth: true, just: true, docs: ["admission", "discharge"] },
     "MED": { name: "أدوية", cat: "pharmacy", price: 0, max: 99, docs: ["rx"] },
+    "PROC": { name: "إجراء أو عملية (رمز ACHI)", cat: "procedure", price: 0, max: 1, just: true },
   };
   const DOCS = {
     note: "ملاحظة الطبيب بالمبرر السريري",
@@ -62,7 +63,7 @@
   const yearsBetween = (a, b) => (new Date(b) - new Date(a)) / (365.25 * 864e5);
   const daysBetween = (a, b) => Math.floor((new Date(b) - new Date(a)) / 864e5);
 
-  function svcOf(it) { return SERVICES[it.svc] || { name: it.desc || it.svc || "خدمة", cat: "other", price: Number(it.price) || 0, max: 99 }; }
+  function svcOf(it) { if (it.svc === "PROC" && it.desc) return { ...SERVICES.PROC, name: String(it.desc).slice(0, 60) }; return SERVICES[it.svc] || { name: it.desc || it.svc || "خدمة", cat: "other", price: Number(it.price) || 0, max: 99 }; }
   function contractPrice(it, contract) {
     const p = contract && contract.prices && contract.prices[it.svc];
     return p != null ? p : svcOf(it).price || Number(it.price) || 0;
