@@ -501,6 +501,8 @@ html,body{max-width:100%;overflow-x:hidden}
 @supports(overflow:clip){html,body{overflow-x:clip}}
 img,svg,video,canvas,table{max-width:100%}
 #libQ{max-width:100%}
+#login{overflow-x:hidden}@supports(overflow:clip){#login{overflow-x:clip}}
+.ln-who>*,.ln-who-r,.wr>*{min-width:0}
 .user .u-t{font-size:inherit}
 @media(max-width:1100px){
   .ln-nav{padding:0 24px;gap:14px}.ln-hero{padding:32px 24px 0}.ln-cats{padding:28px 24px 0}
@@ -523,6 +525,9 @@ img,svg,video,canvas,table{max-width:100%}
   .ln-how,.ln-strip{grid-template-columns:1fr}.ln-how-h{padding:20px}
   .ln-h2,.ln-imp-t h2,.ln-cta h2{font-size:25px}.ln-qt{font-size:19px}.ln-word{font-size:80px}
   .ln-lime,.ln-ghost{min-height:50px;display:block;width:100%;margin:0}.ln-ghost{margin-top:12px}
+  .ln-who-r{padding:16px}.tb-h{gap:10px}.tb-h em{white-space:nowrap}
+  .ln-ft-g a{padding:9px 0;margin:0}
+  .wr{grid-template-columns:1fr auto;gap:6px 10px;padding:12px 4px}.wr>div{grid-column:1/-1;grid-row:2}.wr .am{text-align:left}.wr .pl{grid-column:1/-1;justify-self:start}
   .ln-src{margin-top:24px}.ln-src div{flex-wrap:wrap;gap:6px 18px;font-size:14.5px}
   .ln-ocs{grid-template-columns:1fr;padding:16px;gap:14px}.ln-imp-t{padding:28px 20px;border-left:0}
   .ln-steps{grid-template-columns:1fr}
@@ -686,8 +691,8 @@ img,svg,video,canvas,table{max-width:100%}
     <div class="ln-wrap ln-who">
       <div class="ln-who-l rv">
         <h2 class="ln-h2">لمن سَنَد</h2>
-        <button class="wt on" data-t="p"><span class="ic">ف</span><span><b>المريض صاحب التأمين</b><small>مطالبته رُفضت ويريد حقه دون أن يقرأ 1,255 صفحة</small></span></button>
-        <button class="wt" data-t="h"><span class="ic h">ع</span><span><b>المستشفى</b><small>يستورد دفعة الرفض، فيجهّز سَنَد الاعتراضات ويتابعها حتى التسوية</small></span></button>
+        <button class="wt on" data-t="p"><span class="ic">ع</span><span><b>المريض صاحب التأمين</b><small>مطالبته رُفضت ويريد حقه دون أن يقرأ 1,255 صفحة</small></span></button>
+        <button class="wt" data-t="h"><span class="ic h">م</span><span><b>المستشفى</b><small>يستورد دفعة الرفض، فيجهّز سَنَد الاعتراضات ويتابعها حتى التسوية</small></span></button>
         <div class="ln-cov" id="ln-cover"><b>ما نغطيه: أسباب الرفض الطبية الثمانية</b><div id="lnReasons"></div></div>
       </div>
       <div class="ln-who-r rv">
