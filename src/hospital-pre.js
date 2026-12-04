@@ -76,7 +76,7 @@ function renderPre() {
     const k = ev.target.closest("[data-case]"); if (k) { go("cases"); openHosCase(k.dataset.case); return; }
     const r = ev.target.closest("[data-pre]"); if (r) openPre(r.dataset.pre);
   };
-  $("#pNew").onclick = () => intakeModal("new");
+  $("#pNew").onclick = () => { ptPreset = null; intakeModal("new"); };
   $("#pCsv").onclick = () => download(`sanad-claims-${isoDay()}.csv`, PS.toCsv(ready.map((x) => x.c), contractOf), "text/csv;charset=utf-8");
   if ($("#impDemo")) $("#impDemo").onclick = (ev) => { ev.preventDefault(); importCases(DEMO.nphiesBatch.cases, "دفعة تجريبية"); go("pre"); renderPre(); };
   $("#impFile").onchange = async (ev) => { const f = ev.target.files && ev.target.files[0]; if (!f) return; try { importCases(parseImport(await f.text(), f.name), f.name); go("pre"); renderPre(); } catch (e) { toast("تعذّرت قراءة الملف: " + e.message); } };
@@ -86,6 +86,7 @@ function chk5(a) { return `<span class="chk5">${a.checks.map((k) => `<i class="$
 // ---------- فتح مطالبة: الطبيب يعبّئ، والمختص يراجع ----------
 function openPre(id) {
   preOpen = id; const c = preGet(id); if (!c) return renderPre();
+  if (c.status === "draft" && dxPrep(c)) { if (c.dxSrc === 1) c.dxSrc = 2; prePut(c); }
   const editable = c.status === "draft";
   $("#preBox").innerHTML = `<div class="fade hx"><button class="back" id="pBack">→ المطالبات</button>
     <div class="hx-top"><div style="flex:1"><h1><span class="ltr">${esc(c.id)}</span> · ${esc(c.beneficiary.name || "مطالبة جديدة")}</h1>
@@ -98,6 +99,7 @@ function openPre(id) {
   bindPreForm(id, editable);
   icdCheck(id);
   drawSide(id);
+  dxPaint(id);
 }
 const opt = (o, v) => Object.entries(o).map(([k, t]) => `<option value="${k}" ${k === v ? "selected" : ""}>${esc(t)}</option>`).join("");
 // مصدر كل حقل عبّأه سَنَد من المرفقات، وتظليل الإلزامي الفارغ (للمطالبات التي بدأت بالمرفقات)
@@ -125,7 +127,7 @@ function preForm(c, ed) {
     ${fld("رقم تحقق الأهلية", "eligibilityRef", c.eligibilityRef, ed, 'class="ltr"')}
     ${fld("رقم الموافقة المسبقة", "preauthRef", c.preauthRef, ed, 'class="ltr"')}
     ${sel("حالة مزمنة أو سابقة للتأمين؟", "preexisting", c.preexisting, opt({ no: "لا", yes: "نعم" }, c.preexisting), dis)}</div></div>
-  <div class="card pf-sec"><h2>② المريض <small>Beneficiary</small></h2><div class="hx-fields f4">
+  <div class="card pf-sec"><h2>② المريض <small>Beneficiary</small></h2>${ed ? ptPicker(c) : ""}<div class="hx-fields f4">
     ${fld("الاسم", "beneficiary.name", b.name, ed)}${fld("رقم الهوية أو الإقامة *", "beneficiary.patientId", b.patientId, ed, 'class="ltr" inputmode="numeric"')}
     ${fld("رقم العضوية (Member ID) *", "beneficiary.memberId", b.memberId, ed, 'class="ltr"')}${fld("رقم الوثيقة", "beneficiary.policyNo", b.policyNo, ed, 'class="ltr"')}
     ${fld("تاريخ الميلاد *", "beneficiary.dob", b.dob, ed, 'type="date"')}
@@ -134,10 +136,7 @@ function preForm(c, ed) {
     ${fld("اسم الطبيب *", "careTeam.name", ct.name, ed)}${fld("رقم الترخيص (هيئة التخصصات) *", "careTeam.license", ct.license, ed, 'class="ltr"')}
     ${fld("التخصص *", "careTeam.specialty", ct.specialty, ed)}
     <label><small>الدور</small><select data-f="careTeam.role" ${dis}>${opt({ primary: "الطبيب المعالج (Primary)", assisting: "مساعد", consulting: "استشاري" }, ct.role)}</select></label></div></div>
-  <div class="card pf-sec"><h2>④ التشخيص <small>Diagnosis · ICD-10-AM</small></h2>
-    ${c.diagnoses.map((d, i) => `<div class="pf-row dx${c.auto && c.auto["dx." + i] && d.code ? " af" : c.intake && d.type === "principal" && !d.code ? " need" : ""}"${c.auto && c.auto["dx." + i] ? ` title="من ${esc(c.auto["dx." + i].file)} ص${c.auto["dx." + i].page}"` : ""}><input data-dx="${i}" data-k="code" class="ltr" placeholder="E11.9" value="${esc(d.code)}" ${dis}><input data-dx="${i}" data-k="desc" placeholder="الوصف" value="${esc(d.desc || "")}" ${dis}>
-      <select data-dx="${i}" data-k="type" ${dis}>${opt({ principal: "رئيسي", secondary: "ثانوي" }, d.type)}</select>${ed && c.diagnoses.length > 1 ? `<button class="pf-x" data-dxdel="${i}" aria-label="حذف">✕</button>` : ""}<div class="pf-icd" data-icd="${i}"></div></div>`).join("")}
-    ${ed ? '<button class="btn ghost pf-add" id="dxAdd">+ تشخيص</button>' : ""}</div>
+  <div class="card pf-sec" id="pfDx"><h2>④ التشخيص <small>Diagnosis · ICD-10</small></h2>${dxSection(c, ed)}</div>
   <div class="card pf-sec"><h2>⑤ المعلومات الداعمة <small>Supporting Info</small></h2><div class="hx-fields">
     ${fld("الشكوى الرئيسية (Chief Complaint) *", "supporting.chiefComplaint", s.chiefComplaint, ed)}${fld("بداية الأعراض أو مدتها (Onset)", "supporting.onset", s.onset, ed, 'placeholder="منذ أسبوعين"')}</div>
     <label${mark("supporting.justification", s.justification)[0]}><small>المبرر الطبي: لماذا هذه الخدمة الآن؟ ما نتيجة الفحص؟ ما الذي جُرّب قبلها؟${mark("supporting.justification", s.justification)[1]}</small><textarea data-f="supporting.justification" rows="3" ${dis}>${esc(s.justification)}</textarea></label>
@@ -167,19 +166,22 @@ function bindPreForm(id, ed) {
     F.querySelectorAll("[data-at]").forEach((el) => { c.attachments[+el.dataset.at].kind = el.value; });
     prePut(c); return c;
   };
-  F.oninput = (ev) => { read(); const lb = ev.target.closest("label.req"); if (lb) lb.classList.toggle("need", !String(ev.target.value).trim()); drawSide(id); if (ev.target.dataset.dx) { clearTimeout(icdT); icdT = setTimeout(() => icdCheck(id), 600); } };
-  F.onchange = (ev) => { read(); if (ev.target.dataset.f === "insurer" || ev.target.dataset.k === "svc") { openPre(id); return; } drawSide(id); };
+  F.oninput = (ev) => { read(); const lb = ev.target.closest("label.req"); if (lb) lb.classList.toggle("need", !String(ev.target.value).trim()); drawSide(id); if (ev.target.dataset.f === "supporting.chiefComplaint") { clearTimeout(icdT); icdT = setTimeout(() => dxPaint(id), 700); } };
+  F.onchange = (ev) => { if (ev.target.id === "ptSel") { read(); if (ev.target.value) ptPick(id, ev.target.value); return; } read(); if (ev.target.dataset.f === "insurer" || ev.target.dataset.k === "svc") { openPre(id); return; } drawSide(id); };
   const re = (fn) => { const c = read(); fn(c); prePut(c); openPre(id); };
   F.onclick = (ev) => {
     const t = ev.target;
     if (t.id === "pfRebuild") { read(); rebuildPre(id); return; }
-    if (t.id === "dxAdd") re((c) => c.diagnoses.push({ code: "", type: c.diagnoses.some((d) => d.type === "principal") ? "secondary" : "principal", desc: "" }));
+    if (t.id === "ptNewBtn") { read(); ptNew(id); return; }
+    if (t.closest("[data-dxadd],[data-dxrm],[data-dxprim],[data-dxqdel]")) { re((c) => dxAct(c, t)); return; }
+    if (t.id === "dxGo") { dxSearch(); return; }
     else if (t.id === "itAdd") re((c) => c.items.push({ svc: "CONS-GP", code: "", qty: 1, price: "" }));
-    else if (t.dataset.dxdel) re((c) => c.diagnoses.splice(+t.dataset.dxdel, 1));
     else if (t.dataset.itdel) re((c) => c.items.splice(+t.dataset.itdel, 1));
     else if (t.closest("[data-pick]")) { const b = t.closest("[data-pick]"); re((c) => { const d = c.diagnoses[+b.dataset.pick]; d.code = b.dataset.code; if (!d.desc || b.dataset.fill) d.desc = b.dataset.name; }); }
     else if (t.dataset.atdel) re((c) => c.attachments.splice(+t.dataset.atdel, 1));
   };
+  const dxSearch = () => { const q = ($("#dxQ").value || "").trim(); if (!q) return; re((c) => { c.dxq = (c.dxq || []).filter((x) => x !== q).concat([q]); }); };
+  const dq = $("#dxQ"); if (dq) dq.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); dxSearch(); } };
   const drop = $("#atDrop");
   if (drop) {
     // المرفق الجديد يُقرأ نصه ويُحفظ مع المطالبة، ثم يُعرض خيار إعادة بناء النموذج من كل المرفقات
@@ -247,8 +249,10 @@ function drawAct(c, a) {
 
 // ================= تدقيق التسديد =================
 const PAY_KEY = "__pay";
+// خانة الحالة: عرض ثابت ونقطة لون. الأحمر يحتاج عملاً، والبرتقالي قيد المتابعة، والأخضر منتهٍ
+const spill = (cls, t) => `<span class="sp s-${cls}"><i></i>${t}</span>`;
 function payRows() {
-  const fromPre = preList().filter((c) => c.status === "accepted").map((c) => ({ id: c.id, claimNo: c.id, patient: c.beneficiary.name || "مريض", insurer: c.insurer, date: c.paidAt, items: c.items, approved: c.approvedAmt, paid: c.paid, deductions: [] }));
+  const fromPre = preList().filter((c) => c.status === "accepted").map((c) => ({ id: c.id, claimNo: c.id, patient: c.beneficiary.name || "مريض", patientId: c.beneficiary.patientId, insurer: c.insurer, date: c.paidAt, items: c.items, approved: c.approvedAmt, paid: c.paid, deductions: [] }));
   const st = stGet()[PAY_KEY] || {};
   return fromPre.concat((DEMO.remittances && DEMO.remittances.rows) || []).map((r) => {
     const au = PS.auditPayment({ claim: r, contract: CONTRACTS[r.insurer] || {}, paid: r.paid, deductions: r.deductions });
@@ -259,57 +263,144 @@ function payRows() {
     return { r, au, s: st[r.id] || {} };
   });
 }
-const payStage = (x) => (x.s.recovered ? "rec" : x.au.status !== "under" ? x.au.status : x.s.requested ? "req" : "under");
-const PAY_ST = { under: ["نقص في التسديد", "p-bad"], req: ["طُلبت التسوية", "p-ready"], rec: ["استُرد", "p-paid"], ok: ["مدفوع بالكامل", "p-sent"], over: ["أعلى من المتوقع", "p-new"] };
+function payStage(x) {
+  const s = x.s;
+  if (s.recovered) return "rec";
+  if (x.au.status !== "under") return x.au.status;
+  if (s.closed) return "closed";
+  if (s.escalated) return "esc";
+  if (s.response && s.response.kind === "rejected") return "refused";
+  return s.requested ? "req" : "under";
+}
+function payPill(x) {
+  const k = payStage(x), s = x.s;
+  if (k === "under") return spill("bad", `نقص ${sar0(x.au.diff)} ريال`);
+  if (k === "req") return spill("req", "بانتظار رد الشركة" + (s.requestedIso && daysSince(s.requestedIso) ? ` · ${daysSince(s.requestedIso)} يوم` : ""));
+  if (k === "refused") return spill("bad", "رفضت الشركة التسوية");
+  if (k === "esc") return spill("req", "صُعّد للهيئة");
+  if (k === "closed") return spill("gray", "أُغلق دون استرداد");
+  if (k === "rec") return spill("rec", s.recovered.amount < x.au.diff - 0.5 ? `✓ استُرد ${sar0(s.recovered.amount)} ريال` : "✓ استُرد الفرق");
+  if (k === "over") return spill("lav", "أعلى من الموافق عليه");
+  return spill("ok", "✓ مدفوع بالكامل");
+}
+const sar0 = (n) => fmt(Math.round(Number(n) * 100) / 100);
 function paySet(id, p) { const st = stGet(); st[PAY_KEY] = st[PAY_KEY] || {}; st[PAY_KEY][id] = { ...(st[PAY_KEY][id] || {}), ...p }; stSet(st); }
 function renderPay(openId) {
   const rows = payRows();
   const sum = (f) => rows.reduce((s, x) => s + f(x), 0);
-  const under = sum((x) => (x.au.status === "under" ? x.au.diff : 0)), rec = sum((x) => (x.s.recovered ? x.s.recovered.amount : 0));
+  const under = sum((x) => (x.au.status === "under" && !x.s.recovered && !x.s.closed ? x.au.diff : 0)), rec = sum((x) => (x.s.recovered ? x.s.recovered.amount : 0));
   $("#payBox").innerHTML = `<div class="fade hx">
-    <div class="hx-top"><div style="flex:1"><h1>تدقيق التسديد</h1><div class="hx-sub">لكل مطالبة مقبولة ثلاثة مبالغ: المستحق حسب العقد، والموافق عليه في رد شركة التأمين، والمدفوع فعلاً. الفرق بين الموافق عليه والمدفوع يُطلب بطلب تسوية.</div></div></div>
+    <div class="hx-top"><div style="flex:1"><h1>تدقيق التسديد</h1><div class="hx-sub">لكل مطالبة مقبولة ثلاثة مبالغ: المستحق حسب العقد، والموافق عليه في رد شركة التأمين، والمدفوع فعلاً. اضغط المطالبة لترى التفصيل، وإن وُجد فرق فاطلب تسويته بخمس خطوات.</div></div></div>
     <div class="ledger"><div class="lc"><span>المستحق حسب العقد</span><b>${fmt(Math.round(sum((x) => x.au.due)))}</b><small>ريال</small><i aria-hidden="true">←</i></div><div class="lc"><span>الموافق عليه</span><b>${fmt(Math.round(sum((x) => x.au.approved)))}</b><small>ريال</small><i aria-hidden="true">←</i></div>
-      <div class="lc"><span>المدفوع</span><b>${fmt(Math.round(sum((x) => x.au.paid)))}</b><small>ريال</small><i aria-hidden="true">←</i></div><div class="lc"><span>الفرق: الموافق عليه − المدفوع</span><b class="${under ? "bad" : ""}">${fmt(Math.round(under))}</b><small>ريال · استُرد ${fmt(Math.round(rec))}</small><i aria-hidden="true">←</i></div>
+      <div class="lc"><span>المدفوع</span><b>${fmt(Math.round(sum((x) => x.au.paid)))}</b><small>ريال</small><i aria-hidden="true">←</i></div><div class="lc"><span>فرق لم يُسترد بعد</span><b class="${under ? "bad" : ""}">${fmt(Math.round(under))}</b><small>ريال · استُرد ${fmt(Math.round(rec))}</small><i aria-hidden="true">←</i></div>
       <div class="lc lcfee"><span>رسوم سَنَد ${pct()}%</span><b>${fmt(feeOf(rec))}</b><small>من المسترد فقط</small></div></div>
     <div class="card hx-list"><div class="tblwrap"><div class="hx-rows">
       <div class="hx-row h pay"><span>المطالبة</span><span>المستحق</span><span>الموافق عليه</span><span>المدفوع</span><span>الفرق</span><span>الحالة</span></div>
-      ${rows.map((x) => `<div class="hx-row pay" data-pay="${esc(x.r.id)}"><div><b class="ltr">${esc(x.r.claimNo)}</b> · ${esc(x.r.patient)}<small>${esc(x.r.insurer)} · ${esc(x.r.date || "")}</small></div>
-        <span>${sar(x.au.due)}</span><b>${sar(x.au.approved)}</b><span>${sar(x.au.paid)}</span><b class="${x.au.diff ? "bad" : ""}">${x.au.diff ? "−" + sar(x.au.diff) : x.au.over ? "+" + sar(x.au.over) : "0.00"}</b><div><span class="hx-pill ${PAY_ST[payStage(x)][1]}">${PAY_ST[payStage(x)][0]}</span></div></div>
+      ${rows.map((x) => `<div class="hx-row pay${openId === x.r.id ? " open" : ""}" data-pay="${esc(x.r.id)}"><div><b class="ltr">${esc(x.r.claimNo)}</b> · ${esc(x.r.patient)}<small>${esc(x.r.insurer)} · ${esc(x.r.date || "")}</small></div>
+        <span>${sar(x.au.due)}</span><b>${sar(x.au.approved)}</b><span>${sar(x.au.paid)}</span><b class="${x.au.diff ? "bad" : ""}">${x.au.diff ? "−" + sar(x.au.diff) : x.au.over ? "+" + sar(x.au.over) : "0.00"}</b><div>${payPill(x)}</div></div>
         ${openId === x.r.id ? payDetail(x) : ""}`).join("")}
     </div></div></div>
     <p class="disc">العقود وإشعارات التسوية تجريبية. الحساب: (سعر العقد × الكمية) − الخصم المتفق عليه − حصة المريض حسب الوثيقة − الخصومات الموثقة. الرسوم ${pct()}% مما يُسترد فعلاً فقط.</p></div>`;
   const B = $("#payBox");
+  const X = (id) => rows.find((y) => y.r.id === id);
   B.onclick = (ev) => {
-    const t = ev.target;
-    if (t.dataset.req) { const x = rows.find((y) => y.r.id === t.dataset.req); printLetter("طلب تسوية فرق تسديد للمطالبة " + x.r.claimNo, payLetter(x)); paySet(x.r.id, { requested: today() }); renderPay(x.r.id); return; }
-    if (t.dataset.rec) { const x = rows.find((y) => y.r.id === t.dataset.rec); const v = prompt("كم استُرد؟ (ريال)", String(x.au.diff)); if (v === null) return; const n = Math.min(x.au.diff, Number(String(v).replace(/[^\d.]/g, "")) || 0); if (!n) return; paySet(x.r.id, { recovered: { amount: n, date: today() } }); toast(`سُجّل الاسترداد. رسوم سَنَد ${fmt(feeOf(n))} ريال.`); renderPay(x.r.id); return; }
-    if (t.closest(".pay-d")) return;
-    const r = t.closest("[data-pay]"); if (r) renderPay(openId === r.dataset.pay ? null : r.dataset.pay);
+    const t = ev.target.closest("button,[data-pay],input") || ev.target;
+    const d = t.dataset || {};
+    if (d.step) { paySet(d.id, { step: +d.step }); renderPay(d.id); return; }
+    if (d.setl) return setlAct(X(d.id), d.setl);
+    if (t.closest && t.closest(".pay-d")) return;
+    const r = ev.target.closest("[data-pay]"); if (r) renderPay(openId === r.dataset.pay ? null : r.dataset.pay);
   };
+  B.onchange = (ev) => { const t = ev.target; if (t.dataset.sel == null) return; const x = X(t.dataset.id); const sel = { ...(x.s.sel || {}) }; sel[t.dataset.sel] = t.checked; paySet(x.r.id, { sel }); renderPay(x.r.id); };
+  const o = openId && B.querySelector(".hx-row.open"); if (o && payRows.scrolled !== openId) { payRows.scrolled = openId; o.scrollIntoView({ block: "nearest" }); }
 }
 function payDetail(x) {
   const k = CONTRACTS[x.r.insurer] || {}; const T = PS.totals(x.r, k);
   return `<div class="pay-d"><table class="tbl"><tr><th>الخدمة</th><th>الكمية</th><th>المفوتر</th><th>سعر العقد</th><th>بعد خصم ${Math.round((k.discount || 0) * 100)}%</th></tr>
     ${x.r.items.map((it, i) => { const m = T.lines[i]; return `<tr><td>${esc(PS.svcOf(it).name)}</td><td>${m.qty}</td><td>${sar(m.gross)}</td><td>${sar(m.allowedGross)}</td><td>${sar(m.net)}</td></tr>`; }).join("")}
     <tr><td colspan="4">حصة المريض حسب الوثيقة (${Math.round((k.copay || 0) * 100)}%${k.copayCap ? "، بحد " + k.copayCap + " ريال" : ""})</td><td>−${sar(T.patient)}</td></tr>
-    ${(x.r.deductions || []).map((d) => `<tr><td colspan="4">خصم الشركة: ${esc(d.reason)} ${d.valid ? '<span class="hx-pill p-paid">موثق</span>' : '<span class="hx-pill p-bad">غير موثق</span>'}</td><td>${d.valid ? "−" + sar(d.amount) : sar(d.amount)}</td></tr>`).join("")}
+    ${(x.r.deductions || []).map((d) => `<tr><td colspan="4">خصم الشركة: ${esc(d.reason)} ${d.valid ? spill("ok", "موثق") : spill("bad", "غير موثق")}</td><td>${d.valid ? "−" + sar(d.amount) : sar(d.amount)}</td></tr>`).join("")}
     <tr><th colspan="4">المستحق حسب العقد</th><th>${sar(x.au.due)}</th></tr><tr><th colspan="4">الموافق عليه في رد الشركة</th><th>${sar(x.au.approved)}</th></tr><tr><th colspan="4">المدفوع</th><th>${sar(x.au.paid)}</th></tr>
     <tr><th colspan="4">الفرق: الموافق عليه − المدفوع</th><th class="${x.au.diff ? "bad" : ""}">${x.au.diff ? "−" + sar(x.au.diff) : x.au.over ? "+" + sar(x.au.over) : "0.00"}</th></tr></table>
     ${x.au.cut ? `<div class="banner warn">الموافق عليه أقل من المستحق حسب العقد بـ${sar(x.au.cut)} ريال: راجع سبب الخفض في رد الشركة، وإن لم يكن موثقاً فاعترض عليه.</div>` : ""}
-    ${x.au.status === "under" ? `<div class="banner bad">دُفع أقل من الموافق عليه بـ${sar(x.au.diff)} ريال.</div>
-      <div class="attrow">${x.s.recovered ? `<span class="hx-pill p-paid">استُرد ${sar(x.s.recovered.amount)} في ${esc(x.s.recovered.date)}</span>` : `<button class="btn ghost" data-req="${esc(x.r.id)}">${x.s.requested ? "طباعة طلب التسوية مجدداً" : "جهّز طلب التسوية"}</button><button class="btn" data-rec="${esc(x.r.id)}" style="width:auto">✓ سُجّل الاسترداد</button>`}</div>`
-      : x.au.status === "over" ? '<div class="banner warn">المصروف أعلى من المتوقع: راجع العقد قبل الإقفال.</div>' : '<div class="banner ok">المدفوع مطابق للموافق عليه.</div>'}</div>`;
+    ${x.au.status === "under" ? setlFlow(x) : x.au.status === "over" ? '<div class="banner warn">المصروف أعلى من الموافق عليه: راجع العقد قبل الإقفال.</div>' : '<div class="banner ok">المدفوع مطابق للموافق عليه.</div>'}</div>`;
+}
+
+// ---------- طلب التسوية: خمس خطوات (الفرق، المراجعة، الطلب، رد الشركة، الإقفال) ----------
+// بنود المراجعة: كل خصم غير موثق يُطالب به افتراضياً، والموثق (وحصة المريض) يُعرض ولا يُطالب به، وما بقي من الفرق بلا تفسير بند مستقل
+function setlItems(x) {
+  const L = [];
+  (x.r.deductions || []).forEach((d, i) => L.push({ key: "d" + i, name: d.reason, amount: Number(d.amount) || 0, valid: !!d.valid, why: d.valid ? "خصم موثق في العقد أو الوثيقة: لا يُطالب به" : "لا سند له في العقد" }));
+  const T = PS.totals(x.r, CONTRACTS[x.r.insurer] || {});
+  if (T.patient) L.push({ key: "pt", name: "حصة المريض حسب الوثيقة", amount: T.patient, valid: true, why: "خصم صحيح حسب الوثيقة: لا يُطالب به" });
+  const rest = Math.round((x.au.diff - L.filter((y) => !y.valid).reduce((s, y) => s + y.amount, 0)) * 100) / 100;
+  if (rest > 0.5) L.push({ key: "rest", name: "فرق لم يُذكر سببه في إشعار التسوية", amount: rest, valid: false, why: "الموافق عليه أعلى من المدفوع دون خصم مذكور" });
+  return L;
+}
+const setlClaim = (x) => { const sel = x.s.sel || {}; return Math.min(x.au.diff, setlItems(x).filter((y) => !y.valid && sel[y.key] !== false).reduce((s, y) => s + y.amount, 0)); };
+const SETL_STEPS = [["الفرق", "اكتُشف تلقائياً"], ["المراجعة", "ما الذي نطالب به؟"], ["الطلب", "الخطاب والمرفقات"], ["رد الشركة", "قبول أو رفض"], ["الإقفال", "الاسترداد أو التصعيد"]];
+function setlFlow(x) {
+  const s = x.s, claim = setlClaim(x);
+  const reach = s.recovered || s.response || s.closed ? 5 : s.requested ? 4 : 3; // أبعد خطوة متاحة
+  const auto = s.recovered || s.response || s.closed ? 5 : s.requested ? 4 : 2;
+  const cur = Math.min(s.step || auto, reach);
+  const B = (n, t, cls) => `<button class="btn ${cls || "lime"}" data-step="${n}" data-id="${esc(x.r.id)}">${t}</button>`;
+  const A = (k, t, cls) => `<button class="btn ${cls || ""}" data-setl="${k}" data-id="${esc(x.r.id)}">${t}</button>`;
+  let body = "";
+  if (cur === 1) body = `<h3>الفرق المكتشف</h3><p>دُفع ${sar(x.au.paid)} من ${sar(x.au.approved)} ريال موافق عليها، والفرق <b class="bad">${sar(x.au.diff)} ريال</b>.
+    ${(x.r.deductions || []).length ? `إشعار التسوية يذكر ${(x.r.deductions || []).length === 1 ? "خصماً واحداً" : (x.r.deductions || []).length + " خصومات"}: ${(x.r.deductions || []).map((d) => `«${esc(d.reason)}» بقيمة ${sar(d.amount)} ريال`).join("، ")}.` : "إشعار التسوية لا يذكر سبباً للفرق."}</p>
+    <div class="actbar">${B(2, "التالي: راجع الخصومات ←")}</div>`;
+  else if (cur === 2) body = `<h3>راجع الخصومات واختر ما تطالب به</h3>
+    ${setlItems(x).map((y) => `<label class="chk"><input type="checkbox" data-sel="${y.key}" data-id="${esc(x.r.id)}" ${y.valid ? "disabled" : (s.sel || {})[y.key] === false ? "" : "checked"} ${s.requested ? "disabled" : ""}><div><b>${esc(y.name)}: ${sar(y.amount)} ريال</b> ${y.valid ? spill("ok", "موثق") : spill("bad", "غير موثق")}<br><span class="hx-m">${esc(y.why)}</span></div></label>`).join("")}
+    <p><b>المطالب به: ${sar(claim)} ريال</b> · رسوم سَنَد عند الاسترداد ${pct()}%: ${fmt(feeOf(claim))} ريال</p>
+    <div class="actbar">${claim > 0 ? B(3, "التالي: جهّز الطلب ←") : '<span class="hx-m">اختر بنداً واحداً على الأقل.</span>'}</div>`;
+  else if (cur === 3) body = `<h3>الطلب الجاهز</h3><div class="letter">${esc(payLetter(x))}</div>
+    <p class="hx-m">أرفق معه: إشعار التسوية · صفحة الأسعار من العقد · رد الموافقة على المطالبة</p>
+    <div class="actbar">${A("print", "طباعة / PDF")}${A("copy", "نسخ للبريد")}${s.requested ? `<span class="hx-m">أُرسل في ${esc(s.requested)}</span>${B(4, "رد الشركة ←")}` : A("sent", "✓ أُرسل الطلب اليوم ←", "lime")}</div>
+    <p class="hx-m">يُسجَّل تاريخ الإرسال، وتظهر المطالبة «بانتظار رد الشركة» مع عدد الأيام.</p>`;
+  else if (cur === 4) body = `<h3>بماذا ردت الشركة؟</h3><p class="hx-m">أُرسل الطلب في ${esc(s.requested || "—")}${s.requestedIso ? ` (منذ ${daysSince(s.requestedIso)} يوم)` : ""} بمبلغ ${sar(s.claimAmt || claim)} ريال.</p>
+    ${s.response ? `<p>سُجّل الرد: <b>${{ full: "قبلت كاملاً", partial: "قبلت جزءاً", rejected: "رفضت" }[s.response.kind]}</b> في ${esc(s.response.date)}.</p><div class="actbar">${B(5, "الإقفال ←")}</div>`
+      : `<div class="resp">${A("full", "✓ قبلت كاملاً", "lime")}${A("partial", "قبلت جزءاً")}${A("rejected", "رفضت")}</div><p class="hx-m">القبول يسجّل المبلغ المسترد وتاريخه. الرفض يفتح خيار التصعيد.</p>`}`;
+  else {
+    const R = s.recovered;
+    body = R ? `<h3>الإقفال</h3><div class="kv3"><div><small>المسترد</small><b>${sar(R.amount)}</b></div><div><small>رسوم سَنَد ${pct()}%</small><b>${fmt(feeOf(R.amount))}</b></div><div><small>صافي المستشفى</small><b>${sar(R.amount - feeOf(R.amount))}</b></div></div>
+      <p>${payPill(x)} <span class="hx-m">في ${esc(R.date)}</span></p>`
+      : s.closed ? `<h3>الإقفال</h3><p>أُغلق الطلب دون استرداد في ${esc(s.closed)}.</p>`
+      : `<h3>رفضت الشركة التسوية</h3><p>صعّد بشكوى إلى هيئة التأمين بنفس الوقائع والمبالغ، أو أغلق الطلب دون استرداد.</p>
+        <div class="actbar">${s.escalated ? `<span class="hx-m">صُعّد في ${esc(s.escalated)}</span>${A("escprint", "طباعة الشكوى مجدداً")}${A("full", "✓ استُرد بعد التصعيد", "lime")}` : A("esc", "صعّد: جهّز الشكوى", "lime")}${A("close", "أغلق دون استرداد")}</div>`;
+  }
+  return `<div class="setl"><div class="steps">${SETL_STEPS.map(([t, sm], i) => { const n = i + 1; return `<button data-step="${n}" data-id="${esc(x.r.id)}" class="${n === cur ? "on" : n < reach || (n === reach && n === 5) ? "done" : ""}" ${n > reach ? "disabled" : ""}><b>${"١٢٣٤٥"[i]} ${t}</b><small>${sm}</small></button>`; }).join("")}</div>
+    <div class="setl-b">${body}</div></div>`;
+}
+function setlAct(x, k) {
+  const id = x.r.id, claim = x.s.claimAmt || setlClaim(x), num = (v) => Number(String(v).replace(/[^\d.]/g, "")) || 0;
+  const done = (p, msg) => { paySet(id, p); if (msg) toast(msg); renderPay(id); };
+  if (k === "print") { printLetter("طلب تسوية فرق تسديد للمطالبة " + x.r.claimNo, payLetter(x)); return; }
+  if (k === "copy") { (navigator.clipboard ? navigator.clipboard.writeText(payLetter(x)) : Promise.reject()).then(() => toast("نُسخ الخطاب."), () => toast("تعذّر النسخ: انسخه من الصندوق.")); return; }
+  if (k === "sent") return done({ requested: today(), requestedIso: isoDay(), claimAmt: setlClaim(x), step: 4 }, "سُجّل الإرسال. المطالبة الآن «بانتظار رد الشركة».");
+  if (k === "full") return done({ response: { kind: "full", date: today() }, recovered: { amount: claim, date: today() }, step: 5 }, `سُجّل الاسترداد. رسوم سَنَد ${fmt(feeOf(claim))} ريال.`);
+  if (k === "partial") { const v = prompt("كم وافقت الشركة على صرفه؟ (ريال)", String(claim)); if (v === null) return; const n = Math.min(claim, num(v)); if (!n) return;
+    return done({ response: { kind: "partial", date: today() }, recovered: { amount: n, date: today() }, step: 5 }, `سُجّل استرداد ${sar(n)} ريال.`); }
+  if (k === "rejected") return done({ response: { kind: "rejected", date: today() }, step: 5 }, "سُجّل رفض الشركة. صعّد أو أغلق.");
+  if (k === "esc" || k === "escprint") { printLetter("شكوى فرق تسديد للمطالبة " + x.r.claimNo, escLetter(x)); if (k === "esc") done({ escalated: today() }, "جُهّزت الشكوى."); return; }
+  if (k === "close") { if (!confirm("إغلاق الطلب دون استرداد؟")) return; return done({ closed: today() }, "أُغلق الطلب."); }
 }
 function payLetter(x) {
-  const k = CONTRACTS[x.r.insurer] || {}; const T = PS.totals(x.r, k);
+  const k = CONTRACTS[x.r.insurer] || {}; const T = PS.totals(x.r, k); const claim = x.s.claimAmt || setlClaim(x); const sel = x.s.sel || {};
   const L = [`إلى: ${x.r.insurer}`, `الموضوع: طلب تسوية فرق تسديد للمطالبة ${x.r.claimNo}`, "",
     `نحن ${ME.org}، مقدم الخدمة في المطالبة رقم ${x.r.claimNo} عن ${x.r.patient}. وافقتم على المطالبة بمبلغ ${sar(x.au.approved)} ريال، وصُرف لها ${sar(x.au.paid)} ريال بتاريخ ${x.r.date || "—"}، والمستحق حسب العقد المبرم بيننا ${sar(x.au.due)} ريال.`, "",
     "تفصيل المستحق:"];
   x.r.items.forEach((it, i) => { const m = T.lines[i]; L.push(`- ${PS.svcOf(it).name}: ${m.qty} × ${sar(m.cp)} = ${sar(m.allowedGross)}، وبعد الخصم المتفق عليه ${sar(m.net)} ريال`); });
-  L.push(`- حصة المريض حسب الوثيقة: ${sar(T.patient)} ريال`);
-  (x.r.deductions || []).filter((d) => !d.valid).forEach((d) => L.push(`- خصم أجرته الشركة دون سند في العقد: «${d.reason}» بمبلغ ${sar(d.amount)} ريال`));
-  L.push("", `الطلب: صرف الفرق وقدره ${sar(x.au.diff)} ريال، أو بيان السند التعاقدي للخصم خلال المدة المتفق عليها.`, "", `مقدّمه: ${signerLine()} · ${today()}`);
+  L.push(`- حصة المريض حسب الوثيقة: ${sar(T.patient)} ريال`, "", "ما نطالب به:");
+  setlItems(x).filter((y) => !y.valid && sel[y.key] !== false).forEach((y) => L.push(`- ${y.name}: ${sar(y.amount)} ريال (${y.why})`));
+  L.push("", `الطلب: صرف الفرق وقدره ${sar(claim)} ريال، أو بيان السند التعاقدي للخصم خلال المدة المتفق عليها.`, "", `مقدّمه: ${signerLine()} · ${today()}`);
   return L.join("\n");
+}
+function escLetter(x) {
+  const claim = x.s.claimAmt || setlClaim(x);
+  return [`إلى: هيئة التأمين · إدارة حماية العملاء والشكاوى`, `الموضوع: شكوى عدم صرف فرق تسديد للمطالبة ${x.r.claimNo} لدى ${x.r.insurer}`, "",
+    `وافقت الشركة على المطالبة بمبلغ ${sar(x.au.approved)} ريال وصرفت ${sar(x.au.paid)} ريال. طلبنا تسوية الفرق (${sar(claim)} ريال) في ${x.s.requested || "—"}، فرفضت الشركة في ${(x.s.response && x.s.response.date) || "—"} دون بيان سند تعاقدي.`, "",
+    "نرفق: العقد (صفحة الأسعار)، ورد الموافقة، وإشعار التسوية، وطلب التسوية، ورد الشركة.", "", `الطلب: إلزام الشركة بصرف ${sar(claim)} ريال وفق العقد.`, "", `مقدّمه: ${signerLine()} · ${today()}`].join("\n");
 }
 
 // ================= فحص الترميز: رموز التشخيص تُتحقق من واجهة NIH المجانية (ICD-10-CM، بلا مفتاح ولا خادم) =================
@@ -338,7 +429,8 @@ const anx = (s) => String(s || "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه
 function dxQuery(desc) {
   const a = anx(desc);
   if (/[؀-ۿ]/.test(a)) { const hit = DX_AR.find(([k]) => k.split("|").some((x) => a.includes(anx(x)))); return hit ? hit[1] : ""; }
-  return a.replace(/[^a-z0-9\s-]/g, " ").replace(/\b(unspecified|other|of|the|with|without|and|acute|chronic)\b/g, (w) => (w === "acute" || w === "chronic" || w === "with" || w === "without" ? w : " ")).replace(/\s+/g, " ").trim();
+  const core = a.split(/\s+(?:radiating|for \d|since|x\s?\d|lasting|associated)\b|[,;.(]/)[0].replace(/\b(severe|mild|moderate|sudden|central|recurrent|intermittent|persistent|progressive|bilateral|left|right|onset)\b/g, " ");
+  return core.replace(/[^a-z0-9\s-]/g, " ").replace(/\b(unspecified|other|of|the|with|without|and|acute|chronic)\b/g, (w) => (w === "acute" || w === "chronic" || w === "with" || w === "without" ? w : " ")).replace(/\s+/g, " ").trim();
 }
 function icdCheck(id) {
   const c = preGet(id); if (!c) return;
@@ -364,23 +456,12 @@ function icdCheck(id) {
   });
 }
 function paintIcd(id) {
-  const c = preGet(id); if (!c) return; const ed = c.status === "draft";
-  document.querySelectorAll("#pfForm [data-icd]").forEach((el) => {
-    const i = +el.dataset.icd, d = c.diagnoses[i]; if (!d) return;
-    const code = icdNorm(d.code), v = code ? ICDV[code] : d.desc && d.desc.trim() ? ICDV["?" + dxQuery(d.desc)] : null;
-    const pick = (r, fill) => (ed ? `<button data-pick="${i}" data-code="${esc(r.code)}" data-name="${esc(r.name)}" ${fill ? 'data-fill="1"' : ""} title="${esc(r.name)}"><b>${esc(r.code)}</b> ${esc(r.name.slice(0, 46))}${r.name.length > 46 ? "…" : ""}</button>` : `<span class="ltr">${esc(r.code)}</span>`);
-    let h = "", cl = "";
-    if (!v) h = "";
-    else if (v.st === "run") h = "نتحقق من الرمز في NIH…";
-    else if (v.st === "err") { cl = "warn"; h = "تعذّر الوصول إلى NIH للتحقق (يحتاج إنترنت). الفحص المحلي يعمل."; }
-    else if (v.st === "ok") { cl = "ok"; h = `✓ موجود في ICD-10-CM: <span class="ltr">${esc(v.name)}</span>`; }
-    else if (v.st === "warn") { cl = "warn"; h = `! «${esc(code)}» ليس رمزاً نهائياً في ICD-10-CM، وقد يحتاج خانة إضافية. الأقرب:` + v.sugg.map((r) => pick(r, true)).join(""); }
-    else if (v.st === "bad") { cl = "bad"; h = `✕ «${esc(code)}» غير موجود في ICD-10-CM. تأكد من الرمز.`; }
-    else if (v.st === "sugg") h = `مقترحات NIH لـ«${esc(v.q)}»:` + v.sugg.map((r) => pick(r)).join("");
-    else if (v.st === "none") h = `لا مقترحات من NIH لـ«${esc(v.q)}». اكتب الوصف بالإنجليزية أو أدخل الرمز.`;
-    else if (v.st === "noq") h = "اكتب الوصف بالإنجليزية لنقترح الرمز، أو أدخل الرمز مباشرة.";
-    el.className = "pf-icd " + cl; el.innerHTML = h;
-  });
+  const c = preGet(id); const el = document.getElementById("pfDx"); if (!c || !el || preOpen !== id) return;
+  const box = document.getElementById("dxSugg"); const keep = box ? box.innerHTML : "";
+  const q = document.getElementById("dxQ"); const qv = q ? q.value : "";
+  el.innerHTML = `<h2>④ التشخيص <small>Diagnosis · ICD-10</small></h2>${dxSection(c, c.status === "draft")}`;
+  const nb = document.getElementById("dxSugg"); if (nb) nb.innerHTML = keep; const nq = document.getElementById("dxQ"); if (nq) { nq.value = qv; nq.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); document.getElementById("dxGo").click(); } }; }
+  dxPaint(id);
 }
 // نتيجة NIH تدخل فحص «الترميز» نفسه في اللوحة الجانبية
 function icdAug(c, a) {
@@ -416,4 +497,245 @@ function rebuildPre(id) {
   Object.assign(n, { id: old.id, status: old.status, docs: old.docs, rebuild: false });
   prePut(n); openPre(id); window.scrollTo({ top: 0 });
   toast(`أُعيد بناء النموذج من ${old.docs.length} ${old.docs.length === 1 ? "مرفق" : "مرفقات"}: ${n.intake.filled} حقلاً من المرفقات${kept.length ? `، وأبقينا ${kept.length === 1 ? "حقلاً واحداً أدخلته" : kept.length + (kept.length > 10 ? " حقلاً" : " حقول") + " أدخلتها"} يدوياً` : ""}.`);
+}
+
+// ================= المرضى: كل مريض له مطالبة واحدة على الأقل =================
+// لا يُضاف مريض من هنا: يُضاف تلقائياً حين تُفتح له مطالبة جديدة (يُختار من القائمة أو يُفتح له ملف جديد في قسم المريض).
+// المريض نفسه يُعرف برقم هويته، ثم رقم ملفه، ثم اسمه.
+let ptPreset = null; let ptF = ""; let ptQ = "";
+const ptName = (s) => anx(s).replace(/\s+/g, " ").trim();
+const AR_MON = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+const dayOf = (d) => { const m = String(d || "").match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/); return m ? `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}` : ""; };
+const dayTxt = (d) => { const x = dayOf(d); return x ? `${+x.slice(8)} ${AR_MON[+x.slice(5, 7) - 1]} ${x.slice(0, 4)}` : esc(d || "—"); };
+function patients() {
+  const P = [];
+  const find = (k) => P.find((p) => (k.pid && p.pid === k.pid) || (k.mrn && p.mrns.includes(k.mrn)) || (k.name && p.nkey === ptName(k.name) && !(k.pid && p.pid && p.pid !== k.pid)));
+  const add = (k, info, cl) => {
+    let p = find(k);
+    if (!p) { p = { pid: "", mrns: [], name: k.name || "مريض", nkey: ptName(k.name), info: {}, claims: [], files: [] }; P.push(p); }
+    if (k.pid && !p.pid) p.pid = k.pid; if (k.mrn && !p.mrns.includes(k.mrn)) p.mrns.push(k.mrn);
+    Object.entries(info).forEach(([a, b]) => { if (b && !p.info[a]) p.info[a] = b; });
+    if (cl) p.claims.push(cl); return p;
+  };
+  const pre = preList(); const cases = isHos() ? myCases().map((c) => caseState(c.id)) : [];
+  const caseIds = new Set(cases.map((c) => c.id));
+  pre.forEach((c) => {
+    const b = c.beneficiary || {}; if (!b.name && !b.patientId) return;
+    const k = { pid: b.patientId, mrn: c.episodeNo, name: b.name };
+    const info = { patientId: b.patientId, memberId: b.memberId, policyNo: b.policyNo, dob: b.dob, gender: b.gender, insurer: c.insurer };
+    if (c.status === "rejected" && c.caseId && caseIds.has(c.caseId)) { add(k, info); return; } // يمثلها ملف الاعتراض
+    const claimed = PS.totals(c, contractOf(c)).payer;
+    const p = add(k, info, { kind: "pre", id: c.id, no: c.id, date: c.date, st: c.status, claimed, approved: c.status === "accepted" ? Number(c.approvedAmt ?? c.paid) || 0 : 0, paid: c.status === "accepted" ? Number(c.paid) || 0 : 0,
+      rejected: 0, pending: c.status === "draft" || c.status === "submitted" ? claimed : 0, what: (c.items || []).map((it) => PS.svcOf(it).name).join(" + "), dx: (c.diagnoses || []).filter((d) => d.code).map((d) => d.code).join(" · ") });
+    (c.attachments || []).forEach((a) => p.files.push({ name: a.name, from: c.id }));
+  });
+  cases.forEach((c) => {
+    const src = c.preId && pre.find((x) => x.id === c.preId); const b = (src && src.beneficiary) || {};
+    const paid = hosStage(c) === "paid";
+    const p = add({ pid: b.patientId, mrn: c.mrn, name: c.patient }, { patientId: b.patientId, memberId: b.memberId, policyNo: (c.policy && c.policy.no !== "—" && c.policy.no) || b.policyNo, insurer: policyOf(c).insurer },
+      { kind: "case", id: c.id, no: c.claimNo, date: c.opened, st: paid ? "won" : "rejected", claimed: c.amount, approved: paid ? c.amount : 0, paid: paid ? c.amount : 0, rejected: paid ? 0 : c.amount, pending: 0, what: shortReason(c), dx: "" });
+    attList(c).forEach((a) => p.files.push({ name: a.name || a, from: c.claimNo }));
+  });
+  payRows().forEach((x) => {
+    if (x.r.id && pre.some((c) => c.id === x.r.id)) { // من مطالبة قُبلت في سَنَد: نضيف حالة التسديد لسطرها
+      P.forEach((p) => p.claims.forEach((cl) => { if (cl.kind === "pre" && cl.id === x.r.id) cl.pay = x; })); return; }
+    add({ name: x.r.patient, pid: x.r.patientId }, { insurer: x.r.insurer }, { kind: "pay", id: x.r.id, no: x.r.claimNo, date: x.r.date, st: "accepted", claimed: x.au.expected, approved: x.au.approved, paid: x.au.paid, rejected: 0, pending: 0,
+      what: x.r.items.map((it) => PS.svcOf(it).name).join(" + "), dx: "", pay: x });
+  });
+  P.forEach((p) => {
+    p.key = p.pid ? "id:" + p.pid : p.mrns[0] ? "mrn:" + p.mrns[0] : "n:" + p.nkey;
+    p.claims.sort((a, b) => (dayOf(b.date) || "0").localeCompare(dayOf(a.date) || "0"));
+    const s = (f) => p.claims.reduce((t, c) => t + (Number(c[f]) || 0), 0);
+    p.sum = { claimed: s("claimed"), approved: s("approved"), paid: s("paid"), rejected: s("rejected"), pending: s("pending") };
+    p.flags = { rej: p.claims.some((c) => c.st === "rejected"), under: p.claims.some((c) => c.pay && ["under", "req", "refused", "esc"].includes(payStage(c.pay))), draft: p.claims.some((c) => c.st === "draft") };
+  });
+  return P.filter((p) => p.claims.length).sort((a, b) => b.claims.length - a.claims.length || (dayOf(b.claims[0].date) || "").localeCompare(dayOf(a.claims[0].date) || ""));
+}
+function clPill(cl) {
+  if (cl.pay) return payPill(cl.pay);
+  return { draft: spill("lav", "لم تُرسل"), submitted: spill("req", "أُرسلت · بانتظار الرد"), accepted: spill("ok", "✓ مقبولة"), rejected: spill("bad", "مرفوضة"), won: spill("rec", "✓ صُرفت بعد الاعتراض") }[cl.st] || "";
+}
+// آخر حالة في القائمة: ما يحتاج عملاً أولاً
+function ptPill(p) {
+  const pick = p.claims.find((c) => c.st === "rejected") || p.claims.find((c) => c.pay && ["under", "refused"].includes(payStage(c.pay))) || p.claims.find((c) => c.st === "draft") || p.claims[0];
+  return clPill(pick);
+}
+const ptInitial = (n) => { const x = String(n || "م").trim(); const m = x.match(/[A-Za-z\u0621-\u064A]/); return esc((m ? m[0] : "م").toUpperCase()); };
+const mrnTxt = (m) => (/^\d/.test(m) ? "MRN " : "") + `<span class="ltr">${esc(m)}</span>`;
+const shortIns = (s) => esc(String(s || "—").replace(/\s*·\s*تجريبية$/, ""));
+const ptMeta = (p) => [p.mrns[0] ? mrnTxt(p.mrns[0]) : "", p.pid ? `هوية <span class="ltr">${esc(p.pid)}</span>` : ""].filter(Boolean).join(" · ") || "بلا رقم ملف";
+function renderPts(openKey) {
+  const all = patients();
+  if (openKey) { const p = all.find((x) => x.key === openKey); if (p) return ptPage(p); }
+  const q = ptName(ptQ);
+  const F = [["", "الكل", all.length], ["rej", "عليهم رفض", all.filter((p) => p.flags.rej).length], ["under", "نقص تسديد", all.filter((p) => p.flags.under).length], ["draft", "مطالبة لم تُرسل", all.filter((p) => p.flags.draft).length]];
+  const list = all.filter((p) => (!ptF || p.flags[ptF]) && (!q || p.nkey.includes(q) || (p.pid || "").includes(ptQ.trim()) || p.mrns.some((m) => m.toLowerCase().includes(ptQ.trim().toLowerCase()))));
+  $("#ptsBox").innerHTML = `<div class="fade hx">
+    <div class="hx-top"><div style="flex:1"><h1>المرضى</h1><div class="hx-sub">كل مريض له مطالبة واحدة على الأقل. لا يُضاف مريض من هنا: يُضاف تلقائياً عند فتح مطالبة جديدة له.</div></div></div>
+    <div class="pt-tools"><input id="ptQ" placeholder="ابحث بالاسم أو رقم الملف (MRN) أو رقم الهوية…" value="${esc(ptQ)}"><div class="hx-filters">${F.map(([k, t, n]) => `<button data-ptf="${k}" class="${ptF === k ? "on" : ""}">${t} <b>${n}</b></button>`).join("")}</div></div>
+    <div class="hx-rows pt-rows"><div class="hx-row h pt"><span></span><span>المريض</span><span>شركة التأمين</span><span>المطالبات</span><span>المطالب به</span><span>المرفوض</span><span>آخر حالة</span></div>
+      ${list.map((p) => `<div class="hx-row pt" data-pt="${esc(p.key)}"><span class="av">${ptInitial(p.name)}</span><div><b>${esc(p.name)}</b><small>${ptMeta(p)}</small></div><span>${shortIns(p.info.insurer)}</span>
+        <b>${p.claims.length}</b><b>${fmt(Math.round(p.sum.claimed))}</b><b class="${p.sum.rejected ? "bad" : ""}">${fmt(Math.round(p.sum.rejected))}</b><div>${ptPill(p)}</div></div>`).join("") || '<div class="hx-empty">لا مرضى بهذا البحث.</div>'}</div></div>`;
+  const B = $("#ptsBox");
+  B.onclick = (ev) => { const f = ev.target.closest("[data-ptf]"); if (f) { ptF = f.dataset.ptf; renderPts(); return; } const r = ev.target.closest("[data-pt]"); if (r) { renderPts(r.dataset.pt); window.scrollTo({ top: 0 }); } };
+  const I = $("#ptQ"); I.oninput = () => { ptQ = I.value; renderPts(); const J = $("#ptQ"); J.focus(); J.setSelectionRange(J.value.length, J.value.length); };
+}
+const ageOf = (dob) => { const d = dayOf(dob); if (!d) return ""; const n = new Date(), b = new Date(d); let a = n.getFullYear() - b.getFullYear(); if (n < new Date(n.getFullYear(), b.getMonth(), b.getDate())) a--; return a >= 0 ? a + " سنة" : ""; };
+function ptPage(p) {
+  const I = p.info, S = p.sum;
+  const files = p.files.filter((f, i, A) => A.findIndex((g) => g.name === f.name) === i);
+  const evc = (cl) => (cl.st === "rejected" ? "bad" : cl.pay && ["under", "req", "refused", "esc"].includes(payStage(cl.pay)) ? "req" : cl.st === "accepted" || cl.st === "won" ? "ok" : "");
+  $("#ptsBox").innerHTML = `<div class="fade hx"><button class="back" id="ptBack">→ المرضى</button>
+    <div class="card"><div class="pt-head"><div class="avatar">${ptInitial(p.name)}</div><div style="flex:1"><h1 style="margin:0">${esc(p.name)}</h1>
+      <span class="hx-m">${[{ male: "ذكر", female: "أنثى" }[I.gender] || "", ageOf(I.dob), p.mrns.map(mrnTxt).join("، ")].filter(Boolean).join(" · ")}</span></div>
+      <button class="btn lime pt-new" id="ptNewClaim">+ مطالبة جديدة لهذا المريض</button></div>
+      <div class="kv"><div><small>رقم الهوية</small><b class="ltr">${esc(p.pid || "—")}</b></div><div><small>شركة التأمين</small><b>${shortIns(I.insurer)}</b></div><div><small>رقم العضوية</small><b class="ltr">${esc(I.memberId || "—")}</b></div><div><small>الوثيقة</small><b class="ltr">${esc(I.policyNo || "—")}</b></div></div></div>
+    <div class="ledger pt5"><div class="lc"><span>المطالب به</span><b>${fmt(Math.round(S.claimed))}</b><small>ريال</small></div><div class="lc"><span>الموافق عليه</span><b>${fmt(Math.round(S.approved))}</b><small>ريال</small></div>
+      <div class="lc"><span>المدفوع</span><b>${fmt(Math.round(S.paid))}</b><small>ريال</small></div><div class="lc"><span>المرفوض</span><b class="${S.rejected ? "bad" : ""}">${fmt(Math.round(S.rejected))}</b><small>ريال</small></div><div class="lc"><span>معلّق</span><b>${fmt(Math.round(S.pending))}</b><small>لم تُرسل أو بانتظار الرد</small></div></div>
+    <div class="card"><h2>المطالبات <small class="hx-m">الأحدث أولاً</small></h2><div class="tl">
+      ${p.claims.map((cl) => `<div class="ev ${evc(cl)}"><div class="clm" data-cl="${cl.kind}:${esc(cl.id)}"><div><b class="ltr">${esc(cl.no)}</b><small>${dayTxt(cl.date)}${cl.what ? " · " + esc(cl.what) : ""}</small></div>
+        <div class="hide">${cl.pay ? `موافق عليه ${fmt(Math.round(cl.pay.au.approved))} · مدفوع ${fmt(Math.round(cl.pay.au.paid))}` : cl.dx ? `<span class="ltr">${esc(cl.dx)}</span>` : ""}</div><b class="hide">${fmt(Math.round(cl.claimed))}</b><div>${clPill(cl)}</div></div></div>`).join("")}</div></div>
+    <div class="card"><h2>مرفقات المريض <small class="hx-m">من كل المطالبات</small></h2>${files.length ? `<div class="pt-files">${files.map((f) => `<span><b>${esc(f.name)}</b> <small class="hx-m ltr">${esc(f.from)}</small></span>`).join("")}</div>` : '<p class="hx-m">لا مرفقات بعد.</p>'}</div></div>`;
+  $("#ptBack").onclick = () => renderPts();
+  $("#ptNewClaim").onclick = () => { ptPreset = { name: p.name, patientId: p.pid, memberId: I.memberId || "", policyNo: I.policyNo || "", dob: I.dob || "", gender: I.gender || "", insurer: I.insurer || "", mrn: p.mrns[0] || "" }; intakeModal("new"); };
+  $("#ptsBox").querySelectorAll("[data-cl]").forEach((el) => (el.onclick = () => {
+    const [k, id] = [el.dataset.cl.slice(0, el.dataset.cl.indexOf(":")), el.dataset.cl.slice(el.dataset.cl.indexOf(":") + 1)];
+    if (k === "pre") { go("pre"); openPre(id); } else if (k === "case") { go("cases"); openHosCase(id); } else { go("pay"); renderPay(id); }
+  }));
+}
+// مطالبة جديدة من صفحة مريض: بياناته تُملأ فيما لم يُستخرج من المرفقات
+function ptApplyPreset(c) {
+  const P = ptPreset; ptPreset = null; if (!P) return;
+  ["name", "patientId", "memberId", "policyNo", "dob", "gender"].forEach((k) => { if (!c.beneficiary[k] && P[k]) c.beneficiary[k] = P[k]; });
+  if (!c.insurer && INSURERS.includes(P.insurer)) c.insurer = P.insurer;
+  if (!c.episodeNo && P.mrn) c.episodeNo = P.mrn;
+}
+// قسم المريض في النموذج: قائمة منسدلة بالمرضى وبجانبها «+ مريض جديد»
+function ptPicker(c) {
+  const all = patients().filter((p) => !(p.claims.length === 1 && p.claims[0].kind === "pre" && p.claims[0].id === c.id));
+  const b = c.beneficiary; const curKey = b.patientId ? "id:" + b.patientId : "";
+  const has = all.some((p) => p.key === curKey);
+  return `<div class="pf-pick"><label><small>المريض</small><select id="ptSel"><option value="">${b.name || b.patientId ? (has ? "— اختر مريضاً —" : "مريض جديد · " + esc(b.name || b.patientId)) : "— اختر مريضاً —"}</option>
+    ${all.map((p) => `<option value="${esc(p.key)}" ${p.key === curKey ? "selected" : ""}>${esc(p.name)}${p.mrns[0] ? " · " + (/^\d/.test(p.mrns[0]) ? "MRN " : "") + esc(p.mrns[0]) : p.pid ? " · " + esc(p.pid) : ""}</option>`).join("")}</select></label>
+    <button class="btn ghost" id="ptNewBtn" type="button">+ مريض جديد</button></div>`;
+}
+function ptPick(id, key) {
+  const c = preGet(id); const p = patients().find((x) => x.key === key); if (!c || !p) return;
+  const I = p.info;
+  Object.assign(c.beneficiary, { name: p.name, patientId: p.pid || "", memberId: I.memberId || "", policyNo: I.policyNo || "", dob: I.dob || "", gender: I.gender || "" });
+  if (!c.insurer && INSURERS.includes(I.insurer)) c.insurer = I.insurer;
+  if (!c.episodeNo && p.mrns[0]) c.episodeNo = p.mrns[0];
+  if (c.auto) ["name", "patientId", "memberId", "policyNo", "dob", "gender"].forEach((k) => delete c.auto["beneficiary." + k]);
+  prePut(c); openPre(id); toast("عُبّئت بيانات " + p.name + " من ملفه.");
+}
+function ptNew(id) {
+  const c = preGet(id); if (!c) return;
+  c.beneficiary = { name: "", patientId: "", memberId: "", policyNo: "", dob: "", gender: "" };
+  if (c.auto) ["name", "patientId", "memberId", "policyNo", "dob", "gender"].forEach((k) => delete c.auto["beneficiary." + k]);
+  prePut(c); openPre(id); const n = document.querySelector('[data-f="beneficiary.name"]'); if (n) { n.scrollIntoView({ block: "center" }); n.focus(); }
+}
+
+// ================= ④ التشخيص: اقتراحات NIH بنسبة تطابق، والطبيب يختار القائمة النهائية =================
+// الحالات تُستخرج من المرفقات (رمز مكتوب أو وصف) ومن الشكوى الرئيسية ومن بحث المستخدم، ويُبحث عن كل حالة في NIH.
+// نسبة التطابق يحسبها سَنَد (لا تعطيها NIH): تغطية كلمات الحالة في وصف الرمز، والرمز المكتوب صراحة في المرفق 100%.
+// القائمة النهائية = التشخيصات ذات الرمز بترتيبها، والأول هو الرئيسي.
+const SG = {};
+const DX_STOP = new Set(["of", "the", "and", "or", "with", "without", "in", "on", "to", "a", "an", "due", "other", "unspecified", "specified", "type", "site", "by", "for", "not", "elsewhere", "classified", "nos"]);
+const dxTok = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter((w) => w.length > 1 && !DX_STOP.has(w)).map((w) => w.slice(0, 5));
+function dxConf(q, name) {
+  const A = dxTok(q), B = dxTok(name); if (!A.length || !B.length) return 0;
+  const cover = A.filter((w) => B.includes(w)).length / A.length, prec = B.filter((w) => A.includes(w)).length / B.length;
+  return Math.max(1, Math.min(99, Math.round(100 * (0.75 * cover + 0.25 * prec))));
+}
+const isCode = (q) => /^[A-Za-z]\d{2}(\.?[0-9A-Za-z]{0,4})?$/.test(String(q).trim());
+const dxSrcTxt = (s) => (!s ? "" : typeof s === "string" ? s : `${s.file} ص${s.page}`);
+function dxTerms(c) {
+  const T = []; const seen = new Set();
+  const add = (t) => { const k = (t.code ? "#" + icdNorm(t.code) : "?" + t.query).toLowerCase(); if ((!t.code && !t.query) || seen.has(k)) return; seen.add(k); t.key = k; T.push(t); };
+  (c.diagnoses || []).concat(c.dxOff || []).forEach((d) => {
+    if (d.code && d.src && !d.via) add({ label: d.desc0 || d.desc || d.code, code: d.code, src: dxSrcTxt(d.src), q: d.src.q });
+    else if (!d.code && d.desc && d.desc.trim()) add({ label: d.desc, query: dxQuery(d.desc), src: d.src ? dxSrcTxt(d.src) : "من المرفقات", raw: !dxQuery(d.desc) });
+  });
+  const cc = c.supporting && c.supporting.chiefComplaint; if (cc && cc.trim()) add({ label: cc, query: dxQuery(cc), src: "الشكوى الرئيسية", raw: !dxQuery(cc) });
+  (c.dxq || []).forEach((q) => add(isCode(q) ? { label: q, code: q, src: "بحثك", mine: q } : { label: q, query: dxQuery(q) || q, src: "بحثك", mine: q }));
+  return T;
+}
+function sgLoad(t) {
+  if (SG[t.key]) return Promise.resolve(SG[t.key]);
+  SG[t.key] = { st: "run" };
+  const p = t.code
+    ? nih(icdNorm(t.code), "code").then(async (rows) => { const code = icdNorm(t.code); if (!rows.length) rows = await nih(code.slice(0, 3), "code").catch(() => []);
+        return { st: "ok", rows: rows.map((r) => ({ ...r, conf: r.code === code ? 100 : r.code.startsWith(code) ? 85 : r.code.startsWith(code.slice(0, 3)) ? 60 : 40 })) }; })
+    : (async () => { const words = t.query.split(" "); const tries = [t.query, words.slice(-2).join(" "), words.slice(-1)[0]].filter((x, k, A) => x && A.indexOf(x) === k);
+        const got = []; for (const q of tries) { const r = await nih(q, "code,name"); r.forEach((x) => { if (!got.some((g) => g.code === x.code)) got.push(x); }); if (got.length >= 4) break; }
+        return { st: "ok", rows: got.map((r) => ({ ...r, conf: dxConf(t.query, r.name) })) }; })();
+  return p.catch(() => ({ st: "err" })).then((v) => { if (v.rows) v.rows.sort((a, b) => b.conf - a.conf); SG[t.key] = v; return v; });
+}
+const confBar = (n) => `<div class="conf"><div class="bar"><i style="width:${n}%;background:${n >= 80 ? "#7FB800" : n >= 50 ? "#C8A000" : "#B8B8B8"}"></i></div>${n}%</div>`;
+function dxVerify(code) {
+  const v = ICDV[icdNorm(code)];
+  if (!v || v.st === "run") return '<span class="hx-m">نتحقق في NIH…</span>';
+  if (v.st === "ok") return '<span class="dv ok">✓ موجود في ICD-10-CM</span>';
+  if (v.st === "warn") return '<span class="dv warn">! ليس رمزاً نهائياً: اختر الأدق</span>';
+  if (v.st === "bad") return '<span class="dv bad">✕ غير موجود في ICD-10-CM</span>';
+  return '<span class="hx-m">تعذّر التحقق (يحتاج إنترنت)</span>';
+}
+function dxSection(c, ed) {
+  const fin = c.diagnoses.filter((d) => d.code);
+  const N = "①②③④⑤⑥⑦⑧⑨⑩";
+  return `<div class="dxg${ed ? "" : " ro"}"><div class="dxf"><h3>القائمة النهائية <small class="hx-m">تُرسل مع المطالبة · الأول هو الرئيسي</small></h3>
+      ${fin.length ? fin.map((d, i) => { const k = c.diagnoses.indexOf(d); return `<div class="dxf-it${i === 0 ? " p" : ""}"><span class="n">${N[i] || i + 1}</span><div><b class="ltr">${esc(d.code)}</b> <span class="ltr">${esc(d.desc || "")}</span>${i === 0 ? ' <span class="tag">رئيسي</span>' : ""}
+        <small>${d.src ? "من: " + esc(dxSrcTxt(d.src)) + " · " : ""}${d.conf ? "تطابق " + d.conf + "% · " : ""}${dxVerify(d.code)}</small></div>
+        ${ed ? `<div class="dxf-a">${i ? `<button data-dxprim="${k}" title="اجعله الرئيسي">↑ رئيسي</button>` : ""}<button data-dxrm="${k}" aria-label="احذف">✕</button></div>` : ""}</div>`; }).join("")
+      : `<div class="dxf-empty${c.intake ? " need" : ""}">لم يُختر تشخيص بعد. اضغط <b>+</b> بجانب الرمز المناسب من الاقتراحات، أو ابحث برمز أو كلمة.</div>`}
+      ${ed ? `<div class="dxs"><input id="dxQ" class="ltr" placeholder="ابحث برمز أو كلمة: J18.9 أو pneumonia أو ربو"><button class="btn ghost" id="dxGo" type="button">بحث</button></div>` : ""}</div>
+    ${ed ? `<div class="dxsg"><h3>الاقتراحات <small class="hx-m">من المرفقات والشكوى وبحثك · ICD-10-CM عبر NIH</small></h3><div id="dxSugg"></div>
+      <div class="legend"><span>🟢 80% فأكثر: تطابق قوي</span><span>🟡 50–79%: راجعه</span><span>⚪ أقل من 50%: ضعيف</span></div>
+      <p class="disc" style="margin:6px 0 0">النسبة يحسبها سَنَد من تطابق كلمات الحالة مع وصف الرمز، وهي ترتيب للاقتراحات لا قرار طبي. نفيس تعتمد ICD-10-AM: تأكد من الرمز فيه قبل الرفع.</p></div>` : ""}</div>`;
+}
+function dxPaint(id) {
+  const c = preGet(id); const box = document.getElementById("dxSugg"); if (!c || !box || preOpen !== id) return;
+  const T = dxTerms(c); const have = new Set(c.diagnoses.filter((d) => d.code).map((d) => icdNorm(d.code)));
+  if (!T.length) { box.innerHTML = '<p class="hx-m">لا حالات مستخرجة بعد. اكتب الشكوى الرئيسية في ⑤، أو ابحث برمز أو كلمة.</p>'; return; }
+  box.innerHTML = T.map((t, ti) => {
+    const v = SG[t.key];
+    let rows = "";
+    if (t.raw) rows = '<div class="sg-msg">اكتب الحالة بالإنجليزية أو ابحث بالرمز: لم نجد لها مقابلاً في القاموس العربي.</div>';
+    else if (!v || v.st === "run") rows = '<div class="sg-msg">نبحث في NIH…</div>';
+    else if (v.st === "err") rows = '<div class="sg-msg">تعذّر الوصول إلى NIH (يحتاج إنترنت).</div>';
+    else {
+      const strong = v.rows.filter((r) => r.conf >= 50); const show = (strong.length ? strong : v.rows.slice(0, 3)).slice(0, 4);
+      rows = show.length ? show.map((r) => { const on = have.has(r.code); return `<div class="sg${r.conf < 50 ? " weak" : ""}"><code>${esc(r.code)}</code><span>${esc(r.name)}</span>${confBar(r.conf)}
+        <button class="add${on ? " on" : ""}" data-dxadd="${ti}" data-code="${esc(r.code)}" data-name="${esc(r.name)}" data-conf="${r.conf}" aria-label="${on ? "احذف من القائمة" : "أضف إلى القائمة"}">${on ? "✓" : "+"}</button></div>`; }).join("")
+        : '<div class="sg-msg">لا نتائج في NIH. جرّب كلمة أخرى بالإنجليزية.</div>';
+    }
+    return `<div class="term"><div class="term-h"><b>${esc(t.label)}</b>${t.query && t.query !== t.label ? ` <span class="ltr hx-m">${esc(t.query)}</span>` : ""}<small>${t.q ? "«" + esc(String(t.q).slice(0, 70)) + "» · " : ""}${esc(t.src)}</small>${t.mine ? `<button class="pf-x" data-dxqdel="${esc(t.mine)}" aria-label="احذف البحث">✕</button>` : ""}</div>${rows}</div>`;
+  }).join("");
+  T.forEach((t) => { if (!t.raw && !SG[t.key]) sgLoad(t).then(() => dxPaint(id)); });
+}
+// ترتيب القائمة: ذات الرمز أولاً بترتيبها، والأول رئيسي وما بعده ثانوي. الوصف بلا رمز يبقى «حالة» تُقترح لها الرموز.
+function dxNorm(c) {
+  const coded = c.diagnoses.filter((d) => d.code), rest = c.diagnoses.filter((d) => !d.code);
+  coded.forEach((d, i) => (d.type = i === 0 ? "principal" : "secondary")); rest.forEach((d) => (d.type = "term"));
+  c.diagnoses = coded.concat(rest);
+  if (!c.diagnoses.length) c.diagnoses = [{ code: "", type: "term", desc: "" }];
+}
+function dxAct(c, t) {
+  const b = t.closest("[data-dxadd],[data-dxrm],[data-dxprim],[data-dxqdel]"); if (!b) return false;
+  const d = b.dataset;
+  if (d.dxadd != null) {
+    const code = icdNorm(d.code); const i = c.diagnoses.findIndex((x) => icdNorm(x.code) === code);
+    if (i >= 0) { const x = c.diagnoses[i]; c.diagnoses.splice(i, 1); if (x.src) (c.dxOff = c.dxOff || []).push({ ...x, desc0: x.desc0 || x.desc }); }
+    else { const term = dxTerms(c)[+d.dxadd] || {}; const from = c.diagnoses.find((x) => !x.code && x.desc && term.label === x.desc);
+      const nd = { code, desc: d.name, type: "secondary", conf: +d.conf, src: term.src && term.src !== "بحثك" ? (from && from.src) || term.src : undefined, desc0: term.label, via: term.key || 1 };
+      c.dxOff = (c.dxOff || []).filter((x) => icdNorm(x.code) !== code); c.diagnoses.push(nd); }
+  } else if (d.dxrm != null) { const x = c.diagnoses.splice(+d.dxrm, 1)[0]; if (x && x.src) (c.dxOff = c.dxOff || []).push({ ...x, desc0: x.desc0 || x.desc }); }
+  else if (d.dxprim != null) { const x = c.diagnoses.splice(+d.dxprim, 1)[0]; c.diagnoses.unshift(x); }
+  else if (d.dxqdel != null) c.dxq = (c.dxq || []).filter((q) => q !== d.dxqdel);
+  dxNorm(c); return true;
+}
+function dxPrep(c) {
+  // مصدر كل تشخيص استخرجه سَنَد من المرفقات يُحفظ معه (لأن الترتيب يتغير)
+  if (c.auto && !c.dxSrc) { c.diagnoses.forEach((d, i) => { const a = c.auto["dx." + i]; if (a && !d.src) d.src = { file: a.file, page: a.page, q: a.q }; if (!d.code && !d.src && c.intake) d.src = "من المرفقات"; }); c.dxSrc = 1; }
+  const before = JSON.stringify(c.diagnoses); dxNorm(c); return before !== JSON.stringify(c.diagnoses) || c.dxSrc === 1;
 }

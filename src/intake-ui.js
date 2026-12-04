@@ -188,6 +188,7 @@ function intakeModal(prefer) {
     const c = IN.toClaim(R, blankForIntake());
     c.attachments.forEach((at) => { if (at.kind === "other" && (R.scanned || []).includes(at.name)) at.kind = guessKind(at.name); });
     c.docs = docs.map((d) => ({ file: d.file, size: d.size, pages: d.pages, scanned: d.scanned })); // نص المرفقات لإعادة البناء لاحقاً
+    if (typeof ptApplyPreset === "function") ptApplyPreset(c); // مطالبة جديدة من صفحة مريض: بياناته جاهزة
     prePut(c); close();
     go("pre"); openPre(c.id); window.scrollTo({ top: 0 });
     toast(c.intake.filled ? `عبّأ سَنَد ${c.intake.filled} حقلاً من المرفقات. أكمل الحقول المعلّمة «ناقص».` : "نموذج فارغ: عبّئ الحقول، والفحص يتحدث مع كل حرف.");
